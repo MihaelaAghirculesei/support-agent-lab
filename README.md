@@ -16,8 +16,12 @@ uv sync                         # install dependencies
 Copy-Item .env.example .env     # then paste your free Gemini key into .env
 uv run smoke-test               # one real call to the model
 uv run agent examples/emails/02_bestellstatus.json   # answer one customer email
+uv run evals --split dev --limit 3                   # quick eval on 3 emails (not saved)
+uv run evals --split dev --label v1                  # full eval, saved to evals/runs/
 uv run pytest                   # tests (mocked model: free and offline)
 ```
+
+How the agent is measured (dataset, labelling rules, metrics): [`evals/README.md`](evals/README.md).
 
 Every agent run is appended to `logs/agent_runs.jsonl` (input, tool calls, reply, tokens, time).
 If the model is overloaded (HTTP 503), the agent retries automatically; you can also switch to a
