@@ -50,8 +50,9 @@ class SupportAgent:
         history: list[Message] = [UserMessage(self._prompts.user_prompt(email, self._today))]
         steps: list[ToolStep] = []
         tokens_in = tokens_out = 0
+        # Model time + tool time only: pauses for rate limits and retries are not the agent's speed.
+        busy_seconds = 0.0
         model = ""
-        started = time.perf_counter()
 
         for _ in range(self._max_steps):
             response = self._client.chat(
@@ -59,11 +60,14 @@ class SupportAgent:
             )
             tokens_in += response.input_tokens
             tokens_out += response.output_tokens
+            busy_seconds += response.latency_seconds
             model = response.model
             history.append(response.message)
 
             for call in response.message.tool_calls:
+                tool_started = time.perf_counter()
                 result = toolbox.execute(call)
+                busy_seconds += time.perf_counter() - tool_started
                 steps.append(ToolStep(call.name, call.arguments, result))
                 history.append(ToolResultMessage(call, result))
 
@@ -88,5 +92,5 @@ class SupportAgent:
             prompt_version=self._prompts.version,
             input_tokens=tokens_in,
             output_tokens=tokens_out,
-            latency_seconds=time.perf_counter() - started,
+            latency_seconds=busy_seconds,
         )

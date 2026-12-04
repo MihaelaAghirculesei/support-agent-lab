@@ -39,6 +39,7 @@ def test_agent_uses_tools_then_submits_a_cited_reply() -> None:
     assert not result.escalated
     assert [s.tool for s in result.steps] == ["get_order", "search_docs", "submit_reply"]
     assert (result.input_tokens, result.output_tokens) == (200, 40)
+    assert result.latency_seconds >= 1.0  # two model calls of 0.5 s each, plus tool time
     # The second model call saw both tool results.
     assert sum(isinstance(m, ToolResultMessage) for m in client.requests[1]) == 2
 

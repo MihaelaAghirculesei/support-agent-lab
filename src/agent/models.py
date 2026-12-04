@@ -43,7 +43,7 @@ class AgentResult:
     prompt_version: str = ""
     input_tokens: int = 0
     output_tokens: int = 0
-    latency_seconds: float = 0.0
+    latency_seconds: float = 0.0  # model + tool time, without rate-limit pauses and retries
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
