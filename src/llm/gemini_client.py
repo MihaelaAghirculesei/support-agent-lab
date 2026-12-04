@@ -54,11 +54,13 @@ class GeminiClient:
         messages: list[Message],
         tools: list[ToolSpec],
         system_prompt: str | None = None,
+        require_tool_call: bool = False,
     ) -> ChatResponse:
         config = types.GenerateContentConfig(
             temperature=self._temperature,
             system_instruction=system_prompt,
             tools=[_to_gemini_tool(tools)] if tools else None,
+            tool_config=_tool_config(require_tool_call) if tools else None,
             # We run the tools ourselves: the SDK must never call Python functions on its own.
             automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
         )
@@ -120,6 +122,15 @@ def _to_gemini_tool(tools: list[ToolSpec]) -> types.Tool:
             for tool in tools
         ]
     )
+
+
+def _tool_config(require_tool_call: bool) -> types.ToolConfig:
+    mode = (
+        types.FunctionCallingConfigMode.ANY
+        if require_tool_call
+        else types.FunctionCallingConfigMode.AUTO
+    )
+    return types.ToolConfig(function_calling_config=types.FunctionCallingConfig(mode=mode))
 
 
 def _to_gemini_contents(messages: list[Message]) -> list[types.Content]:

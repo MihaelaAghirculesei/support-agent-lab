@@ -91,10 +91,12 @@ def test_chat_returns_tool_calls_and_sends_results_back(monkeypatch: pytest.Monk
         first.message,
         ToolResultMessage(call, {"status": "Versendet"}),
     ]
-    client.chat(history, [ORDER_TOOL])
+    client.chat(history, [ORDER_TOOL], require_tool_call=True)
 
     sent = fake_models.calls[-1]["contents"]
     assert [c.role for c in sent] == ["user", "model", "user"]
     assert sent[1] is first.message.raw  # original model turn is sent back unchanged
     assert sent[2].parts[0].function_response.response == {"status": "Versendet"}
-    assert fake_models.calls[-1]["config"].tools[0].function_declarations[0].name == "get_order"
+    config = fake_models.calls[-1]["config"]
+    assert config.tools[0].function_declarations[0].name == "get_order"
+    assert config.tool_config.function_calling_config.mode == types.FunctionCallingConfigMode.ANY

@@ -87,7 +87,10 @@ class LLMClient(Protocol):
         messages: list[Message],
         tools: list[ToolSpec],
         system_prompt: str | None = None,
-    ) -> ChatResponse: ...
+        require_tool_call: bool = False,
+    ) -> ChatResponse:
+        """With require_tool_call=True the model must answer with a tool call, not plain text."""
+        ...
 
 
 class LLMError(RuntimeError):

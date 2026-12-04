@@ -37,8 +37,11 @@ class RetryingClient:
         messages: list[Message],
         tools: list[ToolSpec],
         system_prompt: str | None = None,
+        require_tool_call: bool = False,
     ) -> ChatResponse:
-        return self._call(lambda: self._inner.chat(messages, tools, system_prompt))
+        return self._call(
+            lambda: self._inner.chat(messages, tools, system_prompt, require_tool_call)
+        )
 
     def _call[T](self, request: Callable[[], T]) -> T:
         for attempt in range(1, self._max_attempts + 1):
