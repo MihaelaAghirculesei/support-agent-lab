@@ -17,6 +17,7 @@ class LLMSettings:
     timeout_seconds: float
     max_attempts: int = 4
     retry_base_delay_seconds: float = 2.0
+    min_seconds_between_requests: float = 0.0
 
 
 def _require(name: str) -> str:
@@ -37,4 +38,5 @@ def load_settings() -> LLMSettings:
         timeout_seconds=float(os.getenv("LLM_TIMEOUT_SECONDS", "60")),
         max_attempts=int(os.getenv("LLM_MAX_ATTEMPTS", "4")),
         retry_base_delay_seconds=float(os.getenv("LLM_RETRY_BASE_DELAY_SECONDS", "2")),
+        min_seconds_between_requests=float(os.getenv("LLM_MIN_SECONDS_BETWEEN_REQUESTS", "0")),
     )
