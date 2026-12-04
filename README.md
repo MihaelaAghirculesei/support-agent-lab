@@ -1,6 +1,7 @@
 # Support Agent Lab
 
-A customer support AI agent for a fictional German coffee shop: it classifies customer emails,
+A customer support AI agent for *Lindenhain Kaffee*, a **fictional company** (a small German
+online coffee shop, see [`data/`](data/README.md)): it classifies customer emails,
 answers from company documents (RAG), checks orders, cites its sources and escalates to a human
 when unsure. The focus is on **evals**: measuring how reliable the agent is, version after version.
 
