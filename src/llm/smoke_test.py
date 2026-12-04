@@ -1,5 +1,6 @@
 """One real call to the configured model, to check that key and setup work."""
 
+import logging
 import sys
 
 from llm.base import LLMError
@@ -8,6 +9,7 @@ from llm.factory import create_client
 
 
 def main() -> int:
+    logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s")
     try:
         settings = load_settings()
         response = create_client(settings).generate(

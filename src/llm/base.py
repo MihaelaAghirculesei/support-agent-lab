@@ -23,3 +23,7 @@ class LLMClient(Protocol):
 
 class LLMError(RuntimeError):
     """Raised for any provider failure, with a message a human can act on."""
+
+
+class TransientLLMError(LLMError):
+    """A temporary failure (overload, rate limit, timeout): trying again later can succeed."""

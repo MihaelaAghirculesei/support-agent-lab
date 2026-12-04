@@ -15,6 +15,8 @@ class LLMSettings:
     api_key: str
     temperature: float
     timeout_seconds: float
+    max_attempts: int = 4
+    retry_base_delay_seconds: float = 2.0
 
 
 def _require(name: str) -> str:
@@ -33,4 +35,6 @@ def load_settings() -> LLMSettings:
         api_key=_require(f"{provider.upper()}_API_KEY"),
         temperature=float(os.getenv("LLM_TEMPERATURE", "0.0")),
         timeout_seconds=float(os.getenv("LLM_TIMEOUT_SECONDS", "60")),
+        max_attempts=int(os.getenv("LLM_MAX_ATTEMPTS", "4")),
+        retry_base_delay_seconds=float(os.getenv("LLM_RETRY_BASE_DELAY_SECONDS", "2")),
     )

@@ -2,11 +2,15 @@
 
 import time
 
+import httpx2
 from google import genai
 from google.genai import errors, types
 
-from llm.base import LLMError, LLMResponse
+from llm.base import LLMError, LLMResponse, TransientLLMError
 from llm.config import LLMSettings
+
+# Overload, rate limit and gateway errors: worth retrying. Everything else is permanent.
+_TRANSIENT_STATUS_CODES = {408, 429, 500, 502, 503, 504}
 
 
 class GeminiClient:
@@ -29,7 +33,12 @@ class GeminiClient:
                 model=self._model, contents=prompt, config=config
             )
         except errors.APIError as exc:
-            raise LLMError(f"Gemini request failed ({exc.code}): {exc.message}") from exc
+            message = f"Gemini request failed ({exc.code}): {exc.message}"
+            if exc.code in _TRANSIENT_STATUS_CODES:
+                raise TransientLLMError(message) from exc
+            raise LLMError(message) from exc
+        except httpx2.TransportError as exc:  # timeout or network problem
+            raise TransientLLMError(f"Gemini connection failed: {exc!r}") from exc
         latency = time.perf_counter() - started
 
         usage = response.usage_metadata
