@@ -4,7 +4,7 @@ import logging
 import time
 from collections.abc import Callable
 
-from llm.base import LLMClient, LLMResponse, TransientLLMError
+from llm.base import ChatResponse, LLMClient, LLMResponse, Message, ToolSpec, TransientLLMError
 
 logger = logging.getLogger(__name__)
 
@@ -31,6 +31,14 @@ class RetryingClient:
 
     def generate(self, prompt: str, system_prompt: str | None = None) -> LLMResponse:
         return self._call(lambda: self._inner.generate(prompt, system_prompt))
+
+    def chat(
+        self,
+        messages: list[Message],
+        tools: list[ToolSpec],
+        system_prompt: str | None = None,
+    ) -> ChatResponse:
+        return self._call(lambda: self._inner.chat(messages, tools, system_prompt))
 
     def _call[T](self, request: Callable[[], T]) -> T:
         for attempt in range(1, self._max_attempts + 1):

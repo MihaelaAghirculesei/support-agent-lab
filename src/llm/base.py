@@ -1,7 +1,7 @@
 """Provider-agnostic contract that every LLM client must follow."""
 
-from dataclasses import dataclass
-from typing import Protocol
+from dataclasses import dataclass, field
+from typing import Any, Protocol
 
 
 @dataclass(frozen=True)
@@ -15,10 +15,79 @@ class LLMResponse:
     latency_seconds: float
 
 
+# --- Tool calling -----------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class ToolSpec:
+    """Describes a tool to the model: what it does and which arguments it takes (JSON Schema)."""
+
+    name: str
+    description: str
+    parameters: dict[str, Any]
+
+
+@dataclass(frozen=True)
+class ToolCall:
+    """The model asks us to run a tool with these arguments."""
+
+    name: str
+    arguments: dict[str, Any]
+    id: str | None = None
+
+
+@dataclass(frozen=True)
+class UserMessage:
+    text: str
+
+
+@dataclass(frozen=True)
+class AssistantMessage:
+    """What the model said: text, tool calls, or both.
+
+    `raw` keeps the provider's original message so it can be sent back unchanged
+    (Gemini, for example, attaches signatures that must be returned in the history).
+    """
+
+    text: str = ""
+    tool_calls: tuple[ToolCall, ...] = ()
+    raw: Any = field(default=None, compare=False, repr=False)
+
+
+@dataclass(frozen=True)
+class ToolResultMessage:
+    """Our answer to one ToolCall."""
+
+    call: ToolCall
+    result: dict[str, Any]
+
+
+type Message = UserMessage | AssistantMessage | ToolResultMessage
+
+
+@dataclass(frozen=True)
+class ChatResponse:
+    message: AssistantMessage
+    model: str
+    input_tokens: int
+    output_tokens: int
+    latency_seconds: float
+
+
+# --- Client contract --------------------------------------------------------------------------
+
+
 class LLMClient(Protocol):
-    """Anything with this method can be used by the agent, regardless of the provider."""
+    """Anything with these methods can be used by the agent, regardless of the provider."""
 
     def generate(self, prompt: str, system_prompt: str | None = None) -> LLMResponse: ...
+
+    def chat(
+        self,
+        messages: list[Message],
+        tools: list[ToolSpec],
+        system_prompt: str | None = None,
+    ) -> ChatResponse: ...
 
 
 class LLMError(RuntimeError):
