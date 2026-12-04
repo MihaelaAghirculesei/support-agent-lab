@@ -1,0 +1,257 @@
+"""Command line: `uv run evals --split dev` runs every dev email and saves the scores.
+
+uv run evals --split dev --limit 3     # try a few cases first (not saved)
+uv run evals --split dev --label v1    # full run, saved to evals/runs/
+uv run evals --split test --final      # held-out set: only once, at the very end
+"""
+
+import argparse
+import json
+import logging
+import os
+import sys
+from dataclasses import asdict, replace
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+from agent import build_agent
+from agent.config import PROJECT_ROOT, AgentSettings, load_agent_settings
+from evals.cache import ResultCache, fingerprint_files, make_key
+from evals.dataset import Dataset, load_dataset
+from evals.judge import Judge
+from evals.metrics import CaseOutcome, Prices, compute_metrics
+from evals.runner import EvalRunner
+from llm import LLMClient, LLMError, LLMSettings, create_client, load_settings
+
+DATASET_DIR = PROJECT_ROOT / "evals" / "dataset"
+RUNS_DIR = PROJECT_ROOT / "evals" / "runs"
+CACHE_DIR = PROJECT_ROOT / ".cache" / "evals"
+JUDGE_PROMPT = PROJECT_ROOT / "prompts" / "judge" / "v1.md"
+# Everything that can change the agent's answer. A change here invalidates cached results.
+AGENT_FILES = [
+    "src/agent/**/*.py",
+    "src/llm/**/*.py",
+    "src/retrieval/**/*.py",
+    "prompts/agent/**/*.md",
+    "data/docs/*.md",
+    "data/orders.json",
+]
+
+
+def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
+    logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s")
+    args = _parse_args()
+    if args.split == "test" and not args.final:
+        print("The test set is held out. Add --final to run it (once, at the end).")
+        return 2
+    try:
+        return _run(args)
+    except LLMError as exc:
+        print(f"\nERROR: {exc}\nFinished cases are cached: run the same command again to resume.")
+        return 1
+
+
+def _parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Evaluate the support agent.")
+    parser.add_argument("--split", choices=["dev", "test"], required=True)
+    parser.add_argument(
+        "--label", help="Version name shown on the dashboard (default: prompt version)"
+    )
+    parser.add_argument("--limit", type=int, help="Only the first N cases (result is not saved)")
+    parser.add_argument("--ids", help="Comma-separated case ids, e.g. dev-01,dev-07 (not saved)")
+    parser.add_argument("--no-judge", action="store_true", help="Skip the LLM judge")
+    parser.add_argument("--no-cache", action="store_true", help="Ignore and do not write the cache")
+    parser.add_argument("--final", action="store_true", help="Required to run the test split")
+    return parser.parse_args()
+
+
+def _run(args: argparse.Namespace) -> int:
+    dataset = load_dataset(DATASET_DIR / f"{args.split}.json")
+    cases = _select_cases(dataset, args)
+    llm_settings = load_settings()
+    agent_settings = replace(load_agent_settings(), today=dataset.today)
+    client = create_client(llm_settings)
+    judge_model = os.getenv("EVAL_JUDGE_MODEL") or llm_settings.model
+    judge = (
+        None
+        if args.no_judge
+        else Judge(_judge_client(llm_settings, client, judge_model), JUDGE_PROMPT)
+    )
+
+    runner = EvalRunner(
+        agent=build_agent(agent_settings, client),
+        judge=judge,
+        cache=ResultCache(CACHE_DIR, enabled=not args.no_cache),
+        agent_fingerprint=_agent_fingerprint(llm_settings, agent_settings),
+        judge_fingerprint=make_key(judge_model, JUDGE_PROMPT.read_text(encoding="utf-8")),
+        today=dataset.today,
+    )
+    print(f"Running {len(cases)} {args.split} cases with {llm_settings.model}...\n")
+    outcomes = runner.run(cases, _print_case)
+
+    prices = _prices()
+    metrics = compute_metrics(outcomes, prices)
+    _print_summary(metrics)
+    if len(cases) == len(dataset.cases):
+        config = _run_config(args, llm_settings, agent_settings, judge_model, prices)
+        path = _save_run(
+            args.label or agent_settings.prompt_version, dataset, config, metrics, outcomes
+        )
+        print(f"\nSaved: {path.relative_to(PROJECT_ROOT)}")
+    else:
+        print("\n(partial run: not saved)")
+    return 0
+
+
+def _select_cases(dataset: Dataset, args: argparse.Namespace) -> list:
+    cases = list(dataset.cases)
+    if args.ids:
+        wanted = {i.strip() for i in args.ids.split(",")}
+        cases = [c for c in cases if c.id in wanted]
+    if args.limit:
+        cases = cases[: args.limit]
+    return cases
+
+
+def _judge_client(settings: LLMSettings, agent_client: LLMClient, judge_model: str) -> LLMClient:
+    if judge_model == settings.model:
+        return agent_client  # one client = one shared rate limit
+    return create_client(replace(settings, model=judge_model, temperature=0.0))
+
+
+def _agent_fingerprint(llm: LLMSettings, agent: AgentSettings) -> str:
+    settings = {
+        "model": llm.model,
+        "temperature": llm.temperature,
+        "prompt_version": agent.prompt_version,
+        "max_steps": agent.max_steps,
+        "top_k": agent.top_k,
+        "refund_threshold_eur": agent.refund_threshold_eur,
+    }
+    return make_key(settings, fingerprint_files(PROJECT_ROOT, AGENT_FILES))
+
+
+def _prices() -> Prices:
+    return Prices(
+        input_per_mtok=float(os.getenv("LLM_PRICE_INPUT_USD_PER_MTOK", "0")),
+        output_per_mtok=float(os.getenv("LLM_PRICE_OUTPUT_USD_PER_MTOK", "0")),
+    )
+
+
+def _print_case(outcome: CaseOutcome, from_cache: bool) -> None:
+    c, r = outcome.checks, outcome.result
+    problems = [
+        *([] if c.category_ok else [f"category={r.category}"]),
+        *([] if c.escalation_ok else [f"escalated={r.escalated}"]),
+        *[f"missing fact {group[0]!r}" for group in c.missing_facts],
+        *[f"missing source {group[0]!r}" for group in c.missing_docs],
+        *[f"forbidden {text!r}" for text in c.forbidden_found],
+        *(
+            ["invented information"]
+            if outcome.verdict and outcome.verdict.invented_information
+            else []
+        ),
+        *(["judge error"] if outcome.verdict and outcome.verdict.error else []),
+    ]
+    status = "PASS" if outcome.passed else "FAIL"
+    source = "cache" if from_cache else f"{r.latency_seconds:4.1f} s"
+    print(f"{status}  {outcome.case.id:<8} [{source:>7}]  {'; '.join(problems)}")
+
+
+def _print_summary(m: dict[str, Any]) -> None:
+    def pct(value: float | None) -> str:
+        return "n/a" if value is None else f"{value:.0%}"
+
+    print("\n" + "-" * 52)
+    print(f"Correct answers        {pct(m['correct_answers']):>6}")
+    print(f"Invented information   {pct(m['invented_information']):>6}   (lower is better)")
+    print(
+        f"Correct escalations    {pct(m['correct_escalations']):>6}   "
+        f"({m['missed_escalations']} missed, {m['unnecessary_escalations']} unnecessary)"
+    )
+    seconds, cost = m["avg_latency_seconds"], m["avg_cost_usd"]
+    print(f"Avg time / cost        {seconds:>5} s   ${cost:.5f} per email")
+    print(f"Category accuracy      {pct(m['category_accuracy']):>6}")
+    print(f"All checks passed      {pct(m['all_checks_passed']):>6}")
+    print(f"Avg tone (1-5)         {m['avg_tone'] or 'n/a':>6}   judge errors: {m['judge_errors']}")
+    print("-" * 52)
+
+
+def _run_config(
+    args: argparse.Namespace,
+    llm: LLMSettings,
+    agent: AgentSettings,
+    judge_model: str,
+    prices: Prices,
+) -> dict[str, Any]:
+    return {
+        "model": llm.model,
+        "temperature": llm.temperature,
+        "prompt_version": agent.prompt_version,
+        "retriever": "bm25",
+        "top_k": agent.top_k,
+        "max_steps": agent.max_steps,
+        "refund_threshold_eur": agent.refund_threshold_eur,
+        "judge_model": None if args.no_judge else judge_model,
+        "judge_prompt": JUDGE_PROMPT.relative_to(PROJECT_ROOT).as_posix(),
+        "prices_usd_per_mtok": asdict(prices),
+        "code_fingerprint": fingerprint_files(PROJECT_ROOT, AGENT_FILES),
+    }
+
+
+def _save_run(
+    label: str,
+    dataset: Dataset,
+    config: dict[str, Any],
+    metrics: dict[str, Any],
+    outcomes: list[CaseOutcome],
+) -> Path:
+    started = datetime.now().astimezone()
+    record = {
+        "label": label,
+        "split": dataset.split,
+        "timestamp": started.isoformat(timespec="seconds"),
+        "today": dataset.today,
+        "config": config,
+        "metrics": metrics,
+        "cases": [_case_record(o) for o in outcomes],
+    }
+    RUNS_DIR.mkdir(parents=True, exist_ok=True)
+    path = RUNS_DIR / f"{started:%Y%m%d-%H%M%S}_{label}_{dataset.split}.json"
+    path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return path
+
+
+def _case_record(o: CaseOutcome) -> dict[str, Any]:
+    r = o.result
+    return {
+        "id": o.case.id,
+        "tags": list(o.case.tags),
+        "passed": o.passed,
+        "expected": {
+            "category": sorted(o.case.expected.categories),
+            "escalate": o.case.expected.escalate,
+        },
+        "result": {
+            "category": r.category,
+            "escalated": r.escalated,
+            "escalation_reason": r.escalation_reason,
+            "sources": r.sources,
+            "orders_checked": r.orders_checked,
+            "tools": [{"tool": s.tool, "arguments": s.arguments} for s in r.steps],
+            "finished": r.finished,
+            "reply": r.reply,
+            "input_tokens": r.input_tokens,
+            "output_tokens": r.output_tokens,
+            "latency_seconds": round(r.latency_seconds, 2),
+        },
+        "checks": {**asdict(o.checks), "answer_ok": o.checks.answer_ok},
+        "invented_information": o.invented_information,
+        "judge": asdict(o.verdict) if o.verdict else None,
+    }
+
+
+if __name__ == "__main__":
+    sys.exit(main())

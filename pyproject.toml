@@ -13,6 +13,7 @@ dependencies = [
 [project.scripts]
 smoke-test = "llm.smoke_test:main"
 agent = "agent.cli:main"
+evals = "evals.cli:main"
 
 [dependency-groups]
 dev = [
