@@ -48,3 +48,26 @@ Short records of technical choices and their trade-offs.
 ## 009 – Fixed "today" for evals
 - Return windows and delivery times depend on the date. `AGENT_TODAY` pins it, so eval results
   do not change from one day to the next.
+
+## 010 – Evals run on `gemini-3.5-flash-lite`
+- **Why:** `gemini-3.8-flash` answered 503/504 for hours on the free tier (2026-12-04), while
+  Flash-Lite was stable. Every version must be measured on the same model, otherwise a v1 → v2
+  difference could come from the model and not from our change.
+- **Trade-off:** a smaller model makes more mistakes, which also leaves more room to show
+  measured improvements. Switching model later means re-running all versions.
+- Free-tier requests may be used by Google to improve its products; the data here is fictional.
+
+## 011 – Exact checks first, LLM judge second
+- **Why:** category, escalation, required facts, cited documents and forbidden text are checked
+  by plain code: free, instant and repeatable. A second model is used only for what code cannot
+  check: claims not backed by the tool results ("invented information") and tone.
+- **Caveat:** the judge is the same model as the agent, so it may share its blind spots.
+  Forbidden-text checks give an independent signal; a stronger judge model can be set with
+  `EVAL_JUDGE_MODEL`.
+
+## 012 – Reproducible eval runs
+- Fixed dataset with a pinned date, temperature 0, and every run file stores model, prompt
+  version, retriever, settings and a fingerprint of code, prompts and data.
+- Results are cached by that fingerprint, so re-running unchanged code costs nothing, and the
+  held-out test split refuses to run without `--final`.
+- Latency counts model and tool time only, not free-tier pauses and retries.
