@@ -1,0 +1,53 @@
+from agent.orders import OrderRepository
+from agent.tools import Toolbox
+from agent_fakes import CHUNK, ORDER, FakeRetriever, submit
+from llm import ToolCall
+
+
+def _toolbox(sender: str = "lukas.schneider@example.com") -> Toolbox:
+    return Toolbox(FakeRetriever(), OrderRepository([ORDER]), sender, top_k=3)
+
+
+def test_get_order_returns_details_to_the_customer_who_ordered() -> None:
+    result = _toolbox(sender="Lukas.Schneider@example.com").execute(
+        ToolCall("get_order", {"order_id": " lk-10002 "})
+    )
+
+    assert result["verified"] is True
+    assert result["order"]["status"] == "Versendet"
+
+
+def test_get_order_hides_details_from_other_senders() -> None:
+    toolbox = _toolbox(sender="someone.else@example.com")
+
+    result = toolbox.execute(ToolCall("get_order", {"order_id": "LK-10002"}))
+
+    assert result["verified"] is False
+    assert "order" not in result
+    assert toolbox.orders_checked == ["LK-10002"]
+
+
+def test_get_order_rejects_unknown_and_malformed_ids() -> None:
+    toolbox = _toolbox()
+
+    assert toolbox.execute(ToolCall("get_order", {"order_id": "LK-99999"}))["found"] is False
+    assert "Invalid format" in toolbox.execute(ToolCall("get_order", {"order_id": "12"}))["message"]
+
+
+def test_submit_keeps_only_sources_that_search_really_returned() -> None:
+    toolbox = _toolbox()
+    toolbox.execute(ToolCall("search_docs", {"query": "Sendungsnummer"}))
+
+    result = toolbox.execute(submit(sources=[CHUNK.source_id, "invented#source"]))
+
+    assert toolbox.submission is not None
+    assert toolbox.submission.sources == [CHUNK.source_id]
+    assert result["ignored_sources"] == ["invented#source"]
+
+
+def test_bad_arguments_and_unknown_tools_become_errors_for_the_model() -> None:
+    toolbox = _toolbox()
+
+    assert "Invalid arguments" in toolbox.execute(submit(category="banana"))["error"]
+    assert "Unknown tool" in toolbox.execute(ToolCall("delete_order", {}))["error"]
+    assert toolbox.submission is None
