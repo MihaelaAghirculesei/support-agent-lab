@@ -47,3 +47,11 @@ class AgentResult:
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "AgentResult":
+        """Inverse of to_dict, used to read cached results back."""
+        values = dict(data)
+        values["category"] = Category(values["category"])
+        values["steps"] = [ToolStep(**step) for step in values["steps"]]
+        return cls(**values)
