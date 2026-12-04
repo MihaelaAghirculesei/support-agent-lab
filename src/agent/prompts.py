@@ -1,4 +1,4 @@
-"""Loads versioned prompt files from prompts/<version>/ and fills in their $placeholders."""
+"""Loads versioned prompt files from prompts/agent/<version>/ and fills in their $placeholders."""
 
 from dataclasses import dataclass
 from pathlib import Path

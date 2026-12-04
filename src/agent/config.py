@@ -19,7 +19,7 @@ class AgentSettings:
     today: str  # fixed in evals so results do not change from one day to the next
     docs_dir: Path = PROJECT_ROOT / "data" / "docs"
     orders_path: Path = PROJECT_ROOT / "data" / "orders.json"
-    prompts_dir: Path = PROJECT_ROOT / "prompts"
+    prompts_dir: Path = PROJECT_ROOT / "prompts" / "agent"
 
 
 def load_agent_settings() -> AgentSettings:

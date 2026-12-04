@@ -7,7 +7,7 @@ from agent.prompts import PromptSet
 from agent_fakes import CHUNK, ORDER, FakeRetriever, ScriptedClient, submit
 from llm import ToolCall, ToolResultMessage, UserMessage
 
-PROMPTS_DIR = Path(__file__).resolve().parents[1] / "prompts"
+PROMPTS_DIR = Path(__file__).resolve().parents[1] / "prompts" / "agent"
 EMAIL = CustomerEmail("lukas.schneider@example.com", "Paket?", "Wo ist LK-10002?")
 
 
