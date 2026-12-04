@@ -53,6 +53,6 @@ class RetryingClient:
                         f"{exc} (gave up after {attempt} attempts, try again later)"
                     ) from exc
                 delay = self._base_delay * 2 ** (attempt - 1)
-                logger.warning("Attempt %d failed: %s. Retrying in %.0f s.", attempt, exc, delay)
+                logger.warning("Attempt %d failed (%s). Retrying in %.0f s.", attempt, exc, delay)
                 self._sleep(delay)
         raise AssertionError("unreachable")  # the loop always returns or raises
