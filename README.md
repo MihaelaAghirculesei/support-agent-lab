@@ -20,6 +20,8 @@ uv run smoke-test               # one real call to the model
 uv run agent examples/emails/02_bestellstatus.json   # answer one customer email
 uv run evals --split dev --limit 3                   # quick eval on 3 emails (not saved)
 uv run evals --split dev --label v1                  # full eval, saved to evals/runs/
+uv run evals --compare                               # version table v1 -> vN (no API calls)
+uv run evals --judge-review                          # how often the judge model is right (no API calls)
 uv run pytest                   # tests (mocked model: free and offline)
 ```
 
