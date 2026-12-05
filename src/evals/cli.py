@@ -5,6 +5,7 @@ uv run evals --split dev --label v1    # full run, saved to evals/runs/
 uv run evals --split test --final      # held-out set: only once, at the very end
 uv run evals --rescore                 # re-apply current checks to all saved runs
 uv run evals --judge-review            # compare the judge with human review (no API)
+uv run evals --compare                 # version table v1 -> vN as Markdown (no API)
 """
 
 import argparse
@@ -20,6 +21,7 @@ from typing import Any
 from agent import build_agent
 from agent.config import PROJECT_ROOT, AgentSettings, load_agent_settings
 from evals.cache import ResultCache, fingerprint_files, make_key
+from evals.compare import comparison_rows, latest_runs, to_markdown
 from evals.dataset import Dataset, load_dataset
 from evals.judge import Judge
 from evals.judge_review import judge_precision, load_reviews, review_run
@@ -53,8 +55,12 @@ def main() -> int:
         return _rescore_all()
     if args.judge_review:
         return _judge_review()
+    if args.compare:
+        rows = comparison_rows(latest_runs(RUNS_DIR, "dev"), load_reviews(JUDGE_REVIEW))
+        print(to_markdown(rows))
+        return 0
     if args.split is None:
-        print("Choose --split dev or --split test (or --rescore, --judge-review).")
+        print("Choose --split dev or --split test (or --rescore, --judge-review, --compare).")
         return 2
     if args.split == "test" and not args.final:
         print("The test set is held out. Add --final to run it (once, at the end).")
@@ -84,6 +90,9 @@ def _parse_args() -> argparse.Namespace:
         "--judge-review",
         action="store_true",
         help="Compare judge flags with the human review in evals/judge_review.json (no API)",
+    )
+    parser.add_argument(
+        "--compare", action="store_true", help="Print the dev-set version table (no API)"
     )
     return parser.parse_args()
 
