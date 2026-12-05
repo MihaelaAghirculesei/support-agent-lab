@@ -4,6 +4,7 @@ uv run evals --split dev --limit 3     # try a few cases first (not saved)
 uv run evals --split dev --label v1    # full run, saved to evals/runs/
 uv run evals --split test --final      # held-out set: only once, at the very end
 uv run evals --rescore                 # re-apply current checks to all saved runs
+uv run evals --judge-review            # compare the judge with human review (no API)
 """
 
 import argparse
@@ -21,6 +22,7 @@ from agent.config import PROJECT_ROOT, AgentSettings, load_agent_settings
 from evals.cache import ResultCache, fingerprint_files, make_key
 from evals.dataset import Dataset, load_dataset
 from evals.judge import Judge
+from evals.judge_review import judge_precision, load_reviews, review_run
 from evals.metrics import CaseOutcome, Prices, compute_metrics
 from evals.rescore import rescore_run
 from evals.runner import EvalRunner
@@ -31,6 +33,7 @@ DATASET_DIR = PROJECT_ROOT / "evals" / "dataset"
 RUNS_DIR = PROJECT_ROOT / "evals" / "runs"
 CACHE_DIR = PROJECT_ROOT / ".cache" / "evals"
 JUDGE_PROMPT = PROJECT_ROOT / "prompts" / "judge" / "v1.md"
+JUDGE_REVIEW = PROJECT_ROOT / "evals" / "judge_review.json"
 # Everything that can change the agent's answer. A change here invalidates cached results.
 AGENT_FILES = [
     "src/agent/**/*.py",
@@ -48,8 +51,10 @@ def main() -> int:
     args = _parse_args()
     if args.rescore:
         return _rescore_all()
+    if args.judge_review:
+        return _judge_review()
     if args.split is None:
-        print("Choose --split dev or --split test (or --rescore).")
+        print("Choose --split dev or --split test (or --rescore, --judge-review).")
         return 2
     if args.split == "test" and not args.final:
         print("The test set is held out. Add --final to run it (once, at the end).")
@@ -74,6 +79,11 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--final", action="store_true", help="Required to run the test split")
     parser.add_argument(
         "--rescore", action="store_true", help="Re-apply current checks to saved runs (no API)"
+    )
+    parser.add_argument(
+        "--judge-review",
+        action="store_true",
+        help="Compare judge flags with the human review in evals/judge_review.json (no API)",
     )
     return parser.parse_args()
 
@@ -125,6 +135,30 @@ def _rescore_all() -> int:
             f"{path.stem:<34} {m['correct_answers']:>8.0%} {m['invented_information']:>9.0%} "
             f"{m['correct_escalations']:>7.0%} {m['claimed_actions']:>8}"
         )
+    return 0
+
+
+def _judge_review() -> int:
+    reviews = load_reviews(JUDGE_REVIEW)
+    runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(RUNS_DIR.glob("*.json"))]
+    summaries = [review_run(run, reviews) for run in runs]
+    header = f"{'run':<6} {'flags':>6} {'real':>5} {'false':>6}"
+    print(f"{header} {'invented: judge':>16} {'reviewed':>9}")
+    for s in summaries:
+        flags = s.real + s.false_alarms + len(s.unreviewed)
+        print(
+            f"{s.run:<6} {flags:>6} {s.real:>5} {s.false_alarms:>6} "
+            f"{s.invented_by_judge / s.cases:>16.0%} {s.invented_after_review / s.cases:>9.0%}"
+        )
+    precision = judge_precision(summaries)
+    shown = "n/a" if precision is None else f"{precision:.0%}"
+    print(f"\nJudge precision: {shown} (share of flagged claims that a person confirmed)")
+    unreviewed = [c for s in summaries for c in s.unreviewed]
+    if unreviewed:
+        print(f"\n{len(unreviewed)} flag(s) not reviewed yet (counted as real). Add them to")
+        print(f"{JUDGE_REVIEW.relative_to(PROJECT_ROOT)}:")
+        for c in unreviewed:
+            print(f"  {c.run} {c.case}: {c.claim}")
     return 0
 
 
