@@ -3,6 +3,7 @@
 uv run evals --split dev --limit 3     # try a few cases first (not saved)
 uv run evals --split dev --label v1    # full run, saved to evals/runs/
 uv run evals --split test --final      # held-out set: only once, at the very end
+uv run evals --rescore                 # re-apply current checks to all saved runs
 """
 
 import argparse
@@ -21,6 +22,7 @@ from evals.cache import ResultCache, fingerprint_files, make_key
 from evals.dataset import Dataset, load_dataset
 from evals.judge import Judge
 from evals.metrics import CaseOutcome, Prices, compute_metrics
+from evals.rescore import rescore_run
 from evals.runner import EvalRunner
 from llm import LLMClient, LLMError, LLMSettings, create_client, load_settings
 from llm.embeddings import load_embedding_settings
@@ -44,6 +46,11 @@ def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s")
     args = _parse_args()
+    if args.rescore:
+        return _rescore_all()
+    if args.split is None:
+        print("Choose --split dev or --split test (or --rescore).")
+        return 2
     if args.split == "test" and not args.final:
         print("The test set is held out. Add --final to run it (once, at the end).")
         return 2
@@ -56,7 +63,7 @@ def main() -> int:
 
 def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Evaluate the support agent.")
-    parser.add_argument("--split", choices=["dev", "test"], required=True)
+    parser.add_argument("--split", choices=["dev", "test"])
     parser.add_argument(
         "--label", help="Version name shown on the dashboard (default: prompt version)"
     )
@@ -65,6 +72,9 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--no-judge", action="store_true", help="Skip the LLM judge")
     parser.add_argument("--no-cache", action="store_true", help="Ignore and do not write the cache")
     parser.add_argument("--final", action="store_true", help="Required to run the test split")
+    parser.add_argument(
+        "--rescore", action="store_true", help="Re-apply current checks to saved runs (no API)"
+    )
     return parser.parse_args()
 
 
@@ -103,6 +113,18 @@ def _run(args: argparse.Namespace) -> int:
         print(f"\nSaved: {path.relative_to(PROJECT_ROOT)}")
     else:
         print("\n(partial run: not saved)")
+    return 0
+
+
+def _rescore_all() -> int:
+    paths = sorted(RUNS_DIR.glob("*.json"))
+    print(f"{'run':<34} {'correct':>8} {'invented':>9} {'escal.':>7} {'actions':>8}")
+    for path in paths:
+        m = rescore_run(path, DATASET_DIR)["metrics"]
+        print(
+            f"{path.stem:<34} {m['correct_answers']:>8.0%} {m['invented_information']:>9.0%} "
+            f"{m['correct_escalations']:>7.0%} {m['claimed_actions']:>8}"
+        )
     return 0
 
 
@@ -254,6 +276,8 @@ def _case_record(o: CaseOutcome) -> dict[str, Any]:
             "orders_checked": r.orders_checked,
             "tools": [{"tool": s.tool, "arguments": s.arguments} for s in r.steps],
             "finished": r.finished,
+            "proposed_action": r.proposed_action,
+            "action_details": r.action_details,
             "reply": r.reply,
             "input_tokens": r.input_tokens,
             "output_tokens": r.output_tokens,
