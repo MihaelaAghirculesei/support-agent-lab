@@ -8,7 +8,7 @@ from llm.gemini_client import GeminiClient
 from llm.retry import RetryingClient
 from llm.throttle import ThrottledClient
 
-# Adding a provider (e.g. Claude, OpenAI) = one new client class + one line here.
+# Adding a provider (e.g. OpenAI, Mistral) = one new client class + one line here.
 _PROVIDERS: dict[str, Callable[[LLMSettings], LLMClient]] = {
     "gemini": GeminiClient,
 }
