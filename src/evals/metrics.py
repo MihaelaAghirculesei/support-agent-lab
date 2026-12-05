@@ -2,7 +2,7 @@
 
 from collections import defaultdict
 from dataclasses import dataclass
-from statistics import mean
+from statistics import mean, median
 from typing import Any
 
 from agent import AgentResult
@@ -68,6 +68,8 @@ def compute_metrics(outcomes: list[CaseOutcome], prices: Prices) -> dict[str, An
             o.verdict is not None and o.verdict.error is not None for o in outcomes
         ),
         "unfinished_runs": sum(not o.result.finished for o in outcomes),
+        # Median is the headline: one stalled request (e.g. laptop asleep) must not dominate.
+        "median_latency_seconds": round(median(o.result.latency_seconds for o in outcomes), 2),
         "avg_latency_seconds": round(mean(o.result.latency_seconds for o in outcomes), 2),
         "avg_input_tokens": round(mean(o.result.input_tokens for o in outcomes)),
         "avg_output_tokens": round(mean(o.result.output_tokens for o in outcomes)),

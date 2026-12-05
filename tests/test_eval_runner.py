@@ -57,6 +57,7 @@ def test_metrics_follow_the_definitions(tmp_path: Path) -> None:
     assert metrics["missed_escalations"] == 1
     assert metrics["unnecessary_escalations"] == 0
     assert metrics["invented_information"] == 0.0
+    assert metrics["median_latency_seconds"] == 2.0
     assert metrics["avg_cost_usd"] == 0.00055  # 1000 * 0.30/1e6 + 100 * 2.50/1e6
     assert metrics["pass_rate_by_tag"] == {"plain_tag": 0.5}
 

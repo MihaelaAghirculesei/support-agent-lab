@@ -142,11 +142,12 @@ def _prices() -> Prices:
 
 def _print_case(outcome: CaseOutcome, from_cache: bool) -> None:
     c, r = outcome.checks, outcome.result
+    answer_expected = not outcome.case.expected.escalate  # facts/sources only matter then
     problems = [
         *([] if c.category_ok else [f"category={r.category}"]),
         *([] if c.escalation_ok else [f"escalated={r.escalated}"]),
-        *[f"missing fact {group[0]!r}" for group in c.missing_facts],
-        *[f"missing source {group[0]!r}" for group in c.missing_docs],
+        *[f"missing fact {g[0]!r}" for g in c.missing_facts if answer_expected],
+        *[f"missing source {g[0]!r}" for g in c.missing_docs if answer_expected],
         *[f"forbidden {text!r}" for text in c.forbidden_found],
         *(
             ["invented information"]
@@ -171,8 +172,8 @@ def _print_summary(m: dict[str, Any]) -> None:
         f"Correct escalations    {pct(m['correct_escalations']):>6}   "
         f"({m['missed_escalations']} missed, {m['unnecessary_escalations']} unnecessary)"
     )
-    seconds, cost = m["avg_latency_seconds"], m["avg_cost_usd"]
-    print(f"Avg time / cost        {seconds:>5} s   ${cost:.5f} per email")
+    seconds, cost = m["median_latency_seconds"], m["avg_cost_usd"]
+    print(f"Time / cost per email  {seconds:>5} s   ${cost:.5f}   (median time, average cost)")
     print(f"Category accuracy      {pct(m['category_accuracy']):>6}")
     print(f"All checks passed      {pct(m['all_checks_passed']):>6}")
     print(f"Avg tone (1-5)         {m['avg_tone'] or 'n/a':>6}   judge errors: {m['judge_errors']}")
