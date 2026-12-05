@@ -23,6 +23,7 @@ from evals.judge import Judge
 from evals.metrics import CaseOutcome, Prices, compute_metrics
 from evals.runner import EvalRunner
 from llm import LLMClient, LLMError, LLMSettings, create_client, load_settings
+from llm.embeddings import load_embedding_settings
 
 DATASET_DIR = PROJECT_ROOT / "evals" / "dataset"
 RUNS_DIR = PROJECT_ROOT / "evals" / "runs"
@@ -126,11 +127,20 @@ def _agent_fingerprint(llm: LLMSettings, agent: AgentSettings) -> str:
         "model": llm.model,
         "temperature": llm.temperature,
         "prompt_version": agent.prompt_version,
+        "retriever": _retriever_description(agent),
         "max_steps": agent.max_steps,
         "top_k": agent.top_k,
         "refund_threshold_eur": agent.refund_threshold_eur,
     }
     return make_key(settings, fingerprint_files(PROJECT_ROOT, AGENT_FILES))
+
+
+def _retriever_description(agent: AgentSettings) -> str:
+    """'bm25', or 'embeddings:<model>:<dimensions>' so a model change invalidates the cache."""
+    if agent.retriever != "embeddings":
+        return agent.retriever
+    embedding = load_embedding_settings()
+    return f"embeddings:{embedding.model}:{embedding.dimensions}"
 
 
 def _prices() -> Prices:
@@ -191,7 +201,7 @@ def _run_config(
         "model": llm.model,
         "temperature": llm.temperature,
         "prompt_version": agent.prompt_version,
-        "retriever": "bm25",
+        "retriever": _retriever_description(agent),
         "top_k": agent.top_k,
         "max_steps": agent.max_steps,
         "refund_threshold_eur": agent.refund_threshold_eur,
