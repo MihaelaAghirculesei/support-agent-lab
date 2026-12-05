@@ -221,7 +221,8 @@ def _save_run(
     }
     RUNS_DIR.mkdir(parents=True, exist_ok=True)
     path = RUNS_DIR / f"{started:%Y%m%d-%H%M%S}_{label}_{dataset.split}.json"
-    path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    text = json.dumps(record, ensure_ascii=False, indent=2) + "\n"
+    path.write_text(text, encoding="utf-8", newline="\n")  # same bytes on every OS
     return path
 
 
