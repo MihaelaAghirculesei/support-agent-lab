@@ -71,3 +71,33 @@ Short records of technical choices and their trade-offs.
 - Results are cached by that fingerprint, so re-running unchanged code costs nothing, and the
   held-out test split refuses to run without `--final`.
 - Latency counts model and tool time only, not free-tier pauses and retries.
+
+## 013 – Free-tier budget: 500 requests per day
+- **Found:** the v3 run stopped with HTTP 429 after ~500 requests of `gemini-3.5-flash-lite` in
+  one day (limit reported by the API; not listed on the public rate-limit page).
+- **Consequence:** a full dev run costs about 200 requests (agent + judge), so at most two
+  versions per day. Runs resume from the cache after the daily reset, and quick checks use
+  `--ids` on a few cases first.
+
+## 014 – Embeddings: `gemini-embedding-001`, 768 dimensions
+- **Why:** a probe on the compound-word case ranked the *Versandkosten* section first.
+  `gemini-embedding-2` returned one vector for a list of three texts (it treats the list as one
+  input), so the established model was chosen. 768 dimensions are a quarter of the full size
+  and enough for 82 short sections.
+- **How:** section vectors are computed once and cached on disk; queries use the
+  `RETRIEVAL_QUERY` task type, sections `RETRIEVAL_DOCUMENT`.
+- **Fair comparison:** v3 was run from a git worktree at its own commit, so later code changes
+  (v4) could not leak into its numbers.
+
+## 015 – Proposed actions instead of performed actions
+- **Why:** with prompt v2 the agent told a customer "we have cancelled your order", although it
+  cannot cancel anything. The final answer now carries a `proposed_action` (cancel, return label,
+  refund...) that a human approves; the prompt forbids claiming completed actions, and an exact
+  check flags such sentences in every run.
+- **Also in code:** `get_order` returns the days since order, shipping and delivery, because
+  the model miscounted deadlines.
+
+## 016 – New checks are applied to all versions
+- `uv run evals --rescore` re-applies the current exact checks to every saved run, without
+  calling a model. When the claimed-action check was added, v1–v3 were rescored so all versions
+  are judged by the same rules.
