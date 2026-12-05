@@ -78,27 +78,26 @@ class GeminiClient:
         self, contents: str | list[types.Content], config: types.GenerateContentConfig
     ) -> tuple[types.GenerateContentResponse, float]:
         started = time.perf_counter()
-        response = _translate_errors(
+        response = translate_errors(
+            "Gemini request",
             lambda: self._client.models.generate_content(
                 model=self._model, contents=contents, config=config
-            )
+            ),
         )
         return response, time.perf_counter() - started
 
 
-def _translate_errors(
-    request: Callable[[], types.GenerateContentResponse],
-) -> types.GenerateContentResponse:
+def translate_errors[T](what: str, request: Callable[[], T]) -> T:
     """Turns SDK and network exceptions into our own LLMError / TransientLLMError."""
     try:
         return request()
     except errors.APIError as exc:
-        message = f"Gemini request failed ({exc.code}): {exc.message}"
+        message = f"{what} failed ({exc.code}): {exc.message}"
         if exc.code in _TRANSIENT_STATUS_CODES:
             raise TransientLLMError(message) from exc
         raise LLMError(message) from exc
     except httpx2.TransportError as exc:  # timeout or network problem
-        raise TransientLLMError(f"Gemini connection failed: {exc!r}") from exc
+        raise TransientLLMError(f"{what}: connection failed: {exc!r}") from exc
 
 
 def _token_counts(response: types.GenerateContentResponse) -> tuple[int, int]:
