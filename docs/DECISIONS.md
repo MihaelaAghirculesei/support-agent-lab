@@ -101,3 +101,18 @@ Short records of technical choices and their trade-offs.
 - `uv run evals --rescore` re-applies the current exact checks to every saved run, without
   calling a model. When the claimed-action check was added, v1–v3 were rescored so all versions
   are judged by the same rules.
+
+## 017 – Refund threshold: the model states the amount, code decides
+- **Why:** in the v4 run the agent accepted a 1.263,90 € return without escalation. Three reruns
+  of the same case passed, so the model applies the 150 € rule most of the time, not always.
+  For a rule with money at stake, "most of the time" is not enough.
+- **How:** `submit_reply` has a required `refund_amount_eur`. Above `AGENT_REFUND_THRESHOLD_EUR`
+  the tool escalates the case itself and asks the model for a holding reply.
+- **Why not the order total:** code alone could compare the order total with 150 €, but one
+  returned 14,90 € item from a 663,90 € order (dev-23) would then be escalated for nothing, and
+  so would a return the rules refuse. Only the model can tell which items and whether money is
+  due; code then applies the limit, which the model cannot skip.
+- **Known limit:** if the model states a wrong amount (e.g. 0 for a large refund), the rule does
+  not fire. A probe on the five refund cases gave the correct amount in all five.
+- **Measured as v5** (prompt v3 unchanged), so the effect of this change is not mixed with
+  prompt edits.

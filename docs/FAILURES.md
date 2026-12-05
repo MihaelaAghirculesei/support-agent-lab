@@ -92,13 +92,15 @@ Runs: `20261205-075845_v2_dev`, `20261205-103551_v3_dev`, `20261205-165147_v4_de
 
 ### F6 – Missed refund escalation (v4, dev-22) – the riskiest failure
 A 1.263,90 € machine return is accepted without escalation. The policy (refunds above 150 €
-need approval) is unchanged in the prompt, but the model no longer applies it.
+need approval) is unchanged in the prompt. Three reruns without cache passed, so the model
+applies the rule inconsistently (1 miss in 4 runs) rather than not at all; dev-31 (F7) missed
+in 2 of 4 runs.
 v3 escalated the same case **for the wrong reason**: it miscounted the delivery date and
 believed the 30-day window had passed, then added the amount. With correct dates (v4) the
 amount alone did not trigger the rule. A threshold that matters this much should not depend on
 the model remembering it.
-**Planned fix:** enforce the refund threshold in code: a return or refund on an order above
-`AGENT_REFUND_THRESHOLD_EUR` is always escalated, whatever the model decides.
+**Fix (v5):** the model states the refund amount, code escalates above the threshold
+(DECISIONS 017). The order total was rejected as trigger: it would escalate dev-23 for nothing.
 
 ### F7 – Missed warranty escalation and a wrong year (v4, dev-31)
 A 2,5-year-old machine "drips": the agent answers that the warranty has expired, although the
@@ -125,6 +127,9 @@ therefore an upper bound; see F4.
 - With 35 cases one case is about 3 percentage points, and the judge alone moved cases between
   scorings (F4). The v3 → v4 drop in correct answers (90 % → 86 %) is one case plus noise; the
   two **missed escalations** are the real regression, because they are found by exact checks.
+- A single run hides this kind of instability: an exact-check failure should be rerun a few
+  times before it is called a regression. Repeated runs per case (pass rate over k runs) would
+  make the headline numbers more robust, at k times the free-tier cost.
 - v3 → v4 changed two things at once (prompt and `get_order` output). That was a shortcut to
   save free-tier quota; it makes it impossible to say which change caused F6.
 
