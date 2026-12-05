@@ -48,6 +48,7 @@ def _outcome(record: dict[str, Any], case: EvalCase) -> CaseOutcome:
             "steps": [ToolStep(t["tool"], t["arguments"], {}).__dict__ for t in r["tools"]],
             "proposed_action": r.get("proposed_action", "none"),
             "action_details": r.get("action_details", ""),
+            "refund_amount_eur": r.get("refund_amount_eur", 0.0),
             "input_tokens": r["input_tokens"],
             "output_tokens": r["output_tokens"],
             "latency_seconds": r["latency_seconds"],

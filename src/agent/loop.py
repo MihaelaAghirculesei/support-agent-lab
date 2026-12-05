@@ -85,6 +85,7 @@ class SupportAgent:
             sources=submission.sources if submission else [],
             proposed_action=submission.proposed_action if submission else ProposedAction.NONE,
             action_details=submission.action_details if submission else "",
+            refund_amount_eur=submission.refund_amount_eur if submission else 0.0,
             orders_checked=toolbox.orders_checked,
             escalated=escalation_reason is not None,
             escalation_reason=escalation_reason,

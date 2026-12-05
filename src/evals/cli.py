@@ -278,6 +278,7 @@ def _case_record(o: CaseOutcome) -> dict[str, Any]:
             "finished": r.finished,
             "proposed_action": r.proposed_action,
             "action_details": r.action_details,
+            "refund_amount_eur": r.refund_amount_eur,
             "reply": r.reply,
             "input_tokens": r.input_tokens,
             "output_tokens": r.output_tokens,

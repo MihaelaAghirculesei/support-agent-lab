@@ -55,6 +55,7 @@ class AgentResult:
     steps: list[ToolStep] = field(default_factory=list)
     proposed_action: ProposedAction = ProposedAction.NONE  # for a human to approve
     action_details: str = ""
+    refund_amount_eur: float = 0.0  # as stated by the model; the threshold is checked in code
     model: str = ""
     prompt_version: str = ""
     input_tokens: int = 0

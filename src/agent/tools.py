@@ -76,8 +76,16 @@ SUBMIT_REPLY = ToolSpec(
                 "type": "string",
                 "description": "What exactly to do, e.g. which order or items",
             },
+            "refund_amount_eur": {
+                "type": "number",
+                "description": (
+                    "Money the customer gets back if the request goes ahead (refund, return, "
+                    "withdrawal): the price of the items concerned plus any refundable shipping. "
+                    "0 if no money is due or the rules refuse the request."
+                ),
+            },
         },
-        "required": ["category", "reply", "sources"],
+        "required": ["category", "reply", "sources", "refund_amount_eur"],
     },
 )
 
@@ -91,6 +99,7 @@ class Submission:
     sources: list[str]
     proposed_action: ProposedAction = ProposedAction.NONE
     action_details: str = ""
+    refund_amount_eur: float = 0.0
 
 
 class Toolbox:
@@ -183,6 +192,9 @@ class Toolbox:
         return {"escalated": True, "next_step": "Call submit_reply with a short holding reply."}
 
     def _submit_reply(self, args: dict[str, Any]) -> dict[str, Any]:
+        refund_amount = float(args.get("refund_amount_eur") or 0)
+        if refund_amount < 0:
+            raise ValueError("refund_amount_eur must not be negative")
         cited = [str(s) for s in args.get("sources", [])]
         # Only sections that search_docs really returned in this run count as sources.
         valid = [s for s in dict.fromkeys(cited) if s in self.found_sources]
@@ -192,6 +204,7 @@ class Toolbox:
             sources=valid,
             proposed_action=ProposedAction(args.get("proposed_action") or "none"),
             action_details=str(args.get("action_details") or ""),
+            refund_amount_eur=refund_amount,
         )
         ignored = [s for s in cited if s not in valid]
         return {"accepted": True, "ignored_sources": ignored}

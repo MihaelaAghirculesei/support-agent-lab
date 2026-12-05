@@ -74,3 +74,23 @@ def test_submit_without_proposed_action_means_none() -> None:
 
     assert toolbox.submission is not None
     assert toolbox.submission.proposed_action is ProposedAction.NONE
+
+
+def test_submit_records_the_refund_amount_stated_by_the_model() -> None:
+    toolbox = _toolbox()
+    call = submit("return")
+
+    toolbox.execute(ToolCall("submit_reply", call.arguments | {"refund_amount_eur": 79.0}))
+
+    assert toolbox.submission is not None
+    assert toolbox.submission.refund_amount_eur == 79.0
+
+
+def test_negative_refund_amount_is_an_error_for_the_model() -> None:
+    toolbox = _toolbox()
+    call = submit("return")
+
+    result = toolbox.execute(ToolCall("submit_reply", call.arguments | {"refund_amount_eur": -5}))
+
+    assert "Invalid arguments" in result["error"]
+    assert toolbox.submission is None

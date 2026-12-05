@@ -59,4 +59,6 @@ def test_results_cached_before_proposed_actions_existed_still_load() -> None:
         "steps": [],
     }
 
-    assert AgentResult.from_dict(old).proposed_action == "none"
+    loaded = AgentResult.from_dict(old)
+    assert loaded.proposed_action == "none"
+    assert loaded.refund_amount_eur == 0.0
