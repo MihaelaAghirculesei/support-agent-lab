@@ -42,11 +42,19 @@ class SupportAgent:
         self._prompts = prompts
         self._max_steps = max_steps
         self._top_k = top_k
+        self._refund_threshold_eur = refund_threshold_eur
         self._system_prompt = prompts.system_prompt(refund_threshold_eur)
         self._today = today
 
     def run(self, email: CustomerEmail) -> AgentResult:
-        toolbox = Toolbox(self._retriever, self._orders, email.sender, self._top_k, self._today)
+        toolbox = Toolbox(
+            self._retriever,
+            self._orders,
+            email.sender,
+            self._top_k,
+            self._today,
+            self._refund_threshold_eur,
+        )
         history: list[Message] = [UserMessage(self._prompts.user_prompt(email, self._today))]
         steps: list[ToolStep] = []
         tokens_in = tokens_out = 0

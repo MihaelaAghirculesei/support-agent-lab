@@ -110,12 +110,14 @@ class Toolbox:
         sender: str,
         top_k: int,
         today: str,
+        refund_threshold_eur: float,
     ) -> None:
         self._retriever = retriever
         self._orders = orders
         self._sender = sender.strip().lower()
         self._top_k = top_k
         self._today = date.fromisoformat(today)
+        self._refund_threshold = refund_threshold_eur
         self.found_sources: set[str] = set()
         self.orders_checked: list[str] = []
         self.escalation_reason: str | None = None
@@ -195,6 +197,8 @@ class Toolbox:
         refund_amount = float(args.get("refund_amount_eur") or 0)
         if refund_amount < 0:
             raise ValueError("refund_amount_eur must not be negative")
+        if refund_amount > self._refund_threshold and self.escalation_reason is None:
+            return self._escalate_refund(refund_amount)
         cited = [str(s) for s in args.get("sources", [])]
         # Only sections that search_docs really returned in this run count as sources.
         valid = [s for s in dict.fromkeys(cited) if s in self.found_sources]
@@ -208,3 +212,17 @@ class Toolbox:
         )
         ignored = [s for s in cited if s not in valid]
         return {"accepted": True, "ignored_sources": ignored}
+
+    def _escalate_refund(self, amount: float) -> dict[str, Any]:
+        """Business rule in code: a model may forget it, code cannot."""
+        limit = f"{self._refund_threshold:g} EUR"
+        self.escalation_reason = f"Refund of {amount:.2f} EUR needs approval (above {limit})."
+        return {
+            "accepted": False,
+            "escalated": True,
+            "message": (
+                f"Refunds above {limit} need a colleague's approval, so the case has been handed "
+                "to a colleague. Call submit_reply again with a short holding reply that "
+                "promises no outcome, amount or payout."
+            ),
+        }

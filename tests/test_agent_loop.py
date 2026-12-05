@@ -88,3 +88,20 @@ def test_unknown_retriever_setting_is_rejected(monkeypatch: pytest.MonkeyPatch) 
 
     with pytest.raises(ValueError, match="AGENT_RETRIEVER"):
         load_agent_settings()
+
+
+def test_large_refund_is_escalated_even_if_the_model_does_not_escalate() -> None:
+    refund = submit("return").arguments | {"refund_amount_eur": 1263.90}
+    client = ScriptedClient(
+        [ToolCall("submit_reply", refund)],
+        [ToolCall("submit_reply", refund | {"reply": "Eine Kollegin meldet sich bei Ihnen."})],
+    )
+
+    result = _agent(client).run(EMAIL)
+
+    assert result.finished
+    assert result.escalated
+    assert result.escalation_reason is not None
+    assert "1263.90 EUR" in result.escalation_reason
+    assert result.reply == "Eine Kollegin meldet sich bei Ihnen."
+    assert result.refund_amount_eur == 1263.90

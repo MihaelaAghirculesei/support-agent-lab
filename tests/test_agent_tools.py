@@ -6,7 +6,14 @@ from llm import ToolCall
 
 
 def _toolbox(sender: str = "lukas.schneider@example.com") -> Toolbox:
-    return Toolbox(FakeRetriever(), OrderRepository([ORDER]), sender, top_k=3, today="2026-12-04")
+    return Toolbox(
+        FakeRetriever(),
+        OrderRepository([ORDER]),
+        sender,
+        top_k=3,
+        today="2026-12-04",
+        refund_threshold_eur=150,
+    )
 
 
 def test_get_order_returns_details_to_the_customer_who_ordered() -> None:
@@ -94,3 +101,39 @@ def test_negative_refund_amount_is_an_error_for_the_model() -> None:
 
     assert "Invalid arguments" in result["error"]
     assert toolbox.submission is None
+
+
+def _submit_refund(toolbox: Toolbox, amount: float) -> dict[str, object]:
+    return toolbox.execute(
+        ToolCall("submit_reply", submit("return").arguments | {"refund_amount_eur": amount})
+    )
+
+
+def test_refund_above_threshold_is_escalated_by_code_and_needs_a_holding_reply() -> None:
+    toolbox = _toolbox()
+
+    first = _submit_refund(toolbox, 1263.90)
+
+    assert first["accepted"] is False
+    assert toolbox.submission is None
+    assert toolbox.escalation_reason == "Refund of 1263.90 EUR needs approval (above 150 EUR)."
+
+    second = _submit_refund(toolbox, 1263.90)
+
+    assert second["accepted"] is True
+    assert toolbox.submission is not None
+
+
+def test_refund_at_or_below_threshold_is_not_escalated() -> None:
+    toolbox = _toolbox()
+
+    assert _submit_refund(toolbox, 150)["accepted"] is True
+    assert toolbox.escalation_reason is None
+
+
+def test_refund_rule_keeps_the_reason_of_an_earlier_escalation() -> None:
+    toolbox = _toolbox()
+    toolbox.execute(ToolCall("escalate_to_human", {"reason": "Kunde droht mit Anwalt"}))
+
+    assert _submit_refund(toolbox, 500)["accepted"] is True
+    assert toolbox.escalation_reason == "Kunde droht mit Anwalt"
