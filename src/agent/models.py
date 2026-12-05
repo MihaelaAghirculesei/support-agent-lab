@@ -13,6 +13,20 @@ class Category(StrEnum):
     OTHER = "other"  # spam, off-topic, unclear
 
 
+class ProposedAction(StrEnum):
+    """Something only a human may carry out. The agent proposes it; it never performs it."""
+
+    NONE = "none"
+    CANCEL_ORDER = "cancel_order"
+    CHANGE_ORDER = "change_order"
+    SEND_RETURN_LABEL = "send_return_label"
+    SEND_REPLACEMENT = "send_replacement"
+    REFUND = "refund"
+    PARCEL_INVESTIGATION = "parcel_investigation"
+    REPAIR = "repair"
+    OTHER = "other"
+
+
 @dataclass(frozen=True)
 class CustomerEmail:
     sender: str
@@ -39,6 +53,8 @@ class AgentResult:
     escalation_reason: str | None
     finished: bool  # False when the agent hit its step limit and we used the fallback
     steps: list[ToolStep] = field(default_factory=list)
+    proposed_action: ProposedAction = ProposedAction.NONE  # for a human to approve
+    action_details: str = ""
     model: str = ""
     prompt_version: str = ""
     input_tokens: int = 0
@@ -53,5 +69,6 @@ class AgentResult:
         """Inverse of to_dict, used to read cached results back."""
         values = dict(data)
         values["category"] = Category(values["category"])
+        values["proposed_action"] = ProposedAction(values.get("proposed_action", "none"))
         values["steps"] = [ToolStep(**step) for step in values["steps"]]
         return cls(**values)

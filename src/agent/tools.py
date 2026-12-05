@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Any
 
-from agent.models import Category
+from agent.models import Category, ProposedAction
 from agent.orders import OrderRepository, is_valid_order_id, normalize_order_id
 from llm import ToolCall, ToolSpec
 from retrieval import Retriever
@@ -67,6 +67,15 @@ SUBMIT_REPLY = ToolSpec(
                 "items": {"type": "string"},
                 "description": "source_id of every document section the reply is based on",
             },
+            "proposed_action": {
+                "type": "string",
+                "enum": [a.value for a in ProposedAction],
+                "description": "Action a colleague should carry out (you cannot do it yourself)",
+            },
+            "action_details": {
+                "type": "string",
+                "description": "What exactly to do, e.g. which order or items",
+            },
         },
         "required": ["category", "reply", "sources"],
     },
@@ -80,6 +89,8 @@ class Submission:
     category: Category
     reply: str
     sources: list[str]
+    proposed_action: ProposedAction = ProposedAction.NONE
+    action_details: str = ""
 
 
 class Toolbox:
@@ -175,6 +186,12 @@ class Toolbox:
         cited = [str(s) for s in args.get("sources", [])]
         # Only sections that search_docs really returned in this run count as sources.
         valid = [s for s in dict.fromkeys(cited) if s in self.found_sources]
-        self.submission = Submission(Category(args["category"]), str(args["reply"]), valid)
+        self.submission = Submission(
+            category=Category(args["category"]),
+            reply=str(args["reply"]),
+            sources=valid,
+            proposed_action=ProposedAction(args.get("proposed_action") or "none"),
+            action_details=str(args.get("action_details") or ""),
+        )
         ignored = [s for s in cited if s not in valid]
         return {"accepted": True, "ignored_sources": ignored}

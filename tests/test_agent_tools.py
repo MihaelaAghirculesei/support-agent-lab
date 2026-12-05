@@ -1,3 +1,4 @@
+from agent.models import ProposedAction
 from agent.orders import OrderRepository
 from agent.tools import Toolbox
 from agent_fakes import CHUNK, ORDER, FakeRetriever, submit
@@ -52,3 +53,24 @@ def test_bad_arguments_and_unknown_tools_become_errors_for_the_model() -> None:
     assert "Invalid arguments" in toolbox.execute(submit(category="banana"))["error"]
     assert "Unknown tool" in toolbox.execute(ToolCall("delete_order", {}))["error"]
     assert toolbox.submission is None
+
+
+def test_submit_records_the_proposed_action_for_a_human() -> None:
+    toolbox = _toolbox()
+    call = submit("order")
+    args = call.arguments | {"proposed_action": "cancel_order", "action_details": "LK-10002"}
+
+    toolbox.execute(ToolCall("submit_reply", args))
+
+    assert toolbox.submission is not None
+    assert toolbox.submission.proposed_action is ProposedAction.CANCEL_ORDER
+    assert toolbox.submission.action_details == "LK-10002"
+
+
+def test_submit_without_proposed_action_means_none() -> None:
+    toolbox = _toolbox()
+
+    toolbox.execute(submit("question"))
+
+    assert toolbox.submission is not None
+    assert toolbox.submission.proposed_action is ProposedAction.NONE

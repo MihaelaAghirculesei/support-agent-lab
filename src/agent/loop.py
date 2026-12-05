@@ -8,7 +8,7 @@ email ─► model ─► tool call? ─yes─► run tool ─► add result to 
 
 import time
 
-from agent.models import AgentResult, Category, CustomerEmail, ToolStep
+from agent.models import AgentResult, Category, CustomerEmail, ProposedAction, ToolStep
 from agent.orders import OrderRepository
 from agent.prompts import PromptSet
 from agent.tools import ALL_TOOLS, Toolbox
@@ -83,6 +83,8 @@ class SupportAgent:
             category=submission.category if submission else Category.OTHER,
             reply=submission.reply if submission else FALLBACK_REPLY,
             sources=submission.sources if submission else [],
+            proposed_action=submission.proposed_action if submission else ProposedAction.NONE,
+            action_details=submission.action_details if submission else "",
             orders_checked=toolbox.orders_checked,
             escalated=escalation_reason is not None,
             escalation_reason=escalation_reason,

@@ -45,3 +45,18 @@ def test_agent_result_survives_a_round_trip() -> None:
     )
 
     assert AgentResult.from_dict(result.to_dict()) == result
+
+
+def test_results_cached_before_proposed_actions_existed_still_load() -> None:
+    old = {
+        "category": "order",
+        "reply": "ok",
+        "sources": [],
+        "orders_checked": [],
+        "escalated": False,
+        "escalation_reason": None,
+        "finished": True,
+        "steps": [],
+    }
+
+    assert AgentResult.from_dict(old).proposed_action == "none"

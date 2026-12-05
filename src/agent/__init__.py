@@ -2,7 +2,7 @@
 
 from agent.config import AgentSettings, load_agent_settings
 from agent.loop import SupportAgent
-from agent.models import AgentResult, Category, CustomerEmail
+from agent.models import AgentResult, Category, CustomerEmail, ProposedAction
 from agent.orders import OrderRepository
 from agent.prompts import PromptSet
 from llm import LLMClient, create_client, load_settings
@@ -36,4 +36,11 @@ def build_retriever(settings: AgentSettings) -> Retriever:
     return EmbeddingRetriever(chunks, create_embedder(load_settings(), embedding), cache)
 
 
-__all__ = ["AgentResult", "Category", "CustomerEmail", "SupportAgent", "build_agent"]
+__all__ = [
+    "AgentResult",
+    "Category",
+    "CustomerEmail",
+    "ProposedAction",
+    "SupportAgent",
+    "build_agent",
+]
