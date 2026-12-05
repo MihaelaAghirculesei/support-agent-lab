@@ -33,6 +33,9 @@ class RunReview:
 
 
 def load_reviews(path: Path) -> dict[FlaggedClaim, str]:
+    """Human verdicts by flagged claim. No file yet means nothing has been reviewed."""
+    if not path.exists():
+        return {}
     data = json.loads(path.read_text(encoding="utf-8"))
     reviews: dict[FlaggedClaim, str] = {}
     for item in data["reviews"]:

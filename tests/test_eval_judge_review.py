@@ -54,3 +54,6 @@ def test_reviews_with_an_unknown_verdict_are_rejected(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="Verdict must be one of"):
         load_reviews(path)
 
+
+def test_missing_review_file_means_nothing_reviewed(tmp_path: Path) -> None:
+    assert load_reviews(tmp_path / "missing.json") == {}
