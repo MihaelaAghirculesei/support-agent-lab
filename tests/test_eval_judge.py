@@ -53,6 +53,7 @@ def test_judge_fills_prompt_and_reads_verdict() -> None:
     assert not verdict.invented_information
     assert "Der Versand kostet 4,90 €." in client.prompts[0]
     assert "2026-12-04" in client.prompts[0]
+    assert "From: a@b.c" in client.prompts[0]
 
 
 def test_unsupported_claims_mean_invented_information() -> None:

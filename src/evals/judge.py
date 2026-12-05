@@ -36,7 +36,7 @@ class Judge:
     def build_prompt(self, email: CustomerEmail, result: AgentResult, today: str) -> str:
         return self._template.substitute(
             today=today,
-            email=f"Subject: {email.subject}\n\n{email.body}",
+            email=f"From: {email.sender}\nSubject: {email.subject}\n\n{email.body}",
             evidence=collect_evidence(result),
             reply=result.reply,
         )
