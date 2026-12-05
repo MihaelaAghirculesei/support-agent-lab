@@ -1,5 +1,7 @@
 # Support Agent Lab
 
+[![CI](https://github.com/MihaelaAghirculesei/support-agent-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/MihaelaAghirculesei/support-agent-lab/actions/workflows/ci.yml)
+
 A customer support AI agent for *Lindenhain Kaffee*, a **fictional company** (a small German
 online coffee shop, see [`data/`](data/README.md)): it classifies customer emails,
 answers from company documents (RAG), checks orders, cites its sources and escalates to a human
