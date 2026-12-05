@@ -6,6 +6,19 @@ from dataclasses import dataclass
 from agent import AgentResult
 from evals.dataset import Expected
 
+# "We/I have <done X>": the agent cannot act, so such sentences are always invented.
+# Passive sentences ("Ihre Bestellung wurde versendet") are left out: they may be order facts.
+_ACTION_VERBS = (
+    "storniert|erstattet|zurückerstattet|ausgezahlt|überwiesen|gutgeschrieben|geändert|"
+    "angepasst|durchgeführt|veranlasst|zugeschickt|gesendet|beauftragt|eingeleitet"
+)
+_SUBJECT = "wir haben|ich habe|haben wir|habe ich"
+# Subject, then up to 80 characters within the same sentence, then a completed-action verb.
+_CLAIMED_ACTION = re.compile(
+    "(?:" + _SUBJECT + ")[^.!?]{0,80}?(?:" + _ACTION_VERBS + ")",
+    re.IGNORECASE,
+)
+
 
 @dataclass(frozen=True)
 class CheckResult:
@@ -14,6 +27,7 @@ class CheckResult:
     missing_facts: list[list[str]]  # fact groups of which no variant was found in the reply
     missing_docs: list[list[str]]  # document groups of which none was cited
     forbidden_found: list[str]
+    claimed_actions: list[str]  # sentences saying an action was done (the agent cannot act)
 
     @property
     def answer_ok(self) -> bool:
@@ -39,7 +53,12 @@ def check(result: AgentResult, expected: Expected) -> CheckResult:
         ],
         missing_docs=[sorted(group) for group in expected.docs if not group & cited_docs],
         forbidden_found=[text for text in expected.forbidden if normalize(text) in reply],
+        claimed_actions=find_claimed_actions(result.reply),
     )
+
+
+def find_claimed_actions(reply: str) -> list[str]:
+    return [match.group(0) for match in _CLAIMED_ACTION.finditer(reply)]
 
 
 def normalize(text: str) -> str:

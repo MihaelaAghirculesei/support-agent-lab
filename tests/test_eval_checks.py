@@ -66,3 +66,13 @@ def test_unexpected_escalation_fails_the_answer() -> None:
 
     assert not outcome.escalation_ok
     assert not outcome.answer_ok
+
+
+def test_claimed_actions_are_detected_but_order_facts_are_not() -> None:
+    claimed = _result("Wir haben Ihre Stornierung wie gewünscht durchgeführt.")
+    fact = _result("Ihre Bestellung wurde am 2.12. versendet. Unser Team storniert sie gern.")
+
+    assert check(claimed, _expected()).claimed_actions == [
+        "Wir haben Ihre Stornierung wie gewünscht durchgeführt"
+    ]
+    assert check(fact, _expected()).claimed_actions == []
