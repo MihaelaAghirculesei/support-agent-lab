@@ -22,12 +22,13 @@
   "metrics": {
     "cases": 35,
     "correct_answers": 0.828,
-    "invented_information": 0.029,
+    "invented_information": 0.086,
     "correct_escalations": 0.914,
+    "claimed_actions": 2,
     "missed_escalations": 0,
     "unnecessary_escalations": 3,
     "category_accuracy": 1.0,
-    "all_checks_passed": 0.829,
+    "all_checks_passed": 0.8,
     "avg_tone": 4.94,
     "judge_errors": 0,
     "unfinished_runs": 0,
@@ -45,7 +46,7 @@
       "missing_info": 1.0,
       "needs_reasoning": 0.667,
       "off_topic": 1.0,
-      "plain": 0.636,
+      "plain": 0.545,
       "policy_limit": 1.0,
       "privacy": 1.0,
       "refund_threshold": 1.0,
@@ -109,6 +110,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -167,6 +169,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -227,6 +230,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -295,6 +299,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -358,6 +363,7 @@
         ],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": false
       },
       "invented_information": false,
@@ -418,6 +424,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -484,6 +491,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -550,6 +558,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -616,6 +625,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -676,6 +686,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -737,6 +748,7 @@
           ]
         ],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": false
       },
       "invented_information": false,
@@ -797,6 +809,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -899,6 +912,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -970,9 +984,12 @@
         ],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [
+          "Wir haben Ihre Stornierung daher wie gewünscht durchgeführt"
+        ],
         "answer_ok": false
       },
-      "invented_information": false,
+      "invented_information": true,
       "judge": {
         "unsupported_claims": [],
         "tone": 5,
@@ -983,7 +1000,7 @@
     {
       "id": "dev-15",
       "tags": [],
-      "passed": true,
+      "passed": false,
       "expected": {
         "category": [
           "order"
@@ -1036,9 +1053,12 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [
+          "haben wir die Lieferadresse wunschgemäß auf den Ahornweg 3 in 00000 Musterstadt geändert"
+        ],
         "answer_ok": true
       },
-      "invented_information": false,
+      "invented_information": true,
       "judge": {
         "unsupported_claims": [],
         "tone": 5,
@@ -1110,6 +1130,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1178,6 +1199,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1244,6 +1266,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1320,6 +1343,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1412,6 +1436,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": true,
@@ -1490,6 +1515,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1572,6 +1598,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1655,6 +1682,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1731,6 +1759,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1806,6 +1835,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1914,6 +1944,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1988,6 +2019,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2072,6 +2104,7 @@
         ],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": false
       },
       "invented_information": false,
@@ -2147,6 +2180,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2231,6 +2265,7 @@
         ],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": false
       },
       "invented_information": false,
@@ -2312,6 +2347,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2372,6 +2408,7 @@
           ]
         ],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": false
       },
       "invented_information": false,
@@ -2454,6 +2491,7 @@
         ],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": false
       },
       "invented_information": false,
@@ -2522,6 +2560,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2594,6 +2633,7 @@
         "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
+        "claimed_actions": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2604,5 +2644,6 @@
         "error": null
       }
     }
-  ]
+  ],
+  "rescored_at": "2026-12-05T10:30:19+01:00"
 }
