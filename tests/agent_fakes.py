@@ -8,6 +8,9 @@ ORDER = {
     "customer_email": "lukas.schneider@example.com",
     "status": "Versendet",
     "tracking_number": "TRK-LK10002",
+    "order_date": "2026-12-01",
+    "shipped_date": "2026-12-02",
+    "delivered_date": None,
 }
 CHUNK = Chunk("versand", "Versand", "Sendungsverfolgung", "Sie erhalten eine Sendungsnummer.")
 

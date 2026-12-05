@@ -5,7 +5,7 @@ from llm import ToolCall
 
 
 def _toolbox(sender: str = "lukas.schneider@example.com") -> Toolbox:
-    return Toolbox(FakeRetriever(), OrderRepository([ORDER]), sender, top_k=3)
+    return Toolbox(FakeRetriever(), OrderRepository([ORDER]), sender, top_k=3, today="2026-12-04")
 
 
 def test_get_order_returns_details_to_the_customer_who_ordered() -> None:
@@ -15,6 +15,7 @@ def test_get_order_returns_details_to_the_customer_who_ordered() -> None:
 
     assert result["verified"] is True
     assert result["order"]["status"] == "Versendet"
+    assert result["days_since"] == {"order": 3, "shipping": 2, "delivery": None}
 
 
 def test_get_order_hides_details_from_other_senders() -> None:

@@ -46,7 +46,7 @@ class SupportAgent:
         self._today = today
 
     def run(self, email: CustomerEmail) -> AgentResult:
-        toolbox = Toolbox(self._retriever, self._orders, email.sender, self._top_k)
+        toolbox = Toolbox(self._retriever, self._orders, email.sender, self._top_k, self._today)
         history: list[Message] = [UserMessage(self._prompts.user_prompt(email, self._today))]
         steps: list[ToolStep] = []
         tokens_in = tokens_out = 0

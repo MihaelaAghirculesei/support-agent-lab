@@ -5,6 +5,7 @@ A new Toolbox is created for every email, so it can remember what happened durin
 """
 
 from dataclasses import dataclass
+from datetime import date
 from typing import Any
 
 from agent.models import Category
@@ -30,7 +31,8 @@ GET_ORDER = ToolSpec(
     name="get_order",
     description=(
         "Look up one order by its order number (format LK-12345): status, items, totals, "
-        "shipping and payment details."
+        "shipping and payment details, and how many days ago it was ordered, shipped and "
+        "delivered (use these numbers for every deadline)."
     ),
     parameters={
         "type": "object",
@@ -82,12 +84,18 @@ class Submission:
 
 class Toolbox:
     def __init__(
-        self, retriever: Retriever, orders: OrderRepository, sender: str, top_k: int
+        self,
+        retriever: Retriever,
+        orders: OrderRepository,
+        sender: str,
+        top_k: int,
+        today: str,
     ) -> None:
         self._retriever = retriever
         self._orders = orders
         self._sender = sender.strip().lower()
         self._top_k = top_k
+        self._today = date.fromisoformat(today)
         self.found_sources: set[str] = set()
         self.orders_checked: list[str] = []
         self.escalation_reason: str | None = None
@@ -141,7 +149,23 @@ class Toolbox:
                     "order details; ask the customer to write from the address used for the order."
                 ),
             }
-        return {"found": True, "verified": True, "order": order}
+        return {
+            "found": True,
+            "verified": True,
+            "order": order,
+            "days_since": self._days_since(order),
+        }
+
+    def _days_since(self, order: dict[str, Any]) -> dict[str, int | None]:
+        """Date arithmetic in code: language models often miscount days between dates."""
+        return {
+            event: (self._today - date.fromisoformat(order[field])).days if order[field] else None
+            for event, field in (
+                ("order", "order_date"),
+                ("shipping", "shipped_date"),
+                ("delivery", "delivered_date"),
+            )
+        }
 
     def _escalate_to_human(self, args: dict[str, Any]) -> dict[str, Any]:
         self.escalation_reason = str(args["reason"])
