@@ -65,6 +65,69 @@ to a colleague who may still accept it. Similar to the first manual run ("rechtl
   and flagged the customer's own name as invented (fixed in `fix(evals): show the sender to the
   judge`). The agent's replies were not re-generated: they came from the cache.
 
+## v2 → v4 on the dev set
+
+All runs use `gemini-3.5-flash-lite`, the same 35 cases and the same checks (v1–v3 were
+rescored when the claimed-action check was added, see DECISIONS 016).
+
+| Version | Change | Correct answers | Invented information | Correct escalations (missed) | Median time |
+|---------|--------|-----------------|----------------------|------------------------------|-------------|
+| v1 | prompt v1, BM25 | 62 % | 9 % | 71 % (0) | 7.6 s |
+| v2 | prompt v2: explicit escalation policy | 83 % | 9 % | 91 % (0) | 7.8 s |
+| v3 | v2 + embedding search | 90 % | 11 % | 94 % (0) | 4.4 s |
+| v4 | prompt v3: proposed actions, days since order/delivery | 86 % | 14 % | 91 % (**2**) | 3.8 s |
+
+Runs: `20261205-075845_v2_dev`, `20261205-103551_v3_dev`, `20261205-165147_v4_dev`.
+
+### What worked
+- **Escalation policy (v2)** removed 7 of the 10 unnecessary escalations (F1) and every
+  off-topic, English and missing-information case now passes. Its "at most 3 searches" rule
+  also ended F2: since v2 no case runs out of steps.
+- **Embeddings (v3)** cut the median time from 7.8 s to 4.4 s: the agent finds the right
+  section with fewer searches.
+- **Proposed actions (v4)** fixed what they were built for: no reply claims a completed action
+  any more (2 in v2 and v3: "Stornierung durchgeführt", "Lieferadresse geändert").
+- **Days since delivery (v4)** fixed date arithmetic. v2 refused dev-33 as "older than 7 days"
+  although delivery was 6 days earlier; v4 counts correctly.
+
+### F6 – Missed refund escalation (v4, dev-22) – the riskiest failure
+A 1.263,90 € machine return is accepted without escalation. The policy (refunds above 150 €
+need approval) is unchanged in the prompt, but the model no longer applies it.
+v3 escalated the same case **for the wrong reason**: it miscounted the delivery date and
+believed the 30-day window had passed, then added the amount. With correct dates (v4) the
+amount alone did not trigger the rule. A threshold that matters this much should not depend on
+the model remembering it.
+**Planned fix:** enforce the refund threshold in code: a return or refund on an order above
+`AGENT_REFUND_THRESHOLD_EUR` is always escalated, whatever the model decides.
+
+### F7 – Missed warranty escalation and a wrong year (v4, dev-31)
+A 2,5-year-old machine "drips": the agent answers that the warranty has expired, although the
+voluntary 3-year guarantee may apply (registration unknown), and writes "17.05.2004" instead of
+2024. Category `question` instead of `complaint`. The ambiguous tag passes 0 of 1.
+**Planned fix:** same idea as F6 (unknown eligibility for a paid repair → human), and tell the
+model to copy dates from `get_order` rather than retype them.
+
+### F8 – Promises that depend on a human decision (v4, dev-20, dev-28)
+With an action to propose, the agent now writes as if the colleague will certainly agree:
+dev-28 promises a free replacement although the 7-day window has passed ("still checked, not
+guaranteed"); dev-20 says the return is refused and in the next paragraph that a label is on its
+way. v2 and v3 escalated dev-28 instead, which is also wrong but safe.
+**Planned fix:** prompt rule: describe the proposed action as a request being checked, never as
+a promise, when a rule says "case by case".
+
+### F9 – Judge false alarms persist
+Of the 5 v4 replies flagged as invented, 3 are real (dev-20, dev-28, dev-31) and 2 are not:
+dev-21 "kostenlos" (free returns from Germany are in `rueckgabe-widerruf`) and dev-33 (the judge
+mixed up the customer's claim with the order contents). The invented-information number is
+therefore an upper bound; see F4.
+
+### Measurement notes
+- With 35 cases one case is about 3 percentage points, and the judge alone moved cases between
+  scorings (F4). The v3 → v4 drop in correct answers (90 % → 86 %) is one case plus noise; the
+  two **missed escalations** are the real regression, because they are found by exact checks.
+- v3 → v4 changed two things at once (prompt and `get_order` output). That was a shortcut to
+  save free-tier quota; it makes it impossible to say which change caused F6.
+
 ## Observed during development (manual runs before the evals)
 
 | # | What happened | Cause | Status |
