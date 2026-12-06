@@ -117,11 +117,35 @@ way. v2 and v3 escalated dev-28 instead, which is also wrong but safe.
 **Planned fix:** prompt rule: describe the proposed action as a request being checked, never as
 a promise, when a rule says "case by case".
 
-### F9 – Judge false alarms persist
-Of the 5 v4 replies flagged as invented, 3 are real (dev-20, dev-28, dev-31) and 2 are not:
-dev-21 "kostenlos" (free returns from Germany are in `rueckgabe-widerruf`) and dev-33 (the judge
-mixed up the customer's claim with the order contents). The invented-information number is
-therefore an upper bound; see F4.
+### F9 – The judge is right about half the time
+Every claim the judge flagged in v1–v4 was checked by hand against the documents and the order
+data (`evals/judge_review.json`, with the reason for each verdict). Of 11 flags, 6 are real and
+5 are false alarms: **judge precision 55 %** (`uv run evals --judge-review`).
+False alarms: a request for the order number (v1 dev-18), rules that are in the documents (v1
+dev-28, v4 dev-21 "kostenlos"), correct date arithmetic (v4 dev-33) and a misapplied but
+documented rule (v4 dev-20, a reasoning error rather than invented information).
+
+| Run | Invented (judge) | Invented (reviewed) |
+|-----|------------------|---------------------|
+| v1 | 9 % | 3 % |
+| v2 | 9 % | 9 % |
+| v3 | 11 % | 11 % |
+| v4 | 14 % | 6 % |
+
+With the review, v4 has the fewest invented claims instead of the most: the raw judge number
+would have told the wrong story. From now on both numbers are reported, flags that nobody has
+reviewed count as real, and `uv run evals --compare` shows both columns.
+**Not measured yet:** how many invented claims the judge *misses* (recall). That needs a manual
+read of unflagged replies; the exact checks (forbidden text, claimed actions) are an independent
+safety net in the meantime.
+
+### F10 – An ambiguous document, not an agent error (dev-20)
+`rueckgabe-widerruf` says accessories can be returned only "ungeöffnet und unbenutzt", but does
+not say whether this applies to the 14-day legal withdrawal, which allows trying a product.
+Every version fails dev-20 in a different way: v2 asks to clean the item, v3 escalates
+("unklare Einordnung"), v4 refuses and offers a return label in the same reply. The label
+expects a routine return. The fix belongs in the document, but changing it now would make the
+runs so far incomparable; it is recorded here and left for a deliberate data version.
 
 ### Measurement notes
 - With 35 cases one case is about 3 percentage points, and the judge alone moved cases between
