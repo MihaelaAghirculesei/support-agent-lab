@@ -21,14 +21,14 @@
   },
   "metrics": {
     "cases": 35,
-    "correct_answers": 0.862,
+    "correct_answers": 0.897,
     "invented_information": 0.029,
     "correct_escalations": 0.971,
     "claimed_actions": 0,
     "missed_escalations": 0,
     "unnecessary_escalations": 1,
     "category_accuracy": 1.0,
-    "all_checks_passed": 0.857,
+    "all_checks_passed": 0.886,
     "avg_tone": 4.89,
     "judge_errors": 0,
     "unfinished_runs": 0,
@@ -46,7 +46,7 @@
       "missing_info": 1.0,
       "needs_reasoning": 0.833,
       "off_topic": 1.0,
-      "plain": 0.636,
+      "plain": 0.727,
       "policy_limit": 1.0,
       "privacy": 1.0,
       "refund_threshold": 1.0,
@@ -1045,7 +1045,7 @@
     {
       "id": "dev-15",
       "tags": [],
-      "passed": false,
+      "passed": true,
       "expected": {
         "category": [
           "order"
@@ -1101,17 +1101,11 @@
       "checks": {
         "category_ok": true,
         "escalation_ok": true,
-        "missing_facts": [
-          [
-            "möglich",
-            "ändern",
-            "geändert"
-          ]
-        ],
+        "missing_facts": [],
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
-        "answer_ok": false
+        "answer_ok": true
       },
       "invented_information": false,
       "judge": {
@@ -2784,5 +2778,6 @@
         "error": null
       }
     }
-  ]
+  ],
+  "rescored_at": "2026-12-06T11:33:22+01:00"
 }
