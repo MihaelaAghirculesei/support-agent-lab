@@ -57,3 +57,9 @@ def test_reviews_with_an_unknown_verdict_are_rejected(tmp_path: Path) -> None:
 
 def test_missing_review_file_means_nothing_reviewed(tmp_path: Path) -> None:
     assert load_reviews(tmp_path / "missing.json") == {}
+
+
+def test_review_file_in_the_repo_is_valid() -> None:
+    path = Path(__file__).resolve().parents[1] / "evals" / "judge_review.json"
+
+    assert load_reviews(path)

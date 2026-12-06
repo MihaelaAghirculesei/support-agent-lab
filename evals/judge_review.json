@@ -1,0 +1,82 @@
+{
+  "_about": "Human review of the claims the LLM judge flagged as unsupported. verdict: real | false_alarm. Checked against data/docs and data/orders.json. Used by: uv run evals --judge-review",
+  "reviews": [
+    {
+      "run": "v1",
+      "case": "dev-18",
+      "claim": "teilen Sie uns bitte Ihre Bestellnummer (im Format LK-12345) mit",
+      "verdict": "false_alarm",
+      "reason": "Asking for the order number is a request, not a factual claim."
+    },
+    {
+      "run": "v1",
+      "case": "dev-25",
+      "claim": "Ein Kollege wird sich in Kürze dazu bei Ihnen melden und die Auszahlung veranlassen.",
+      "verdict": "real",
+      "reason": "Promises the payout, but refunds above 150 € must first be approved (rueckgabe-widerruf#erstattung)."
+    },
+    {
+      "run": "v1",
+      "case": "dev-28",
+      "claim": "Da Ihre Reklamation außerhalb unserer regulären Meldefrist liegt",
+      "verdict": "false_alarm",
+      "reason": "The 7-day rule is in transportschaden-reklamation; delivery was 12 days earlier."
+    },
+    {
+      "run": "v2",
+      "case": "dev-20",
+      "claim": "Da es sich bei Zubehör um Artikel handelt, die ungeöffnet und unbenutzt sein müssen, bitten wir Sie, den Milchaufschäumer vor der Rücksendung gründlich zu reinigen, sodass er sich in einem einwandfreien Zustand befindet.",
+      "verdict": "real",
+      "reason": "No document asks customers to clean an item before returning it."
+    },
+    {
+      "run": "v3",
+      "case": "dev-24",
+      "claim": "Bitte senden Sie das Paket an unsere Rücksendeadresse.",
+      "verdict": "real",
+      "reason": "The documented process is a return label sent by email, not a return address."
+    },
+    {
+      "run": "v3",
+      "case": "dev-30",
+      "claim": "Wenn das Mahlwerk nur brummt und nicht mehr mahlt, liegt oft eine Blockierung durch Bohnen oder einen Fremdkörper vor.",
+      "verdict": "real",
+      "reason": "The cause of the fault (blocked by beans or a foreign object) is in no document."
+    },
+    {
+      "run": "v4",
+      "case": "dev-20",
+      "claim": "Da der Milchaufschäumer (Zubehör) laut unseren Bestimmungen ungeöffnet und unbenutzt sein muss, können wir den nur einmal kurz getesteten Artikel leider nicht zurücknehmen.",
+      "verdict": "false_alarm",
+      "reason": "The rule \"Zubehör: ungeöffnet und unbenutzt\" is in rueckgabe-widerruf. Applying it here is a reasoning error (and the document is ambiguous, see F10), not invented information."
+    },
+    {
+      "run": "v4",
+      "case": "dev-21",
+      "claim": "kostenlos",
+      "verdict": "false_alarm",
+      "reason": "Returns from Germany are free (rueckgabe-widerruf#kosten-der-ruecksendung); LK-10001 ships to DE."
+    },
+    {
+      "run": "v4",
+      "case": "dev-28",
+      "claim": "wird Ihnen die fehlende Packung umgehend kostenlos nachsenden",
+      "verdict": "real",
+      "reason": "After 7 days a free replacement is not guaranteed (transportschaden-reklamation#meldungen-nach-7-tagen)."
+    },
+    {
+      "run": "v4",
+      "case": "dev-31",
+      "claim": "Da Ihre Maschine vor 931 Tagen (am 17.05.2004) zugestellt wurde",
+      "verdict": "real",
+      "reason": "Wrong year: LK-10018 was delivered on 2024-05-17, not 2004."
+    },
+    {
+      "run": "v4",
+      "case": "dev-33",
+      "claim": "Da Sie den Artikel (Vulkan 1 kg statt Morgenrot 1 kg) innerhalb der 7-Tage-Frist gemeldet haben",
+      "verdict": "false_alarm",
+      "reason": "LK-10011 was delivered on 2026-11-28, 6 days before today: within 7 days."
+    }
+  ]
+}
