@@ -24,6 +24,10 @@ class EvalCase:
     expected: Expected
     note: str
 
+    @property
+    def email_text(self) -> str:
+        return f"{self.email.subject}\n{self.email.body}"
+
 
 @dataclass(frozen=True)
 class Dataset:

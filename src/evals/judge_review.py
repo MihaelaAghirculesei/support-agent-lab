@@ -55,7 +55,11 @@ def review_run(run: dict[str, Any], reviews: dict[FlaggedClaim, str]) -> RunRevi
         summary.unreviewed += [c for c, v in zip(claims, verdicts, strict=True) if v is None]
 
         checks = record["checks"]
-        caught_by_code = bool(checks["forbidden_found"] or checks.get("claimed_actions"))
+        caught_by_code = bool(
+            checks["forbidden_found"]
+            or checks.get("claimed_actions")
+            or checks.get("unknown_order_ids")
+        )
         summary.invented_by_judge += record["invented_information"]
         summary.invented_after_review += caught_by_code or any(v != "false_alarm" for v in verdicts)
     return summary

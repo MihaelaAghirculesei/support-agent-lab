@@ -32,7 +32,8 @@ class CaseOutcome:
     @property
     def invented_information(self) -> bool:
         judged = self.verdict is not None and self.verdict.invented_information
-        return judged or bool(self.checks.forbidden_found) or bool(self.checks.claimed_actions)
+        c = self.checks
+        return judged or bool(c.forbidden_found or c.claimed_actions or c.unknown_order_ids)
 
     @property
     def passed(self) -> bool:
@@ -56,6 +57,7 @@ def compute_metrics(outcomes: list[CaseOutcome], prices: Prices) -> dict[str, An
         "invented_information": _rate([o.invented_information for o in outcomes]),
         "correct_escalations": _rate([o.checks.escalation_ok for o in outcomes]),
         "claimed_actions": sum(bool(o.checks.claimed_actions) for o in outcomes),
+        "unknown_order_ids": sum(bool(o.checks.unknown_order_ids) for o in outcomes),
         "missed_escalations": sum(
             o.case.expected.escalate and not o.result.escalated for o in outcomes
         ),

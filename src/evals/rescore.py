@@ -55,7 +55,7 @@ def _outcome(record: dict[str, Any], case: EvalCase) -> CaseOutcome:
         }
     )
     verdict = JudgeVerdict(**record["judge"]) if record["judge"] else None
-    return CaseOutcome(case, result, check(result, case.expected), verdict)
+    return CaseOutcome(case, result, check(result, case.expected, case.email_text), verdict)
 
 
 def _checks_dict(outcome: CaseOutcome) -> dict[str, Any]:
@@ -67,4 +67,5 @@ def _checks_dict(outcome: CaseOutcome) -> dict[str, Any]:
         "missing_docs": c.missing_docs,
         "forbidden_found": c.forbidden_found,
         "claimed_actions": c.claimed_actions,
+        "unknown_order_ids": c.unknown_order_ids,
     }

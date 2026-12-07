@@ -35,7 +35,9 @@ class EvalRunner:
         for case in cases:
             result, from_cache = self._agent_result(case)
             verdict = self._verdict(case, result) if self._judge else None
-            outcome = CaseOutcome(case, result, check(result, case.expected), verdict)
+            outcome = CaseOutcome(
+                case, result, check(result, case.expected, case.email_text), verdict
+            )
             on_case_done(outcome, from_cache)
             outcomes.append(outcome)
         return outcomes

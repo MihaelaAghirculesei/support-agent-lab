@@ -224,6 +224,8 @@ def _print_case(outcome: CaseOutcome, from_cache: bool) -> None:
         *[f"missing fact {g[0]!r}" for g in c.missing_facts if answer_expected],
         *[f"missing source {g[0]!r}" for g in c.missing_docs if answer_expected],
         *[f"forbidden {text!r}" for text in c.forbidden_found],
+        *[f"claimed action {text!r}" for text in c.claimed_actions],
+        *[f"unknown order number {text!r}" for text in c.unknown_order_ids],
         *(
             ["invented information"]
             if outcome.verdict and outcome.verdict.invented_information
