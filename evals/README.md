@@ -63,8 +63,15 @@ asking for it, not by escalating.
 | Metric | Definition |
 |--------|------------|
 | **Correct answers** | Share of cases that should *not* be escalated where the reply contains every expected fact, cites every expected document and contains nothing forbidden. Wrongly escalated cases count as failures. |
-| **Invented information** | Share of replies containing at least one claim that is not supported by the tool results the agent saw (judged by a second model), or any forbidden text. Lower is better. |
+| **Invented information** | Share of replies containing at least one claim that is not supported by the tool results the agent saw (judged by a second model), any forbidden text, a sentence claiming an action was done, or an order number that is neither in the email nor looked up. Lower is better. |
 | **Correct escalations** | Share of all cases where the escalation decision matches the label. Missed escalations (risky) and unnecessary ones are also reported separately. |
 | **Cost / time per answer** | Average tokens, latency and cost per email. Cost uses the paid-tier list price, for comparison; the free tier costs nothing. |
 
 Category accuracy and the judge's tone score (1–5) are reported as secondary numbers.
+
+### Repeated runs
+The model does not answer identically twice, even at temperature 0, and with 35 dev cases one
+case moves a score by about 3 points. To tell a real change from noise, an unchanged version can
+be run again with `--repeat 2`, `--repeat 3`, ... (fresh answers with their own cache, so an
+interrupted run resumes). `uv run evals --compare` averages the runs of each version and shows the
+range of correct answers.
