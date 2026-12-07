@@ -116,3 +116,28 @@ Short records of technical choices and their trade-offs.
   not fire. A probe on the five refund cases gave the correct amount in all five.
 - **Measured as v5** (prompt v3 unchanged), so the effect of this change is not mixed with
   prompt edits.
+
+## 018 – Repeated runs before choosing a version
+- **Why:** v6 scored 79 % correct answers against 90 % for v5. On the same day, v5 itself
+  failed 3 of 5 of the new v6 failures in one rerun and 0 of 5 in the next. With 35 cases one
+  case is about 3 points, so a single run cannot tell a better version from a lucky one.
+- **How:** an unchanged version is run again with `--repeat N`; the repeat number is part of the
+  cache key, so repeats get fresh answers but an interrupted run still resumes. `--compare`
+  averages the runs of a label, shows the range of correct answers, and refuses to average runs
+  whose agent settings differ.
+- **Cost:** about 150 requests per dev run, so at most three runs per day on the free tier. Only
+  the two candidates (v5, v6) are repeated, three runs each; earlier versions stay single runs.
+
+## 019 – Invented order numbers are caught by code
+- **Why:** v6 wrote "LK-com" and "LK-Na" as order numbers. Any order number that is neither in
+  the customer's email nor returned by `get_order` cannot be known to the agent.
+- **How:** an exact check, counted as invented information next to the judge's flags. The
+  documented format example `LK-12345` (contact page) is allowed: asking for a number "im Format
+  LK-12345" is correct.
+- **Rescore:** applied to all runs; it found v3 dev-14 ("LK-hiermit") and both v6 cases. No
+  headline number of v1–v5 changed, so the check adds no false alarms on saved runs.
+
+## 020 – A versioned prompt may be fixed until its first saved run
+- Prompt v4 escalated defects within the 2-year legal warranty (dev-30, 3 of 3 runs). It was
+  fixed in place instead of becoming v5, because no saved run used it yet. Once a run is saved
+  with a prompt version, that file is frozen and any change gets a new version.
