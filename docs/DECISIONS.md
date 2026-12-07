@@ -141,3 +141,17 @@ Short records of technical choices and their trade-offs.
 - Prompt v4 escalated defects within the 2-year legal warranty (dev-30, 3 of 3 runs). It was
   fixed in place instead of becoming v5, because no saved run used it yet. Once a run is saved
   with a prompt version, that file is frozen and any change gets a new version.
+
+## 021 – How the final version is chosen (fixed before the repeated runs)
+Written before the repeated v5 and v6 runs, so the result cannot shape the rule. Both versions
+get three dev runs; the averages are compared in this order, and the first clear difference
+decides:
+1. **Missed escalations** (fewer wins): an angry customer or a large refund that never reaches a
+   person is the most expensive error.
+2. **Invented information after human review** (lower wins).
+3. **Correct answers** (higher wins), only if the gap is larger than 3 points, about one case of
+   35; smaller gaps are noise.
+4. **Tie on all three:** keep v5, the simpler version that has been measured longer. A change
+   has to be measurably better to replace it.
+
+Only the chosen version is then run once on the test split.
