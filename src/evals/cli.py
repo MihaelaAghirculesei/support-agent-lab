@@ -21,7 +21,7 @@ from typing import Any
 from agent import build_agent
 from agent.config import PROJECT_ROOT, AgentSettings, load_agent_settings
 from evals.cache import ResultCache, fingerprint_files, make_key
-from evals.compare import comparison_rows, latest_runs, to_markdown
+from evals.compare import comparison_rows, runs_by_version, to_markdown
 from evals.dataset import Dataset, load_dataset
 from evals.judge import Judge
 from evals.judge_review import judge_precision, load_reviews, review_run
@@ -56,7 +56,7 @@ def main() -> int:
     if args.judge_review:
         return _judge_review()
     if args.compare:
-        rows = comparison_rows(latest_runs(RUNS_DIR, "dev"), load_reviews(JUDGE_REVIEW))
+        rows = comparison_rows(runs_by_version(RUNS_DIR, "dev"), load_reviews(JUDGE_REVIEW))
         print(to_markdown(rows))
         return 0
     if args.split is None:

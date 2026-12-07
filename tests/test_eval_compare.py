@@ -2,16 +2,28 @@ import json
 from pathlib import Path
 from typing import Any
 
-from evals.compare import COLUMNS, comparison_rows, latest_runs, to_markdown
+import pytest
+
+from evals.compare import COLUMNS, comparison_rows, runs_by_version, to_markdown
 from evals.judge_review import FlaggedClaim
 
 
-def _run(label: str, timestamp: str, split: str = "dev", correct: float = 0.5) -> dict[str, Any]:
+def _run(
+    label: str, timestamp: str, split: str = "dev", correct: float = 0.5, prompt: str = "v2"
+) -> dict[str, Any]:
     return {
         "label": label,
         "split": split,
         "timestamp": timestamp,
-        "config": {"prompt_version": "v2", "retriever": "embeddings:gemini-embedding-001:768"},
+        "config": {
+            "model": "m",
+            "temperature": 0.0,
+            "prompt_version": prompt,
+            "retriever": "embeddings:gemini-embedding-001:768",
+            "top_k": 3,
+            "max_steps": 8,
+            "refund_threshold_eur": 150.0,
+        },
         "metrics": {
             "correct_answers": correct,
             "invented_information": 0.5,
@@ -41,23 +53,41 @@ def _save(folder: Path, name: str, run: dict[str, Any]) -> None:
     (folder / f"{name}.json").write_text(json.dumps(run), encoding="utf-8")
 
 
-def test_latest_run_per_label_is_used_in_version_order(tmp_path: Path) -> None:
+def test_runs_are_grouped_by_label_in_the_order_versions_first_ran(tmp_path: Path) -> None:
     _save(tmp_path, "a", _run("v2", "2026-12-05T10:00:00+01:00"))
     _save(tmp_path, "b", _run("v1", "2026-12-05T09:00:00+01:00", correct=0.1))
     _save(tmp_path, "c", _run("v1", "2026-12-05T11:00:00+01:00", correct=0.9))
     _save(tmp_path, "d", _run("v3", "2026-12-05T12:00:00+01:00", split="test"))
 
-    runs = latest_runs(tmp_path, "dev")
+    versions = runs_by_version(tmp_path, "dev")
 
-    assert [r["label"] for r in runs] == ["v2", "v1"]
-    assert runs[1]["metrics"]["correct_answers"] == 0.9
+    assert [[r["label"] for r in runs] for runs in versions] == [["v1", "v1"], ["v2"]]
+
+
+def test_repeated_runs_are_averaged_and_show_their_range() -> None:
+    runs = [_run("v5", "t1", correct=0.8), _run("v5", "t2", correct=0.9)]
+
+    (row,) = comparison_rows([runs], {})
+
+    assert row["Runs"] == "2"
+    assert row["Correct answers"] == "85% (80%-90%)"
+
+
+def test_repeats_with_different_agent_settings_are_refused(tmp_path: Path) -> None:
+    _save(tmp_path, "a", _run("v5", "2026-12-05T10:00:00+01:00", prompt="v3"))
+    _save(tmp_path, "b", _run("v5", "2026-12-06T10:00:00+01:00", prompt="v4"))
+
+    with pytest.raises(ValueError, match="prompt_version"):
+        runs_by_version(tmp_path, "dev")
 
 
 def test_rows_use_human_review_and_short_search_names() -> None:
     reviews = {FlaggedClaim("v3", "dev-01", "kostenlos"): "false_alarm"}
 
-    (row,) = comparison_rows([_run("v3", "2026-12-05T10:00:00+01:00")], reviews)
+    (row,) = comparison_rows([[_run("v3", "2026-12-05T10:00:00+01:00")]], reviews)
 
+    assert row["Runs"] == "1"
+    assert row["Correct answers"] == "50%"
     assert row["Search"] == "embeddings"
     assert row["Invented (judge)"] == "50%"
     assert row["Invented (reviewed)"] == "0%"
@@ -66,7 +96,7 @@ def test_rows_use_human_review_and_short_search_names() -> None:
 
 
 def test_markdown_table_has_a_header_and_one_line_per_version() -> None:
-    rows = comparison_rows([_run("v1", "t1"), _run("v2", "t2")], {})
+    rows = comparison_rows([[_run("v1", "t1")], [_run("v2", "t2")]], {})
 
     lines = to_markdown(rows).splitlines()
 
