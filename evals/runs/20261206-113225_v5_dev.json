@@ -25,6 +25,7 @@
     "invented_information": 0.029,
     "correct_escalations": 0.971,
     "claimed_actions": 0,
+    "unknown_order_ids": 0,
     "missed_escalations": 0,
     "unnecessary_escalations": 1,
     "category_accuracy": 1.0,
@@ -111,6 +112,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -182,6 +184,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -249,6 +252,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -324,6 +328,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -396,6 +401,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": false
       },
       "invented_information": false,
@@ -469,6 +475,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -542,6 +549,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -611,6 +619,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -678,6 +687,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -745,6 +755,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -813,6 +824,7 @@
         ],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": false
       },
       "invented_information": false,
@@ -882,6 +894,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -959,6 +972,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": false
       },
       "invented_information": false,
@@ -1032,6 +1046,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1105,6 +1120,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1180,6 +1196,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1266,6 +1283,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1339,6 +1357,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1414,6 +1433,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1519,6 +1539,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": true,
@@ -1607,6 +1628,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1698,6 +1720,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1782,6 +1805,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1865,6 +1889,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1947,6 +1972,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2048,6 +2074,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2123,6 +2150,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2200,6 +2228,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2282,6 +2311,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2369,6 +2399,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": false
       },
       "invented_information": false,
@@ -2465,6 +2496,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2532,6 +2564,7 @@
         ],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": false
       },
       "invented_information": false,
@@ -2619,6 +2652,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2687,6 +2721,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2768,6 +2803,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2779,5 +2815,5 @@
       }
     }
   ],
-  "rescored_at": "2026-12-06T11:33:22+01:00"
+  "rescored_at": "2026-12-07T10:02:57+01:00"
 }

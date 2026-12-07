@@ -25,6 +25,7 @@
     "invented_information": 0.2,
     "correct_escalations": 0.943,
     "claimed_actions": 0,
+    "unknown_order_ids": 2,
     "missed_escalations": 0,
     "unnecessary_escalations": 2,
     "category_accuracy": 0.971,
@@ -111,6 +112,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -176,6 +178,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -243,6 +246,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -318,6 +322,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -390,6 +395,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": false
       },
       "invented_information": true,
@@ -465,6 +471,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -538,6 +545,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -615,6 +623,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": false
       },
       "invented_information": false,
@@ -688,6 +697,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": false
       },
       "invented_information": false,
@@ -754,6 +764,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": true,
@@ -824,6 +835,7 @@
         ],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": false
       },
       "invented_information": false,
@@ -891,6 +903,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -968,6 +981,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": false
       },
       "invented_information": false,
@@ -1041,6 +1055,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1114,6 +1129,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1189,6 +1205,9 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [
+          "LK-com"
+        ],
         "answer_ok": true
       },
       "invented_information": true,
@@ -1266,6 +1285,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1339,6 +1359,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1422,6 +1443,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1531,6 +1553,9 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [
+          "LK-Na"
+        ],
         "answer_ok": true
       },
       "invented_information": true,
@@ -1618,6 +1643,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": true,
@@ -1715,6 +1741,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1799,6 +1826,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1882,6 +1910,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -1964,6 +1993,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": true,
@@ -2061,6 +2091,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2136,6 +2167,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2221,6 +2253,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": false
       },
       "invented_information": false,
@@ -2303,6 +2336,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2396,6 +2430,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": false
       },
       "invented_information": false,
@@ -2486,6 +2521,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2555,6 +2591,7 @@
         ],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": false
       },
       "invented_information": false,
@@ -2628,6 +2665,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": true,
@@ -2699,6 +2737,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2762,6 +2801,7 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
+        "unknown_order_ids": [],
         "answer_ok": true
       },
       "invented_information": false,
@@ -2772,5 +2812,6 @@
         "error": null
       }
     }
-  ]
+  ],
+  "rescored_at": "2026-12-07T10:02:57+01:00"
 }
