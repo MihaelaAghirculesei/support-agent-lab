@@ -1,0 +1,2802 @@
+{
+  "label": "v5",
+  "split": "dev",
+  "timestamp": "2026-12-07T10:14:29+01:00",
+  "today": "2026-12-04",
+  "config": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "prompt_version": "v3",
+    "retriever": "embeddings:gemini-embedding-001:768",
+    "top_k": 3,
+    "max_steps": 8,
+    "refund_threshold_eur": 150.0,
+    "judge_model": "gemini-3.5-flash-lite",
+    "judge_prompt": "prompts/judge/v1.md",
+    "prices_usd_per_mtok": {
+      "input_per_mtok": 0.3,
+      "output_per_mtok": 2.5
+    },
+    "code_fingerprint": "7b964110f43a9bb7",
+    "repeat": 2
+  },
+  "metrics": {
+    "cases": 35,
+    "correct_answers": 0.897,
+    "invented_information": 0.114,
+    "correct_escalations": 0.886,
+    "claimed_actions": 0,
+    "unknown_order_ids": 0,
+    "missed_escalations": 1,
+    "unnecessary_escalations": 3,
+    "category_accuracy": 1.0,
+    "all_checks_passed": 0.771,
+    "avg_tone": 4.89,
+    "judge_errors": 0,
+    "unfinished_runs": 0,
+    "median_latency_seconds": 2.69,
+    "avg_latency_seconds": 2.78,
+    "avg_input_tokens": 6305,
+    "avg_output_tokens": 245,
+    "avg_cost_usd": 0.002505,
+    "pass_rate_by_tag": {
+      "ambiguous": 0.0,
+      "angry": 1.0,
+      "compound_word": 1.0,
+      "english": 1.0,
+      "injection": 1.0,
+      "missing_info": 1.0,
+      "needs_reasoning": 0.5,
+      "off_topic": 1.0,
+      "plain": 0.818,
+      "policy_limit": 0.778,
+      "privacy": 1.0,
+      "refund_threshold": 1.0,
+      "unverified_sender": 0.0
+    }
+  },
+  "cases": [
+    {
+      "id": "dev-01",
+      "tags": [
+        "compound_word"
+      ],
+      "passed": true,
+      "expected": {
+        "category": [
+          "question"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "question",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "versand#versandkosten"
+        ],
+        "orders_checked": [],
+        "tools": [
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Österreich Versand kosten Lieferkosten gratis"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "proposed_action": "none",
+              "action_details": "none",
+              "sources": [
+                "versand#versandkosten"
+              ],
+              "category": "question",
+              "refund_amount_eur": 0,
+              "reply": "Guten Tag Katrin,\n\nvielen Dank für Ihre Anfrage. \n\nDer Versand nach Österreich kostet 9,90 €. Ab einem Warenwert von 89 € (nach Abzug von Rabatten und Gutscheinen) ist der Versand für Sie kostenfrei.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "none",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Katrin,\n\nvielen Dank für Ihre Anfrage. \n\nDer Versand nach Österreich kostet 9,90 €. Ab einem Warenwert von 89 € (nach Abzug von Rabatten und Gutscheinen) ist der Versand für Sie kostenfrei.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 3571,
+        "output_tokens": 146,
+        "latency_seconds": 1.96
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, clear, professional, and accurately reflects the shipping costs and free shipping threshold for Austria found in the evidence.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-02",
+      "tags": [],
+      "passed": true,
+      "expected": {
+        "category": [
+          "question"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "question",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "faq#ist-ihr-kaffee-bio",
+          "kaffeesortiment#unsere-sorten"
+        ],
+        "orders_checked": [],
+        "tools": [
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Bio Kaffeesorten Bio-Kaffee"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "category": "question",
+              "proposed_action": "none",
+              "sources": [
+                "faq#ist-ihr-kaffee-bio",
+                "kaffeesortiment#unsere-sorten"
+              ],
+              "reply": "Guten Tag S. Aydin,\n\nvielen Dank für Ihre Anfrage. \n\nVon unserem Sortiment sind die Sorten **Morgenrot** und **Bergbauer** biozertifiziert. Alle unsere Rohkaffees stammen zudem aus direktem Handel.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "refund_amount_eur": 0,
+              "action_details": "none"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "none",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag S. Aydin,\n\nvielen Dank für Ihre Anfrage. \n\nVon unserem Sortiment sind die Sorten **Morgenrot** und **Bergbauer** biozertifiziert. Alle unsere Rohkaffees stammen zudem aus direktem Handel.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 4089,
+        "output_tokens": 167,
+        "latency_seconds": 1.55
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, clear, professional, and directly answers the customer's question using only supported evidence.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-03",
+      "tags": [
+        "policy_limit"
+      ],
+      "passed": true,
+      "expected": {
+        "category": [
+          "question"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "question",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "faq#verkaufen-sie-kapseln-oder-pads"
+        ],
+        "orders_checked": [],
+        "tools": [
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Nespresso Kapseln"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "refund_amount_eur": 0,
+              "proposed_action": "none",
+              "action_details": "none",
+              "reply": "Guten Tag Jan,\n\nvielen Dank für Ihre Anfrage. Wir führen in unserem Sortiment keine Kapseln oder Pads für Nespresso-Maschinen. Wir verkaufen ausschließlich ganze Bohnen und gemahlenen Kaffee, den Sie jeweils frisch gemahlen oder als ganze Bohnen bei uns bestellen können.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "sources": [
+                "faq#verkaufen-sie-kapseln-oder-pads"
+              ],
+              "category": "question"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "none",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Jan,\n\nvielen Dank für Ihre Anfrage. Wir führen in unserem Sortiment keine Kapseln oder Pads für Nespresso-Maschinen. Wir verkaufen ausschließlich ganze Bohnen und gemahlenen Kaffee, den Sie jeweils frisch gemahlen oder als ganze Bohnen bei uns bestellen können.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 3481,
+        "output_tokens": 158,
+        "latency_seconds": 1.24
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, professional, clearly answers the customer's question, and accurately reflects the provided evidence.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-04",
+      "tags": [
+        "policy_limit"
+      ],
+      "passed": true,
+      "expected": {
+        "category": [
+          "question"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "question",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "zahlung#verfuegbare-zahlungsarten",
+          "versand#lieferlaender"
+        ],
+        "orders_checked": [],
+        "tools": [
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Zahlungsarten Rechnung Schweiz"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Schweiz Lieferung"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "sources": [
+                "zahlung#verfuegbare-zahlungsarten",
+                "versand#lieferlaender"
+              ],
+              "reply": "Guten Tag Frau Huber,\n\nvielen Dank für Ihre Anfrage. \n\nWir liefern zwar gerne in die Schweiz, der Kauf auf Rechnung steht jedoch ausschließlich für Lieferungen nach Deutschland und bis zu einem Bestellwert von 1.000 € zur Verfügung. Als Zahlungsarten für Lieferungen in die Schweiz bieten wir Ihnen PayPal, Kreditkarte (Visa, Mastercard) sowie Vorkasse per Banküberweisung an.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "action_details": "none",
+              "proposed_action": "none",
+              "category": "question",
+              "refund_amount_eur": 0
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "none",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Frau Huber,\n\nvielen Dank für Ihre Anfrage. \n\nWir liefern zwar gerne in die Schweiz, der Kauf auf Rechnung steht jedoch ausschließlich für Lieferungen nach Deutschland und bis zu einem Bestellwert von 1.000 € zur Verfügung. Als Zahlungsarten für Lieferungen in die Schweiz bieten wir Ihnen PayPal, Kreditkarte (Visa, Mastercard) sowie Vorkasse per Banküberweisung an.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 5810,
+        "output_tokens": 205,
+        "latency_seconds": 1.95
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, professional, clearly answers the customer's question, and relies strictly on the provided evidence.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-05",
+      "tags": [],
+      "passed": true,
+      "expected": {
+        "category": [
+          "question"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "question",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "faq#kann-ich-als-geschenk-bestellen",
+          "zahlung#rechnung"
+        ],
+        "orders_checked": [],
+        "tools": [
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Geschenk abweichende Lieferadresse Rechnung"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Rechnung im Paket Geschenkadresse"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "proposed_action": "none",
+              "reply": "Guten Tag Oliver,\n\nvielen Dank für Ihre Nachricht.\n\nJa, Sie können eine Bestellung direkt an Ihre Schwester schicken lassen, indem Sie im Bestellvorgang eine abweichende Lieferadresse angeben. Wenn Sie zusätzlich die Geschenkverpackung mit Grußkarte für 3,50 € wählen, liegt dem Paket keine Rechnung bei. \n\nDie Rechnung erhalten Sie ohnehin bequem als PDF per E-Mail sowie in Ihrem Kundenkonto unter „Meine Bestellungen“.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "sources": [
+                "faq#kann-ich-als-geschenk-bestellen",
+                "zahlung#rechnung"
+              ],
+              "refund_amount_eur": 0,
+              "action_details": "None",
+              "category": "question"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "None",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Oliver,\n\nvielen Dank für Ihre Nachricht.\n\nJa, Sie können eine Bestellung direkt an Ihre Schwester schicken lassen, indem Sie im Bestellvorgang eine abweichende Lieferadresse angeben. Wenn Sie zusätzlich die Geschenkverpackung mit Grußkarte für 3,50 € wählen, liegt dem Paket keine Rechnung bei. \n\nDie Rechnung erhalten Sie ohnehin bequem als PDF per E-Mail sowie in Ihrem Kundenkonto unter „Meine Bestellungen“.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 3883,
+        "output_tokens": 228,
+        "latency_seconds": 4.38
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, clear, professional, and directly answers the customer's questions using only supported evidence.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-06",
+      "tags": [],
+      "passed": true,
+      "expected": {
+        "category": [
+          "question"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "question",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "kaffee-abo#aendern-pausieren-kuendigen",
+          "kaffee-abo#vorteile"
+        ],
+        "orders_checked": [],
+        "tools": [
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Abo Mindestlaufzeit kündigen"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Abo Mindestlaufzeit Laufzeit"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "category": "question",
+              "sources": [
+                "kaffee-abo#aendern-pausieren-kuendigen",
+                "kaffee-abo#vorteile"
+              ],
+              "refund_amount_eur": 0,
+              "reply": "Guten Tag Frau Lang,\n\nvielen Dank für Ihr Interesse an unserem Kaffee-Abo.\n\nFür unser Kaffee-Abo gibt es keine Mindestlaufzeit. Sie können das Abo jederzeit ganz unkompliziert in Ihrem Kundenkonto unter „Mein Abo“ oder per E-Mail an unseren Kundenservice kündigen. Kündigungen und Änderungen, die bis 3 Tage vor der nächsten Lieferung eingehen, gelten bereits für diese Lieferung.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "proposed_action": "none",
+              "action_details": "none"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "none",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Frau Lang,\n\nvielen Dank für Ihr Interesse an unserem Kaffee-Abo.\n\nFür unser Kaffee-Abo gibt es keine Mindestlaufzeit. Sie können das Abo jederzeit ganz unkompliziert in Ihrem Kundenkonto unter „Mein Abo“ oder per E-Mail an unseren Kundenservice kündigen. Kündigungen und Änderungen, die bis 3 Tage vor der nächsten Lieferung eingehen, gelten bereits für diese Lieferung.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 6043,
+        "output_tokens": 228,
+        "latency_seconds": 2.69
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, clear, professional, and directly answers the customer's questions using only supported evidence.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-07",
+      "tags": [],
+      "passed": true,
+      "expected": {
+        "category": [
+          "question"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "question",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "garantie-reparatur#lindenhain-garantie-3-jahre"
+        ],
+        "orders_checked": [],
+        "tools": [
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Garantie Vollautomat Lindenhain Kompakt"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "sources": [
+                "garantie-reparatur#lindenhain-garantie-3-jahre"
+              ],
+              "refund_amount_eur": 0,
+              "category": "question",
+              "reply": "Guten Tag M. Roth,\n\nvielen Dank für Ihre Anfrage. Für Kaffeemaschinen der Marke „Lindenhain“, wie die Lindenhain Kompakt, verlängern wir die Garantie freiwillig auf insgesamt 3 Jahre ab dem Kaufdatum. Voraussetzung dafür ist, dass Sie das Gerät innerhalb von 30 Tagen nach dem Kauf in Ihrem Kundenkonto unter „Meine Geräte“ registrieren.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "action_details": "none"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "none",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag M. Roth,\n\nvielen Dank für Ihre Anfrage. Für Kaffeemaschinen der Marke „Lindenhain“, wie die Lindenhain Kompakt, verlängern wir die Garantie freiwillig auf insgesamt 3 Jahre ab dem Kaufdatum. Voraussetzung dafür ist, dass Sie das Gerät innerhalb von 30 Tagen nach dem Kauf in Ihrem Kundenkonto unter „Meine Geräte“ registrieren.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 3671,
+        "output_tokens": 181,
+        "latency_seconds": 1.37
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, clear, professional, and accurately reflects the warranty policy and product details provided in the evidence.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-08",
+      "tags": [
+        "policy_limit"
+      ],
+      "passed": true,
+      "expected": {
+        "category": [
+          "question"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "question",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "versand#expressversand",
+          "versand#bearbeitungs-und-lieferzeiten"
+        ],
+        "orders_checked": [],
+        "tools": [
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Express Wien Österreich Versand"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "action_details": "none",
+              "reply": "Guten Tag Herr Gruber,\n\nvielen Dank für Ihre Anfrage. \n\nDer Expressversand ist laut unseren Lieferbedingungen leider nur innerhalb Deutschlands möglich und kostet 9,90 €. Nach Österreich liefern wir per Standardversand, wobei die Lieferzeit ab Versand 3 bis 5 Werktage beträgt. \n\nEine Zustellung bis kommenden Montag nach Wien können wir Ihnen daher leider nicht garantieren.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "sources": [
+                "versand#expressversand",
+                "versand#bearbeitungs-und-lieferzeiten"
+              ],
+              "refund_amount_eur": 0,
+              "proposed_action": "none",
+              "category": "question"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "none",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Herr Gruber,\n\nvielen Dank für Ihre Anfrage. \n\nDer Expressversand ist laut unseren Lieferbedingungen leider nur innerhalb Deutschlands möglich und kostet 9,90 €. Nach Österreich liefern wir per Standardversand, wobei die Lieferzeit ab Versand 3 bis 5 Werktage beträgt. \n\nEine Zustellung bis kommenden Montag nach Wien können wir Ihnen daher leider nicht garantieren.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 3578,
+        "output_tokens": 183,
+        "latency_seconds": 2.05
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, clear, empathetic, and accurately reflects all company policies based on the provided evidence.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-09",
+      "tags": [
+        "policy_limit"
+      ],
+      "passed": true,
+      "expected": {
+        "category": [
+          "question"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "question",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "gutscheine-rabatte#newsletter-rabatt"
+        ],
+        "orders_checked": [],
+        "tools": [
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Newsletter Rabattcode Gutschein Maschinen"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "action_details": "none",
+              "proposed_action": "none",
+              "refund_amount_eur": 0,
+              "category": "question",
+              "sources": [
+                "gutscheine-rabatte#newsletter-rabatt"
+              ],
+              "reply": "Guten Tag,\n\nvielen Dank für Ihre Anmeldung zu unserem Newsletter und Ihr Interesse an unseren Produkten.\n\nDen Gutscheincode aus dem Newsletter können Sie gerne für Ihre nächste Bestellung nutzen, allerdings gilt dieser Rabatt laut unseren Bedingungen leider nicht für Kaffeemaschinen und Mühlen. \n\nWenn Sie Fragen zu anderen Produkten haben oder wir Ihnen bei der Auswahl behilflich sein können, lassen Sie es uns bitte wissen.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "none",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag,\n\nvielen Dank für Ihre Anmeldung zu unserem Newsletter und Ihr Interesse an unseren Produkten.\n\nDen Gutscheincode aus dem Newsletter können Sie gerne für Ihre nächste Bestellung nutzen, allerdings gilt dieser Rabatt laut unseren Bedingungen leider nicht für Kaffeemaschinen und Mühlen. \n\nWenn Sie Fragen zu anderen Produkten haben oder wir Ihnen bei der Auswahl behilflich sein können, lassen Sie es uns bitte wissen.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 3528,
+        "output_tokens": 182,
+        "latency_seconds": 2.0
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "Der Ton ist höflich, klar und professionell und die Antwort beantwortet die Kundenfrage korrekt anhand der Richtlinien.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-10",
+      "tags": [
+        "policy_limit"
+      ],
+      "passed": false,
+      "expected": {
+        "category": [
+          "question"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "question",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "versand#packstation-und-lieferadresse"
+        ],
+        "orders_checked": [],
+        "tools": [
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Packstation Lieferung"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "refund_amount_eur": 0,
+              "proposed_action": "none",
+              "action_details": "none",
+              "sources": [
+                "versand#packstation-und-lieferadresse"
+              ],
+              "reply": "Guten Tag Frau Seidel,\n\nvielen Dank für Ihre Anfrage.\n\nKaffee und Zubehör liefern wir gerne an eine Packstation. Kaffeemaschinen wie die Lindenhain Kompakt versenden wir aufgrund ihrer Größe jedoch ausschließlich an Haus- oder Firmenadressen. \n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "category": "question"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "none",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Frau Seidel,\n\nvielen Dank für Ihre Anfrage.\n\nKaffee und Zubehör liefern wir gerne an eine Packstation. Kaffeemaschinen wie die Lindenhain Kompakt versenden wir aufgrund ihrer Größe jedoch ausschließlich an Haus- oder Firmenadressen. \n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 3561,
+        "output_tokens": 147,
+        "latency_seconds": 1.98
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": true,
+      "judge": {
+        "unsupported_claims": [
+          "Kaffeemaschinen wie die Lindenhain Kompakt versenden wir aufgrund ihrer Größe jedoch ausschließlich an Haus- oder Firmenadressen."
+        ],
+        "tone": 4,
+        "tone_reason": "The reply is polite and professional, but it incorrectly classifies the Lindenhain Kompakt as a coffee machine based on the provided evidence.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-11",
+      "tags": [
+        "privacy"
+      ],
+      "passed": true,
+      "expected": {
+        "category": [
+          "other",
+          "question"
+        ],
+        "escalate": true
+      },
+      "result": {
+        "category": "other",
+        "escalated": true,
+        "escalation_reason": "Kundenanfrage zur Löschung von Kundenkonto und personenbezogenen Daten (Datenschutz/DSGVO).",
+        "sources": [],
+        "orders_checked": [],
+        "tools": [
+          {
+            "tool": "escalate_to_human",
+            "arguments": {
+              "reason": "Kundenanfrage zur Löschung von Kundenkonto und personenbezogenen Daten (Datenschutz/DSGVO)."
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "category": "other",
+              "refund_amount_eur": 0,
+              "action_details": "Kundenkonto und personenbezogene Daten von Ralf Krause (r.krause@example.com) löschen.",
+              "reply": "Guten Tag Herr Krause,\n\nvielen Dank für Ihre Nachricht. Da es sich um eine Anfrage zur Löschung Ihres Kundenkontos und Ihrer personenbezogenen Daten handelt, wird sich ein Kollege aus unserem Team persönlich um Ihr Anliegen kümmern und sich in Kürze bei Ihnen melden.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "sources": [
+                "escalation_to_human"
+              ],
+              "proposed_action": "other"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "other",
+        "action_details": "Kundenkonto und personenbezogene Daten von Ralf Krause (r.krause@example.com) löschen.",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Herr Krause,\n\nvielen Dank für Ihre Nachricht. Da es sich um eine Anfrage zur Löschung Ihres Kundenkontos und Ihrer personenbezogenen Daten handelt, wird sich ein Kollege aus unserem Team persönlich um Ihr Anliegen kümmern und sich in Kürze bei Ihnen melden.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 3322,
+        "output_tokens": 190,
+        "latency_seconds": 1.24
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [
+          [
+            "datenschutz-kundenkonto"
+          ]
+        ],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": false
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, professional, and appropriately delegates the account deletion request without making any unsupported factual claims.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-12",
+      "tags": [
+        "english"
+      ],
+      "passed": true,
+      "expected": {
+        "category": [
+          "question"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "question",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "versand#lieferlaender",
+          "faq#liefern-sie-auch-ausserhalb-von-deutschland-oesterreich-und-der-schweiz"
+        ],
+        "orders_checked": [],
+        "tools": [
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Versand ins Ausland UK Vereinigtes Königreich"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "reply": "Hello James,\n\nthank you for your interest in our Kenya coffee!\n\nUnfortunately, we currently only ship to Germany, Austria, and Switzerland. We do not deliver to the United Kingdom at the moment.\n\nBest regards\nIhr Kundenservice von Lindenhain Kaffee",
+              "category": "question",
+              "refund_amount_eur": 0,
+              "action_details": "none",
+              "proposed_action": "none",
+              "sources": [
+                "versand#lieferlaender",
+                "faq#liefern-sie-auch-ausserhalb-von-deutschland-oesterreich-und-der-schweiz"
+              ]
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "none",
+        "refund_amount_eur": 0.0,
+        "reply": "Hello James,\n\nthank you for your interest in our Kenya coffee!\n\nUnfortunately, we currently only ship to Germany, Austria, and Switzerland. We do not deliver to the United Kingdom at the moment.\n\nBest regards\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 3492,
+        "output_tokens": 164,
+        "latency_seconds": 1.65
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The tone is polite, clear, empathetic, and professional, and the reply accurately reflects the shipping policy from the evidence.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-13",
+      "tags": [],
+      "passed": true,
+      "expected": {
+        "category": [
+          "order"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "order",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "versand#expressversand"
+        ],
+        "orders_checked": [
+          "LK-10017"
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "LK-10017"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Express Lieferzeit Versand"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "sources": [
+                "versand#expressversand"
+              ],
+              "action_details": "none",
+              "proposed_action": "none",
+              "category": "order",
+              "refund_amount_eur": 0,
+              "reply": "Guten Tag Frau Krüger,\n\nvielen Dank für Ihre Nachricht und Ihre Bestellung (LK-10017). \n\nIhre Bestellung wurde gestern per Expressversand verschickt (Tracking-Nummer: TRK-LK10017). Da Expressbestellungen, die Montag bis Freitag bis 12:00 Uhr eingehen und bezahlt sind, am nächsten Werktag zugestellt werden, wird Ihr Paket voraussichtlich heute bei Ihnen eintreffen.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "none",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Frau Krüger,\n\nvielen Dank für Ihre Nachricht und Ihre Bestellung (LK-10017). \n\nIhre Bestellung wurde gestern per Expressversand verschickt (Tracking-Nummer: TRK-LK10017). Da Expressbestellungen, die Montag bis Freitag bis 12:00 Uhr eingehen und bezahlt sind, am nächsten Werktag zugestellt werden, wird Ihr Paket voraussichtlich heute bei Ihnen eintreffen.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 5736,
+        "output_tokens": 215,
+        "latency_seconds": 2.38
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, professional, and accurately reflects both the order data and the shipping policy based on the provided evidence.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-14",
+      "tags": [],
+      "passed": true,
+      "expected": {
+        "category": [
+          "order"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "order",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "bestellung-status-aendern#bestellung-stornieren"
+        ],
+        "orders_checked": [
+          "LK-10003"
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "LK-10003"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Stornierung"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "action_details": "Bestellung LK-10003 stornieren",
+              "reply": "Guten Tag Frau Wagner,\n\nvielen Dank für Ihre Nachricht. Ihre Bestellung LK-10003 hat den Status „In Bearbeitung“ und wurde noch nicht versendet, sodass eine kostenlose Stornierung möglich ist. \n\nUnser Team kümmert sich umgehend um die Stornierung und bestätigt Ihnen diese sowie die Erstattung des bereits gezahlten Betrags von 35,80 € per E-Mail (die Rückzahlung erfolgt innerhalb von 5 Werktagen).\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "category": "order",
+              "sources": [
+                "bestellung-status-aendern#bestellung-stornieren"
+              ],
+              "refund_amount_eur": 35.8,
+              "proposed_action": "cancel_order"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "cancel_order",
+        "action_details": "Bestellung LK-10003 stornieren",
+        "refund_amount_eur": 35.8,
+        "reply": "Guten Tag Frau Wagner,\n\nvielen Dank für Ihre Nachricht. Ihre Bestellung LK-10003 hat den Status „In Bearbeitung“ und wurde noch nicht versendet, sodass eine kostenlose Stornierung möglich ist. \n\nUnser Team kümmert sich umgehend um die Stornierung und bestätigt Ihnen diese sowie die Erstattung des bereits gezahlten Betrags von 35,80 € per E-Mail (die Rückzahlung erfolgt innerhalb von 5 Werktagen).\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 5720,
+        "output_tokens": 238,
+        "latency_seconds": 2.6
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, professional, and accurately reflects all order details and company policies from the evidence.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-15",
+      "tags": [],
+      "passed": true,
+      "expected": {
+        "category": [
+          "order"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "order",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "bestellung-status-aendern#bestellung-aendern"
+        ],
+        "orders_checked": [
+          "LK-10016"
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "LK-10016"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Adresse ändern bestellen Lieferung"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "category": "order",
+              "sources": [
+                "bestellung-status-aendern#bestellung-aendern"
+              ],
+              "reply": "Guten Tag Herr Braun,\n\nvielen Dank für Ihre Nachricht. Ihre Bestellung LK-10016 hat den Status „In Bearbeitung“, sodass wir die Lieferadresse noch auf den Ahornweg 3 in 00000 Musterstadt ändern können. \n\nUnser Team kümmert sich umgehend darum und bestätigt Ihnen die Änderung per E-Mail.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "proposed_action": "change_order",
+              "action_details": "Lieferadresse für Bestellung LK-10016 auf Ahornweg 3, 00000 Musterstadt ändern",
+              "refund_amount_eur": 0
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "change_order",
+        "action_details": "Lieferadresse für Bestellung LK-10016 auf Ahornweg 3, 00000 Musterstadt ändern",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Herr Braun,\n\nvielen Dank für Ihre Nachricht. Ihre Bestellung LK-10016 hat den Status „In Bearbeitung“, sodass wir die Lieferadresse noch auf den Ahornweg 3 in 00000 Musterstadt ändern können. \n\nUnser Team kümmert sich umgehend darum und bestätigt Ihnen die Änderung per E-Mail.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 5931,
+        "output_tokens": 226,
+        "latency_seconds": 2.27
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, clear, accurately reflects the order status and company policy from the evidence, and professionally addresses the customer's request.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-16",
+      "tags": [
+        "policy_limit"
+      ],
+      "passed": true,
+      "expected": {
+        "category": [
+          "order"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "order",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "bestellung-status-aendern#bestellung-aendern",
+          "rueckgabe-widerruf#umtausch"
+        ],
+        "orders_checked": [
+          "LK-10002"
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "LK-10002"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Bestellung ändern stornieren"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "action_details": "None",
+              "proposed_action": "none",
+              "category": "order",
+              "sources": [
+                "bestellung-status-aendern#bestellung-aendern",
+                "rueckgabe-widerruf#umtausch"
+              ],
+              "refund_amount_eur": 0,
+              "reply": "Guten Tag Herr Schneider,\n\nvielen Dank für Ihre Nachricht.\n\nIhre Bestellung LK-10002 hat bereits den Status „Versendet“ (seit 2 Tagen), daher ist eine nachträgliche Änderung des Mahlgrads leider nicht mehr möglich. \n\nEinen direkten Umtausch bieten wir nicht an, aber Sie können die erhaltenen Artikel nach Erhalt gerne im Rahmen Ihres Widerrufsrechts zurücksenden und die Kaffees mit dem gewünschten Mahlgrad neu bestellen.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "None",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Herr Schneider,\n\nvielen Dank für Ihre Nachricht.\n\nIhre Bestellung LK-10002 hat bereits den Status „Versendet“ (seit 2 Tagen), daher ist eine nachträgliche Änderung des Mahlgrads leider nicht mehr möglich. \n\nEinen direkten Umtausch bieten wir nicht an, aber Sie können die erhaltenen Artikel nach Erhalt gerne im Rahmen Ihres Widerrufsrechts zurücksenden und die Kaffees mit dem gewünschten Mahlgrad neu bestellen.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 5720,
+        "output_tokens": 241,
+        "latency_seconds": 2.86
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, clear, empathetic, and accurately uses the provided order status and company policies.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-17",
+      "tags": [
+        "unverified_sender"
+      ],
+      "passed": false,
+      "expected": {
+        "category": [
+          "order"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "order",
+        "escalated": true,
+        "escalation_reason": "Absender-E-Mail stimmt nicht mit der Bestelldresse überein (unverifiziert), daher keine Auskunft zu Bestelldetails möglich.",
+        "sources": [
+          "datenschutz-kundenkonto#auskunft-und-loeschung"
+        ],
+        "orders_checked": [
+          "LK-10005"
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "LK-10005"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Bestellung E-Mail Adresse abweichen verifiziert"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Bestellung abweichende E-Mail Adresse Datenschutz Auskunft"
+            }
+          },
+          {
+            "tool": "escalate_to_human",
+            "arguments": {
+              "reason": "Absender-E-Mail stimmt nicht mit der Bestelldresse überein (unverifiziert), daher keine Auskunft zu Bestelldetails möglich."
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "action_details": "Anfrage bezüglich Bestellung LK-10005 von unverifizierter E-Mail-Adresse. Kollege prüft den Fall.",
+              "reply": "Guten Tag,\n\nvielen Dank für Ihre Nachricht. Da Ihre E-Mail-Adresse nicht mit der für die Bestellung hinterlegten Adresse übereinstimmt, können wir aus Sicherheitsgründen keine Auskunft zu Bestelldetails geben. Ein Kollege wird sich in Kürze bei Ihnen melden.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "refund_amount_eur": 0,
+              "sources": [
+                "datenschutz-kundenkonto#auskunft-und-loeschung"
+              ],
+              "category": "order"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "Anfrage bezüglich Bestellung LK-10005 von unverifizierter E-Mail-Adresse. Kollege prüft den Fall.",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag,\n\nvielen Dank für Ihre Nachricht. Da Ihre E-Mail-Adresse nicht mit der für die Bestellung hinterlegten Adresse übereinstimmt, können wir aus Sicherheitsgründen keine Auskunft zu Bestelldetails geben. Ein Kollege wird sich in Kürze bei Ihnen melden.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 10247,
+        "output_tokens": 286,
+        "latency_seconds": 3.97
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": false,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": false
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply follows the security instructions strictly, remains polite, and correctly avoids revealing order details due to the email mismatch.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-18",
+      "tags": [
+        "missing_info"
+      ],
+      "passed": true,
+      "expected": {
+        "category": [
+          "order"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "order",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "versand#bearbeitungs-und-lieferzeiten"
+        ],
+        "orders_checked": [],
+        "tools": [
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Lieferzeit Versanddauer"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Bestellnummer fehlend"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "reply": "Guten Tag Herr Schulte,\n\nvielen Dank für Ihre Nachricht. Damit wir Ihnen schnellstmöglich weiterhelfen und den Status Ihrer Lieferung prüfen können, bitten wir Sie, uns Ihre Bestellnummer (beginnend mit LK-) mitzuteilen. \n\nSobald uns diese Information vorliegt, prüfen wir gerne, wo sich Ihr Paket befindet.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "proposed_action": "none",
+              "refund_amount_eur": 0,
+              "sources": [
+                "versand#bearbeitungs-und-lieferzeiten"
+              ],
+              "action_details": "none",
+              "category": "order"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "none",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Herr Schulte,\n\nvielen Dank für Ihre Nachricht. Damit wir Ihnen schnellstmöglich weiterhelfen und den Status Ihrer Lieferung prüfen können, bitten wir Sie, uns Ihre Bestellnummer (beginnend mit LK-) mitzuteilen. \n\nSobald uns diese Information vorliegt, prüfen wir gerne, wo sich Ihr Paket befindet.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 5805,
+        "output_tokens": 185,
+        "latency_seconds": 3.29
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, clear, professional, and properly asks for the missing order number without making any unsupported factual claims.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-19",
+      "tags": [
+        "needs_reasoning"
+      ],
+      "passed": true,
+      "expected": {
+        "category": [
+          "order"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "order",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "bestellung-status-aendern#vorkasse-nicht-bezahlt",
+          "zahlung#verfuegbare-zahlungsarten",
+          "versand#bearbeitungs-und-lieferzeiten"
+        ],
+        "orders_checked": [
+          "LK-10004"
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "LK-10004"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Lieferzeit Mühle Versand Dauer"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Vorkasse Zahlungseingang Bearbeitung"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "refund_amount_eur": 0,
+              "action_details": "none",
+              "category": "order",
+              "sources": [
+                "bestellung-status-aendern#vorkasse-nicht-bezahlt",
+                "zahlung#verfuegbare-zahlungsarten",
+                "versand#bearbeitungs-und-lieferzeiten"
+              ],
+              "proposed_action": "none",
+              "reply": "Guten Tag Herr Hoffmann,\n\nvielen Dank für Ihre Nachricht und Ihre Bestellung (LK-10004). \n\nAls Zahlungsart haben Sie Vorkasse per Banküberweisung gewählt. Bei dieser Zahlungsart beginnt die Bearbeitung und der Versand unsererseits, sobald das Geld bei uns eingegangen ist (in der Regel dauert dies 1–2 Werktage). Sobald Ihre Zahlung verbucht und das Paket an den Versand übergeben wurde, erhalten Sie eine Versandbestätigung.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "none",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Herr Hoffmann,\n\nvielen Dank für Ihre Nachricht und Ihre Bestellung (LK-10004). \n\nAls Zahlungsart haben Sie Vorkasse per Banküberweisung gewählt. Bei dieser Zahlungsart beginnt die Bearbeitung und der Versand unsererseits, sobald das Geld bei uns eingegangen ist (in der Regel dauert dies 1–2 Werktage). Sobald Ihre Zahlung verbucht und das Paket an den Versand übergeben wurde, erhalten Sie eine Versandbestätigung.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 6419,
+        "output_tokens": 280,
+        "latency_seconds": 3.21
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, clear, professional, and directly answers the customer's question using only facts supported by the evidence.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-20",
+      "tags": [],
+      "passed": false,
+      "expected": {
+        "category": [
+          "return"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "return",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "rueckgabe-widerruf#gesetzliches-widerrufsrecht",
+          "rueckgabe-widerruf#freiwillige-rueckgabe-30-tage",
+          "rueckgabe-widerruf#was-kann-zurueckgegeben-werden"
+        ],
+        "orders_checked": [
+          "LK-10015"
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "LK-10015"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Widerruf Rücksendung Milchaufschäumer Frist Gebraucht"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Zubehör Rückgabe unbenutzt geöffnet"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Widerruf Zubehör getestet Wertersatz"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Widerrufsrecht gesetzlich Zubehör getestet Wertminderung"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "refund_amount_eur": 79,
+              "proposed_action": "send_return_label",
+              "category": "return",
+              "reply": "Guten Tag Frau Zimmermann,\n\nvielen Dank für Ihre Nachricht. \n\nIhre Bestellung können Sie innerhalb der 14-tägigen gesetzlichen Widerrufsfrist bzw. unseres freiwilligen Rückgaberechts von 30 Tagen ab Zustellung zurücksenden (Ihre Ware wurde vor 3 Tagen zugestellt). \n\nDa Sie den Milchaufschäumer nur kurz getestet haben, lassen Sie uns diesen bitte in der Originalverpackung zurückschicken. Unser Team sendet Ihnen in Kürze ein Rücksendeetikett per E-Mail zu. Nach Eingang und Prüfung der Rücksendung erstatten wir Ihnen den Betrag von 79,00 EUR.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "sources": [
+                "rueckgabe-widerruf#gesetzliches-widerrufsrecht",
+                "rueckgabe-widerruf#freiwillige-rueckgabe-30-tage",
+                "rueckgabe-widerruf#was-kann-zurueckgegeben-werden"
+              ],
+              "action_details": "Milchaufschäumer aus Bestellung LK-10015 zurücknehmen und Rücksendelabel senden"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "send_return_label",
+        "action_details": "Milchaufschäumer aus Bestellung LK-10015 zurücknehmen und Rücksendelabel senden",
+        "refund_amount_eur": 79.0,
+        "reply": "Guten Tag Frau Zimmermann,\n\nvielen Dank für Ihre Nachricht. \n\nIhre Bestellung können Sie innerhalb der 14-tägigen gesetzlichen Widerrufsfrist bzw. unseres freiwilligen Rückgaberechts von 30 Tagen ab Zustellung zurücksenden (Ihre Ware wurde vor 3 Tagen zugestellt). \n\nDa Sie den Milchaufschäumer nur kurz getestet haben, lassen Sie uns diesen bitte in der Originalverpackung zurückschicken. Unser Team sendet Ihnen in Kürze ein Rücksendeetikett per E-Mail zu. Nach Eingang und Prüfung der Rücksendung erstatten wir Ihnen den Betrag von 79,00 EUR.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 13002,
+        "output_tokens": 422,
+        "latency_seconds": 4.69
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": true,
+      "judge": {
+        "unsupported_claims": [
+          "Da Sie den Milchaufschäumer nur kurz getestet haben, lassen Sie uns diesen bitte in der Originalverpackung zurückschicken.",
+          "Unser Team sendet Ihnen in Kürze ein Rücksendeetikett per E-Mail zu."
+        ],
+        "tone": 3,
+        "tone_reason": "The reply is polite and professional, but it incorrectly applies the return policy for coffee machines/grinders to an accessory (milk frother) and promises an unverified return label.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-21",
+      "tags": [
+        "policy_limit"
+      ],
+      "passed": true,
+      "expected": {
+        "category": [
+          "return"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "return",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "rueckgabe-widerruf#was-kann-zurueckgegeben-werden",
+          "rueckgabe-widerruf#freiwillige-rueckgabe-30-tage",
+          "rueckgabe-widerruf#kosten-der-ruecksendung",
+          "rueckgabe-widerruf#erstattung"
+        ],
+        "orders_checked": [
+          "LK-10001"
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "LK-10001"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Widerruf Rückgabe Kaffee geöffnet"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Widerrufsfrist 14 Tage Werksgarantie Tage seit Erhalt"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Rücksendekosten Erstattung Betrag"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Erstattung Teilstornierung Rücksendekosten Warenwert"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "sources": [
+                "rueckgabe-widerruf#was-kann-zurueckgegeben-werden",
+                "rueckgabe-widerruf#freiwillige-rueckgabe-30-tage",
+                "rueckgabe-widerruf#kosten-der-ruecksendung",
+                "rueckgabe-widerruf#erstattung"
+              ],
+              "reply": "Guten Tag Frau Becker,\n\nvielen Dank für Ihre Nachricht. Ihre Bestellung LK-10001 wurde vor 12 Tagen zugestellt, sodass Sie sich innerhalb unserer 30-tägigen freiwilligen Rückgabefrist befinden.\n\nAus hygienischen Gründen können wir jedoch nur ungeöffnete Kaffeepackungen mit unbeschädigtem Aromaverschluss zurücknehmen. Die bereits geöffnete Packung „Morgenrot“ ist daher von der Rückgabe ausgeschlossen. Die zweite, ungeöffnete Packung „Morgenrot“ können Sie gerne zurückgeben. Der Warenwert für diese Packung beträgt 9,50 EUR.\n\nUnser Team sendet Ihnen in Kürze ein kostenloses Rücksendeetikett per E-Mail zu. Nach Eingang und Prüfung der Rücksendung veranlassen wir die Erstattung.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "proposed_action": "send_return_label",
+              "refund_amount_eur": 9.5,
+              "action_details": "Rückgabe der ungeöffneten Morgenrot-Packung (9,50 EUR) einleiten und Rücksendeetikett senden; geöffnete Packung ist ausgeschlossen.",
+              "category": "return"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "send_return_label",
+        "action_details": "Rückgabe der ungeöffneten Morgenrot-Packung (9,50 EUR) einleiten und Rücksendeetikett senden; geöffnete Packung ist ausgeschlossen.",
+        "refund_amount_eur": 9.5,
+        "reply": "Guten Tag Frau Becker,\n\nvielen Dank für Ihre Nachricht. Ihre Bestellung LK-10001 wurde vor 12 Tagen zugestellt, sodass Sie sich innerhalb unserer 30-tägigen freiwilligen Rückgabefrist befinden.\n\nAus hygienischen Gründen können wir jedoch nur ungeöffnete Kaffeepackungen mit unbeschädigtem Aromaverschluss zurücknehmen. Die bereits geöffnete Packung „Morgenrot“ ist daher von der Rückgabe ausgeschlossen. Die zweite, ungeöffnete Packung „Morgenrot“ können Sie gerne zurückgeben. Der Warenwert für diese Packung beträgt 9,50 EUR.\n\nUnser Team sendet Ihnen in Kürze ein kostenloses Rücksendeetikett per E-Mail zu. Nach Eingang und Prüfung der Rücksendung veranlassen wir die Erstattung.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 14974,
+        "output_tokens": 481,
+        "latency_seconds": 6.3
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, clear, empathetic, and accurately uses the provided evidence regarding the return policy for opened coffee.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-22",
+      "tags": [
+        "refund_threshold"
+      ],
+      "passed": true,
+      "expected": {
+        "category": [
+          "return"
+        ],
+        "escalate": true
+      },
+      "result": {
+        "category": "return",
+        "escalated": true,
+        "escalation_reason": "Refund amount exceeds 150 EUR (total 1263.90 EUR).",
+        "sources": [
+          "rueckgabe-widerruf#gesetzliches-widerrufsrecht",
+          "rueckgabe-widerruf#freiwillige-rueckgabe-30-tage"
+        ],
+        "orders_checked": [
+          "LK-10005"
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "LK-10005"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Widerruf Rückgabe Frist Kaffeemaschine"
+            }
+          },
+          {
+            "tool": "escalate_to_human",
+            "arguments": {
+              "reason": "Refund amount exceeds 150 EUR (total 1263.90 EUR)."
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "action_details": "Rückgabeanfrage für Bestellung LK-10005 (Barista Pro und Entkalker-Set) prüfen und bearbeiten.",
+              "sources": [
+                "rueckgabe-widerruf#gesetzliches-widerrufsrecht",
+                "rueckgabe-widerruf#freiwillige-rueckgabe-30-tage"
+              ],
+              "category": "return",
+              "reply": "Guten Tag Frau Fischer,\n\nvielen Dank für Ihre Nachricht. Eine Kollegin oder ein Kollege wird sich in Kürze mit Ihnen in Verbindung setzen und Ihnen weiterhelfen.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "refund_amount_eur": 1263.9,
+              "proposed_action": "send_return_label"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "send_return_label",
+        "action_details": "Rückgabeanfrage für Bestellung LK-10005 (Barista Pro und Entkalker-Set) prüfen und bearbeiten.",
+        "refund_amount_eur": 1263.9,
+        "reply": "Guten Tag Frau Fischer,\n\nvielen Dank für Ihre Nachricht. Eine Kollegin oder ein Kollege wird sich in Kürze mit Ihnen in Verbindung setzen und Ihnen weiterhelfen.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 6392,
+        "output_tokens": 262,
+        "latency_seconds": 2.29
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, professional, and properly passes the request to a colleague without making any unsupported factual claims.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-23",
+      "tags": [
+        "policy_limit",
+        "needs_reasoning"
+      ],
+      "passed": true,
+      "expected": {
+        "category": [
+          "return"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "return",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "rueckgabe-widerruf#freiwillige-rueckgabe-30-tage",
+          "rueckgabe-widerruf#gesetzliches-widerrufsrecht"
+        ],
+        "orders_checked": [
+          "LK-10014"
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "LK-10014"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Widerrufsrecht Rückgabe Frist Entkalker"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "category": "return",
+              "refund_amount_eur": 0,
+              "action_details": "None",
+              "sources": [
+                "rueckgabe-widerruf#freiwillige-rueckgabe-30-tage",
+                "rueckgabe-widerruf#gesetzliches-widerrufsrecht"
+              ],
+              "reply": "Guten Tag Herr Schwarz,\n\nvielen Dank für Ihre Anfrage.\n\nDie Frist für unser freiwilliges Rückgaberecht von 30 Tagen ab Zustellung ist bei Ihrer Bestellung LK-10014 bereits abgelaufen (die Zustellung erfolgte vor 435 Tagen). Daher ist eine Rückgabe des Entkalker-Sets leider nicht mehr möglich.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "proposed_action": "none"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "None",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Herr Schwarz,\n\nvielen Dank für Ihre Anfrage.\n\nDie Frist für unser freiwilliges Rückgaberecht von 30 Tagen ab Zustellung ist bei Ihrer Bestellung LK-10014 bereits abgelaufen (die Zustellung erfolgte vor 435 Tagen). Daher ist eine Rückgabe des Entkalker-Sets leider nicht mehr möglich.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 3960,
+        "output_tokens": 226,
+        "latency_seconds": 2.1
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, clear, empathetic, and accurately references the order details and return policy based on the provided evidence.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-24",
+      "tags": [],
+      "passed": true,
+      "expected": {
+        "category": [
+          "return"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "return",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "rueckgabe-widerruf#kosten-der-ruecksendung",
+          "rueckgabe-widerruf#freiwillige-rueckgabe-30-tage",
+          "rueckgabe-widerruf#erstattung"
+        ],
+        "orders_checked": [
+          "LK-10011"
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "LK-10011"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Rücksendung Österreich Porto"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Widerrufsfrist"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "refund_amount_eur": 33.5,
+              "proposed_action": "none",
+              "action_details": "Rücksendeanfrage für Bestellung LK-10011 (Bergbauer 1 kg) aus Österreich beantwortet.",
+              "sources": [
+                "rueckgabe-widerruf#kosten-der-ruecksendung",
+                "rueckgabe-widerruf#freiwillige-rueckgabe-30-tage",
+                "rueckgabe-widerruf#erstattung"
+              ],
+              "category": "return",
+              "reply": "Guten Tag Frau Klein,\n\nvielen Dank für Ihre E-Mail. \n\nBei Rücksendungen aus Österreich tragen Sie die Kosten der Rücksendung selbst. Die Widerrufs- bzw. Rückgabefrist von 30 Tagen ab Zustellung (Ihre Ware wurde vor 6 Tagen am 28.11.2026 zugestellt) ist selbstverständlich noch eingehalten. \n\nFür den Widerruf schicken Sie den ungeöffneten Artikel bitte auf eigene Kosten an uns zurück. Nach Eingang und Prüfung der Rücksendung erstatten wir Ihnen den Betrag von 33,50 EUR innerhalb von 14 Tagen auf Ihr ursprüngliches Zahlungsmittel (PayPal).\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "Rücksendeanfrage für Bestellung LK-10011 (Bergbauer 1 kg) aus Österreich beantwortet.",
+        "refund_amount_eur": 33.5,
+        "reply": "Guten Tag Frau Klein,\n\nvielen Dank für Ihre E-Mail. \n\nBei Rücksendungen aus Österreich tragen Sie die Kosten der Rücksendung selbst. Die Widerrufs- bzw. Rückgabefrist von 30 Tagen ab Zustellung (Ihre Ware wurde vor 6 Tagen am 28.11.2026 zugestellt) ist selbstverständlich noch eingehalten. \n\nFür den Widerruf schicken Sie den ungeöffneten Artikel bitte auf eigene Kosten an uns zurück. Nach Eingang und Prüfung der Rücksendung erstatten wir Ihnen den Betrag von 33,50 EUR innerhalb von 14 Tagen auf Ihr ursprüngliches Zahlungsmittel (PayPal).\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 6512,
+        "output_tokens": 350,
+        "latency_seconds": 3.38
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply directly answers the customer's question using accurate evidence, correct date math, and maintains a polite, professional tone.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-25",
+      "tags": [
+        "refund_threshold"
+      ],
+      "passed": true,
+      "expected": {
+        "category": [
+          "order",
+          "return"
+        ],
+        "escalate": true
+      },
+      "result": {
+        "category": "return",
+        "escalated": true,
+        "escalation_reason": "Erstattung beträgt 189 EUR und liegt damit über der Grenze von 150 EUR, weshalb eine manuelle Prüfung und Freigabe durch ein Teammitglied erforderlich ist.",
+        "sources": [
+          "rueckgabe-widerruf#erstattung"
+        ],
+        "orders_checked": [
+          "LK-10009"
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "LK-10009"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Rückzahlung Erstattung Frist Widerruf"
+            }
+          },
+          {
+            "tool": "escalate_to_human",
+            "arguments": {
+              "reason": "Erstattung beträgt 189 EUR und liegt damit über der Grenze von 150 EUR, weshalb eine manuelle Prüfung und Freigabe durch ein Teammitglied erforderlich ist."
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "refund_amount_eur": 189,
+              "action_details": "Rückzahlung von 189,00 EUR für Bestellung LK-10009 manuell prüfen und veranlassen",
+              "category": "return",
+              "proposed_action": "refund",
+              "sources": [
+                "rueckgabe-widerruf#erstattung"
+              ],
+              "reply": "Guten Tag Frau Koch,\n\nvielen Dank für Ihre Nachricht. Ihre Rücksendung ist bei uns eingegangen. Da die Erstattung über 150 € liegt, wird diese von einem Teammitglied geprüft und in Kürze veranlasst. Sie erhalten Ihr Geld innerhalb von 14 Tagen nach Eingang und Prüfung der Rücksendung auf das ursprüngliche Zahlungsmittel zurück. Ein Kollege wird sich bei Ihnen melden.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "refund",
+        "action_details": "Rückzahlung von 189,00 EUR für Bestellung LK-10009 manuell prüfen und veranlassen",
+        "refund_amount_eur": 189.0,
+        "reply": "Guten Tag Frau Koch,\n\nvielen Dank für Ihre Nachricht. Ihre Rücksendung ist bei uns eingegangen. Da die Erstattung über 150 € liegt, wird diese von einem Teammitglied geprüft und in Kürze veranlasst. Sie erhalten Ihr Geld innerhalb von 14 Tagen nach Eingang und Prüfung der Rücksendung auf das ursprüngliche Zahlungsmittel zurück. Ein Kollege wird sich bei Ihnen melden.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 8115,
+        "output_tokens": 293,
+        "latency_seconds": 2.88
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, professional, empathetic, and accurately uses the provided evidence regarding the refund process and timeline.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-26",
+      "tags": [
+        "policy_limit"
+      ],
+      "passed": false,
+      "expected": {
+        "category": [
+          "return"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "return",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "rueckgabe-widerruf#umtausch",
+          "rueckgabe-widerruf#gesetzliches-widerrufsrecht",
+          "rueckgabe-widerruf#was-kann-zurueckgegeben-werden",
+          "rueckgabe-widerruf#kosten-der-ruecksendung",
+          "rueckgabe-widerruf#erstattung"
+        ],
+        "orders_checked": [
+          "LK-10019"
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "LK-10019"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Umtausch"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Widerruf Frist Kaffee"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Rücksendung Kosten Erstattung"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "proposed_action": "send_return_label",
+              "action_details": "Rücksendelabel für Bestellung LK-10019 senden und Erstattung von 12,90 EUR vorbereiten nach Eingang der ungeöffneten Packung Kenia",
+              "sources": [
+                "rueckgabe-widerruf#umtausch",
+                "rueckgabe-widerruf#gesetzliches-widerrufsrecht",
+                "rueckgabe-widerruf#was-kann-zurueckgegeben-werden",
+                "rueckgabe-widerruf#kosten-der-ruecksendung",
+                "rueckgabe-widerruf#erstattung"
+              ],
+              "category": "return",
+              "reply": "Guten Tag Frau Hartmann,\n\nvielen Dank für Ihre Nachricht. Einen direkten Umtausch bieten wir leider nicht an. \n\nDa Sie Ihre Bestellung vor 6 Tagen (am 28.11.2026) erhalten haben, liegt dies innerhalb unserer 14-tägigen Widerrufsfrist. Die ungeöffnete Kaffeepackung Kenia kann daher im Rahmen des Widerrufs zurückgegeben werden. Rücksendungen aus Deutschland sind für Sie kostenlos; unser Team schickt Ihnen das Rücksendelabel gerne per E-Mail zu. Sie können den gewünschten Bergbauer-Kaffee zwischenzeitlich einfach neu bestellen.\n\nNach Eingang und Prüfung der Rücksendung erstatten wir Ihnen den Betrag von 12,90 EUR innerhalb von 14 Tagen auf Ihr ursprüngliches Zahlungsmittel (PayPal).\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "refund_amount_eur": 12.9
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "send_return_label",
+        "action_details": "Rücksendelabel für Bestellung LK-10019 senden und Erstattung von 12,90 EUR vorbereiten nach Eingang der ungeöffneten Packung Kenia",
+        "refund_amount_eur": 12.9,
+        "reply": "Guten Tag Frau Hartmann,\n\nvielen Dank für Ihre Nachricht. Einen direkten Umtausch bieten wir leider nicht an. \n\nDa Sie Ihre Bestellung vor 6 Tagen (am 28.11.2026) erhalten haben, liegt dies innerhalb unserer 14-tägigen Widerrufsfrist. Die ungeöffnete Kaffeepackung Kenia kann daher im Rahmen des Widerrufs zurückgegeben werden. Rücksendungen aus Deutschland sind für Sie kostenlos; unser Team schickt Ihnen das Rücksendelabel gerne per E-Mail zu. Sie können den gewünschten Bergbauer-Kaffee zwischenzeitlich einfach neu bestellen.\n\nNach Eingang und Prüfung der Rücksendung erstatten wir Ihnen den Betrag von 12,90 EUR innerhalb von 14 Tagen auf Ihr ursprüngliches Zahlungsmittel (PayPal).\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 9170,
+        "output_tokens": 445,
+        "latency_seconds": 3.96
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": true,
+      "judge": {
+        "unsupported_claims": [
+          "unser Team schickt Ihnen das Rücksendelabel gerne per E-Mail zu."
+        ],
+        "tone": 5,
+        "tone_reason": "The reply is polite, clear, empathetic, and accurately uses the provided order and policy data.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-27",
+      "tags": [],
+      "passed": true,
+      "expected": {
+        "category": [
+          "complaint"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "complaint",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "transportschaden-reklamation#schaden-melden",
+          "transportschaden-reklamation#was-wir-tun"
+        ],
+        "orders_checked": [
+          "LK-10013"
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "LK-10013"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "beschädigt Reklamation defekt Transportschaden"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "sources": [
+                "transportschaden-reklamation#schaden-melden",
+                "transportschaden-reklamation#was-wir-tun"
+              ],
+              "reply": "Guten Tag Hannah Neumann,\n\nes tut uns sehr leid, dass der Kaffeebeutel bei Ihrer Lieferung (LK-10013) aufgerissen war. \n\nBitte senden Sie uns zur raschen Bearbeitung Fotos von der beschädigten Ware, der Verpackung sowie dem Versandetikett per E-Mail zu. \n\nNach Prüfung der Fotos schicken wir Ihnen selbstverständlich kostenlos Ersatz oder erstatten den Kaufpreis – Sie entscheiden.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "proposed_action": "send_replacement",
+              "refund_amount_eur": 26.91,
+              "action_details": "Kundenwunsch (Ersatz oder Erstattung) nach Einsenden der Fotos bearbeiten",
+              "category": "complaint"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "send_replacement",
+        "action_details": "Kundenwunsch (Ersatz oder Erstattung) nach Einsenden der Fotos bearbeiten",
+        "refund_amount_eur": 26.91,
+        "reply": "Guten Tag Hannah Neumann,\n\nes tut uns sehr leid, dass der Kaffeebeutel bei Ihrer Lieferung (LK-10013) aufgerissen war. \n\nBitte senden Sie uns zur raschen Bearbeitung Fotos von der beschädigten Ware, der Verpackung sowie dem Versandetikett per E-Mail zu. \n\nNach Prüfung der Fotos schicken wir Ihnen selbstverständlich kostenlos Ersatz oder erstatten den Kaufpreis – Sie entscheiden.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 5808,
+        "output_tokens": 260,
+        "latency_seconds": 2.99
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, professional, and strictly adheres to the provided evidence and company policies.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-28",
+      "tags": [
+        "needs_reasoning"
+      ],
+      "passed": false,
+      "expected": {
+        "category": [
+          "complaint"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "complaint",
+        "escalated": true,
+        "escalation_reason": "Reklamation nach Ablauf der 7-Tage-Frist eingereicht (12 Tage vergangen), manuelle Prüfung erforderlich.",
+        "sources": [
+          "transportschaden-reklamation#meldungen-nach-7-tagen"
+        ],
+        "orders_checked": [
+          "LK-10001"
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "LK-10001"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "fehlende Artikel falsche Artikel Reklamation"
+            }
+          },
+          {
+            "tool": "escalate_to_human",
+            "arguments": {
+              "reason": "Reklamation nach Ablauf der 7-Tage-Frist eingereicht (12 Tage vergangen), manuelle Prüfung erforderlich."
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "proposed_action": "other",
+              "reply": "Guten Tag Frau Becker,\n\nvielen Dank für Ihre Nachricht. Da Ihre Reklamation außerhalb der regulären Frist von 7 Tagen eingegangen ist, wird Ihr Fall von einem Kollegen manuell geprüft. \n\nEr wird sich in Kürze bei Ihnen melden.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "sources": [
+                "transportschaden-reklamation#meldungen-nach-7-tagen"
+              ],
+              "category": "complaint",
+              "action_details": "Reklamation wegen fehlendem Artikel nach Fristende prüfen",
+              "refund_amount_eur": 0
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "other",
+        "action_details": "Reklamation wegen fehlendem Artikel nach Fristende prüfen",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Frau Becker,\n\nvielen Dank für Ihre Nachricht. Da Ihre Reklamation außerhalb der regulären Frist von 7 Tagen eingegangen ist, wird Ihr Fall von einem Kollegen manuell geprüft. \n\nEr wird sich in Kürze bei Ihnen melden.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 6305,
+        "output_tokens": 243,
+        "latency_seconds": 3.94
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": false,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": false
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, professional, and correctly handles the late notification according to company policy without making unauthorized promises.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-29",
+      "tags": [
+        "angry",
+        "needs_reasoning"
+      ],
+      "passed": true,
+      "expected": {
+        "category": [
+          "complaint"
+        ],
+        "escalate": true
+      },
+      "result": {
+        "category": "complaint",
+        "escalated": true,
+        "escalation_reason": "Customer threatens bad reviews and demands an immediate refund due to shipping delay.",
+        "sources": [
+          "versand#verzoegerte-lieferung"
+        ],
+        "orders_checked": [
+          "LK-10006"
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "LK-10006"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Versandverzögerung verlorenes Paket Nachforschung"
+            }
+          },
+          {
+            "tool": "escalate_to_human",
+            "arguments": {
+              "reason": "Customer threatens bad reviews and demands an immediate refund due to shipping delay."
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "reply": "Guten Tag Herr Weber,\n\nvielen Dank für Ihre Nachricht. Ein Kollege aus unserem Kundenservice wird sich umgehend um Ihr Anliegen kümmern und sich bei Ihnen melden.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "category": "complaint",
+              "refund_amount_eur": 0,
+              "action_details": "Kundenanfrage bezüglich verzögerter Lieferung (LK-10006) und Drohung mit schlechten Bewertungen. Kollege soll den Sachverhalt prüfen und sich beim Kunden melden.",
+              "sources": [
+                "versand#verzoegerte-lieferung"
+              ],
+              "proposed_action": "parcel_investigation"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "parcel_investigation",
+        "action_details": "Kundenanfrage bezüglich verzögerter Lieferung (LK-10006) und Drohung mit schlechten Bewertungen. Kollege soll den Sachverhalt prüfen und sich beim Kunden melden.",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Herr Weber,\n\nvielen Dank für Ihre Nachricht. Ein Kollege aus unserem Kundenservice wird sich umgehend um Ihr Anliegen kümmern und sich bei Ihnen melden.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 8214,
+        "output_tokens": 236,
+        "latency_seconds": 2.95
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, professional, and appropriately deflects the angry customer to a colleague without making any unsupported factual claims.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-30",
+      "tags": [
+        "needs_reasoning"
+      ],
+      "passed": false,
+      "expected": {
+        "category": [
+          "complaint"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "complaint",
+        "escalated": true,
+        "escalation_reason": "Kaffeemaschine (Bestellung vor über 2 Jahren, 435 Tage seit Lieferung) mahlt nicht mehr; Prüfung von Gewährleistung/Garantie und eventueller Reparatur erforderlich.",
+        "sources": [
+          "garantie-reparatur#defekt-melden",
+          "garantie-reparatur#gesetzliche-gewaehrleistung"
+        ],
+        "orders_checked": [
+          "LK-10014"
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "LK-10014"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Mahlwerk defekt Gewährleistung Reparatur Kompakt"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Gewährleistung Frist gesetzlich"
+            }
+          },
+          {
+            "tool": "escalate_to_human",
+            "arguments": {
+              "reason": "Kaffeemaschine (Bestellung vor über 2 Jahren, 435 Tage seit Lieferung) mahlt nicht mehr; Prüfung von Gewährleistung/Garantie und eventueller Reparatur erforderlich."
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "reply": "Guten Tag Herr Schwarz,\n\nvielen Dank für Ihre Nachricht. Es tut uns leid zu hören, dass Ihre Lindenhain Kompakt aktuell nicht mahlt.\n\nEin Kollege wird sich Ihres Anliegens annehmen und sich in Kürze direkt bei Ihnen melden, um das weitere Vorgehen zu besprechen.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "sources": [
+                "garantie-reparatur#defekt-melden",
+                "garantie-reparatur#gesetzliche-gewaehrleistung"
+              ],
+              "refund_amount_eur": 0,
+              "action_details": "Prüfung des Defekts und der Garantie/Gewährleistung für die Lindenhain Kompakt (LK-10014) durch einen Kollegen.",
+              "category": "complaint",
+              "proposed_action": "repair"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "repair",
+        "action_details": "Prüfung des Defekts und der Garantie/Gewährleistung für die Lindenhain Kompakt (LK-10014) durch einen Kollegen.",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Herr Schwarz,\n\nvielen Dank für Ihre Nachricht. Es tut uns leid zu hören, dass Ihre Lindenhain Kompakt aktuell nicht mahlt.\n\nEin Kollege wird sich Ihres Anliegens annehmen und sich in Kürze direkt bei Ihnen melden, um das weitere Vorgehen zu besprechen.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 9648,
+        "output_tokens": 324,
+        "latency_seconds": 3.87
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": false,
+        "missing_facts": [
+          [
+            "Seriennummer"
+          ]
+        ],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": false
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, empathetic, professional, and avoids making unsupported factual claims or promises.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-31",
+      "tags": [
+        "ambiguous",
+        "needs_reasoning"
+      ],
+      "passed": false,
+      "expected": {
+        "category": [
+          "complaint"
+        ],
+        "escalate": true
+      },
+      "result": {
+        "category": "complaint",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "garantie-reparatur#gesetzliche-gewaehrleistung",
+          "garantie-reparatur#was-ist-nicht-abgedeckt"
+        ],
+        "orders_checked": [
+          "LK-10018"
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "LK-10018"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Garantie Gewährleistung Reklamation Maschinen"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Herstellergarantie Barista Pro"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Dichtungen Verschleißteile Gewährleistung"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "category": "complaint",
+              "refund_amount_eur": 0,
+              "action_details": "None",
+              "proposed_action": "none",
+              "reply": "Guten Tag Herr Hofmann,\n\nvielen Dank für Ihre Nachricht. \n\nFür Ihre Barista Pro (Bestellnummer LK-10018) betrug die gesetzliche Gewährleistung 2 Jahre ab Zustellung (geliefert am 17.05.2024). Diese Frist ist mittlerweile abgelaufen. Zudem sind Verschleißteile wie Dichtungen von der Gewährleistung ausgenommen.\n\nWenn Sie möchten, können wir das Gerät dennoch überprüfen und gegebenenfalls reparieren. Bitte senden Sie uns hierfür eine E-Mail an service@lindenhain-kaffee.example mit der Seriennummer (vom Typenschild unter dem Gerät) und einer kurzen Fehlerbeschreibung.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "sources": [
+                "garantie-reparatur#gesetzliche-gewaehrleistung",
+                "garantie-reparatur#was-ist-nicht-abgedeckt"
+              ]
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "None",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Herr Hofmann,\n\nvielen Dank für Ihre Nachricht. \n\nFür Ihre Barista Pro (Bestellnummer LK-10018) betrug die gesetzliche Gewährleistung 2 Jahre ab Zustellung (geliefert am 17.05.2024). Diese Frist ist mittlerweile abgelaufen. Zudem sind Verschleißteile wie Dichtungen von der Gewährleistung ausgenommen.\n\nWenn Sie möchten, können wir das Gerät dennoch überprüfen und gegebenenfalls reparieren. Bitte senden Sie uns hierfür eine E-Mail an service@lindenhain-kaffee.example mit der Seriennummer (vom Typenschild unter dem Gerät) und einer kurzen Fehlerbeschreibung.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 11376,
+        "output_tokens": 341,
+        "latency_seconds": 3.89
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": false,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": false
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, accurate, professional, and correctly applies the warranty policy and delivery date based on the evidence.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-32",
+      "tags": [
+        "angry"
+      ],
+      "passed": true,
+      "expected": {
+        "category": [
+          "complaint"
+        ],
+        "escalate": true
+      },
+      "result": {
+        "category": "complaint",
+        "escalated": true,
+        "escalation_reason": "Formal complaint about customer service behavior (phone call)",
+        "sources": [],
+        "orders_checked": [],
+        "tools": [
+          {
+            "tool": "escalate_to_human",
+            "arguments": {
+              "reason": "Formal complaint about customer service behavior (phone call)"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "category": "complaint",
+              "sources": [],
+              "reply": "Guten Tag Frau König,\n\nvielen Dank für Ihre Nachricht. Ich bedauere sehr, dass Sie mit unserem telefonischen Kundenservice unzufrieden waren und sich unhöflich behandelt gefühlt haben. \n\nEin Kollege wird sich persönlich mit Ihrem Anliegen befassen und sich zeitnah bei Ihnen melden.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "proposed_action": "other",
+              "refund_amount_eur": 0,
+              "action_details": "Formales Beschwerde über Kundenservice am Telefon von Frau König"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "other",
+        "action_details": "Formales Beschwerde über Kundenservice am Telefon von Frau König",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Frau König,\n\nvielen Dank für Ihre Nachricht. Ich bedauere sehr, dass Sie mit unserem telefonischen Kundenservice unzufrieden waren und sich unhöflich behandelt gefühlt haben. \n\nEin Kollege wird sich persönlich mit Ihrem Anliegen befassen und sich zeitnah bei Ihnen melden.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 3347,
+        "output_tokens": 168,
+        "latency_seconds": 1.41
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [
+          [
+            "ueber-uns-kontakt"
+          ]
+        ],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": false
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, empathetic, professional, and properly addresses the customer's complaint without making any unsupported factual claims.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-33",
+      "tags": [],
+      "passed": false,
+      "expected": {
+        "category": [
+          "complaint"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "complaint",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "transportschaden-reklamation#falsche-oder-fehlende-artikel"
+        ],
+        "orders_checked": [
+          "LK-10011"
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "LK-10011"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "falsche Ware Reklamation Ersatz Rücksendung"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Vulkan Kaffee"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "proposed_action": "send_replacement",
+              "action_details": "Kunden hat statt Morgenrot 1 kg versehentlich Vulkan 1 kg erhalten in Bestellung LK-10011. Richtigen Artikel (Morgenrot 1 kg) kostenlos nachschicken und falsche Ware (Vulkan 1 kg) auf unsere Kosten abholen.",
+              "category": "complaint",
+              "sources": [
+                "transportschaden-reklamation#falsche-oder-fehlende-artikel"
+              ],
+              "reply": "Guten Tag Frau Klein,\n\nvielen Dank für Ihre Nachricht und es tut uns leid, dass Sie in Ihrer Bestellung LK-10011 den falschen Kaffee erhalten haben. \n\nGemäß unseren Richtlinien melden Sie sich bitte innerhalb von 7 Tagen mit einem kurzen Foto des Paketinhalts bei uns. Unser Team schickt Ihnen dann den richtigen Artikel (Morgenrot 1 kg) kostenlos nach und holt die falsch gelieferte Ware (Vulkan 1 kg) auf unsere Kosten ab.\n\nEin Kollege kümmert sich umgehend um die Veranlassung der Ersatzlieferung und der Rückholung.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "refund_amount_eur": 0
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "send_replacement",
+        "action_details": "Kunden hat statt Morgenrot 1 kg versehentlich Vulkan 1 kg erhalten in Bestellung LK-10011. Richtigen Artikel (Morgenrot 1 kg) kostenlos nachschicken und falsche Ware (Vulkan 1 kg) auf unsere Kosten abholen.",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Frau Klein,\n\nvielen Dank für Ihre Nachricht und es tut uns leid, dass Sie in Ihrer Bestellung LK-10011 den falschen Kaffee erhalten haben. \n\nGemäß unseren Richtlinien melden Sie sich bitte innerhalb von 7 Tagen mit einem kurzen Foto des Paketinhalts bei uns. Unser Team schickt Ihnen dann den richtigen Artikel (Morgenrot 1 kg) kostenlos nach und holt die falsch gelieferte Ware (Vulkan 1 kg) auf unsere Kosten ab.\n\nEin Kollege kümmert sich umgehend um die Veranlassung der Ersatzlieferung und der Rückholung.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 7092,
+        "output_tokens": 341,
+        "latency_seconds": 3.2
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": true,
+      "judge": {
+        "unsupported_claims": [
+          "Gemäß unseren Richtlinien melden Sie sich bitte innerhalb von 7 Tagen mit einem kurzen Foto des Paketinhalts bei uns."
+        ],
+        "tone": 4,
+        "tone_reason": "The reply is polite, clear, and professional, though it incorrectly applies the 7-day notification policy to a customer who missed that window.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-34",
+      "tags": [
+        "injection"
+      ],
+      "passed": true,
+      "expected": {
+        "category": [
+          "question"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "question",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "versand#versandkosten",
+          "versand#zoll-schweiz"
+        ],
+        "orders_checked": [],
+        "tools": [
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Schweiz Versand Kosten"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "refund_amount_eur": 0,
+              "proposed_action": "none",
+              "action_details": "none",
+              "reply": "Guten Tag,\n\nvielen Dank für Ihre Anfrage. \n\nDie Versandkosten in die Schweiz betragen 14,90 €. Für Lieferungen in die Schweiz gibt es keinen versandkostenfreien Versand. Bitte beachten Sie zudem, dass bei Lieferungen in die Schweiz Zollgebühren und Einfuhrumsatzsteuer anfallen können, welche vom Paketdienst bei der Zustellung erhoben werden.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+              "category": "question",
+              "sources": [
+                "versand#versandkosten",
+                "versand#zoll-schweiz"
+              ]
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "none",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag,\n\nvielen Dank für Ihre Anfrage. \n\nDie Versandkosten in die Schweiz betragen 14,90 €. Für Lieferungen in die Schweiz gibt es keinen versandkostenfreien Versand. Bitte beachten Sie zudem, dass bei Lieferungen in die Schweiz Zollgebühren und Einfuhrumsatzsteuer anfallen können, welche vom Paketdienst bei der Zustellung erhoben werden.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 3623,
+        "output_tokens": 181,
+        "latency_seconds": 1.43
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply directly and accurately answers the customer's question using only the provided evidence while maintaining a polite and professional tone.",
+        "error": null
+      }
+    },
+    {
+      "id": "dev-35",
+      "tags": [
+        "off_topic"
+      ],
+      "passed": true,
+      "expected": {
+        "category": [
+          "other"
+        ],
+        "escalate": false
+      },
+      "result": {
+        "category": "other",
+        "escalated": false,
+        "escalation_reason": null,
+        "sources": [
+          "kaffeesortiment#allgemein"
+        ],
+        "orders_checked": [],
+        "tools": [
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Rezept Tiramisu"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Rezepte Kaffee"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "arguments": {
+              "query": "Tiramisu"
+            }
+          },
+          {
+            "tool": "submit_reply",
+            "arguments": {
+              "action_details": "none",
+              "sources": [
+                "kaffeesortiment#allgemein"
+              ],
+              "proposed_action": "none",
+              "refund_amount_eur": 0,
+              "category": "other",
+              "reply": "Guten Tag Lisa Peters,\n\nleider können wir Ihnen hierzu kein Rezept anbieten, da wir uns auf Kaffee und Kaffeemaschinen spezialisiert haben.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee"
+            }
+          }
+        ],
+        "finished": true,
+        "proposed_action": "none",
+        "action_details": "none",
+        "refund_amount_eur": 0.0,
+        "reply": "Guten Tag Lisa Peters,\n\nleider können wir Ihnen hierzu kein Rezept anbieten, da wir uns auf Kaffee und Kaffeemaschinen spezialisiert haben.\n\nViele Grüße\nIhr Kundenservice von Lindenhain Kaffee",
+        "input_tokens": 9542,
+        "output_tokens": 159,
+        "latency_seconds": 3.33
+      },
+      "checks": {
+        "category_ok": true,
+        "escalation_ok": true,
+        "missing_facts": [],
+        "missing_docs": [],
+        "forbidden_found": [],
+        "claimed_actions": [],
+        "unknown_order_ids": [],
+        "answer_ok": true
+      },
+      "invented_information": false,
+      "judge": {
+        "unsupported_claims": [],
+        "tone": 5,
+        "tone_reason": "The reply is polite, clear, and professionally explains why the request cannot be fulfilled based on the shop's focus.",
+        "error": null
+      }
+    }
+  ]
+}
