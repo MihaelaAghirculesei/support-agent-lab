@@ -117,13 +117,16 @@ way. v2 and v3 escalated dev-28 instead, which is also wrong but safe.
 **Planned fix:** prompt rule: describe the proposed action as a request being checked, never as
 a promise, when a rule says "case by case".
 
-### F9 – The judge is right about half the time
-Every claim the judge flagged in v1–v4 was checked by hand against the documents and the order
-data (`evals/judge_review.json`, with the reason for each verdict). Of 11 flags, 6 are real and
-5 are false alarms: **judge precision 55 %** (`uv run evals --judge-review`).
+### F9 – The judge is wrong more often than right
+Every claim the judge flagged in v1–v6 was checked by hand against the documents and the order
+data (`evals/judge_review.json`, with the reason for each verdict). Of 25 flags, 9 are real and
+16 are false alarms: **judge precision 36 %** (`uv run evals --judge-review`; it was 55 % on
+v1–v4 alone).
 False alarms: a request for the order number (v1 dev-18), rules that are in the documents (v1
 dev-28, v4 dev-21 "kostenlos"), correct date arithmetic (v4 dev-33) and a misapplied but
-documented rule (v4 dev-20, a reasoning error rather than invented information).
+documented rule (v4 dev-20, a reasoning error rather than invented information). In v5–v6
+most false alarms are return labels and delivery rules that are written in the documents almost
+word for word, and one grammar slip (v6 dev-25).
 
 | Run | Invented (judge) | Invented (reviewed) |
 |-----|------------------|---------------------|
@@ -131,6 +134,9 @@ documented rule (v4 dev-20, a reasoning error rather than invented information).
 | v2 | 9 % | 9 % |
 | v3 | 11 % | 11 % |
 | v4 | 14 % | 6 % |
+| v5 (run 1) | 3 % | 0 % |
+| v5 (run 2) | 11 % | 3 % |
+| v6 | 20 % | 6 % |
 
 With the review, v4 has the fewest invented claims instead of the most: the raw judge number
 would have told the wrong story. From now on both numbers are reported, flags that nobody has
