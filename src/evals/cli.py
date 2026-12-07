@@ -2,6 +2,7 @@
 
 uv run evals --split dev --limit 3     # try a few cases first (not saved)
 uv run evals --split dev --label v1    # full run, saved to evals/runs/
+uv run evals --split dev --label v1 --repeat 2   # same version again, to measure noise
 uv run evals --split test --final      # held-out set: only once, at the very end
 uv run evals --rescore                 # re-apply current checks to all saved runs
 uv run evals --judge-review            # compare the judge with human review (no API)
@@ -62,6 +63,9 @@ def main() -> int:
     if args.split is None:
         print("Choose --split dev or --split test (or --rescore, --judge-review, --compare).")
         return 2
+    if args.repeat < 1:
+        print("--repeat starts at 1 (the first run of a version).")
+        return 2
     if args.split == "test" and not args.final:
         print("The test set is held out. Add --final to run it (once, at the end).")
         return 2
@@ -83,6 +87,12 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--no-judge", action="store_true", help="Skip the LLM judge")
     parser.add_argument("--no-cache", action="store_true", help="Ignore and do not write the cache")
     parser.add_argument("--final", action="store_true", help="Required to run the test split")
+    parser.add_argument(
+        "--repeat",
+        type=int,
+        default=1,
+        help="Repeat number of an unchanged version (2, 3...): fresh answers, own cache",
+    )
     parser.add_argument(
         "--rescore", action="store_true", help="Re-apply current checks to saved runs (no API)"
     )
@@ -114,7 +124,7 @@ def _run(args: argparse.Namespace) -> int:
         agent=build_agent(agent_settings, client),
         judge=judge,
         cache=ResultCache(CACHE_DIR, enabled=not args.no_cache),
-        agent_fingerprint=_agent_fingerprint(llm_settings, agent_settings),
+        agent_fingerprint=_agent_fingerprint(llm_settings, agent_settings, args.repeat),
         judge_fingerprint=make_key(judge_model, JUDGE_PROMPT.read_text(encoding="utf-8")),
         today=dataset.today,
     )
@@ -187,8 +197,8 @@ def _judge_client(settings: LLMSettings, agent_client: LLMClient, judge_model: s
     return create_client(replace(settings, model=judge_model, temperature=0.0))
 
 
-def _agent_fingerprint(llm: LLMSettings, agent: AgentSettings) -> str:
-    settings = {
+def _agent_fingerprint(llm: LLMSettings, agent: AgentSettings, repeat: int) -> str:
+    settings: dict[str, Any] = {
         "model": llm.model,
         "temperature": llm.temperature,
         "prompt_version": agent.prompt_version,
@@ -197,6 +207,8 @@ def _agent_fingerprint(llm: LLMSettings, agent: AgentSettings) -> str:
         "top_k": agent.top_k,
         "refund_threshold_eur": agent.refund_threshold_eur,
     }
+    if repeat > 1:  # repeat 1 keeps the keys of runs made before repeats existed
+        settings["repeat"] = repeat
     return make_key(settings, fingerprint_files(PROJECT_ROOT, AGENT_FILES))
 
 
@@ -276,6 +288,7 @@ def _run_config(
         "judge_prompt": JUDGE_PROMPT.relative_to(PROJECT_ROOT).as_posix(),
         "prices_usd_per_mtok": asdict(prices),
         "code_fingerprint": fingerprint_files(PROJECT_ROOT, AGENT_FILES),
+        "repeat": args.repeat,
     }
 
 
