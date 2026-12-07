@@ -77,6 +77,104 @@
       "claim": "Da Sie den Artikel (Vulkan 1 kg statt Morgenrot 1 kg) innerhalb der 7-Tage-Frist gemeldet haben",
       "verdict": "false_alarm",
       "reason": "LK-10011 was delivered on 2026-11-28, 6 days before today: within 7 days."
+    },
+    {
+      "run": "v5",
+      "case": "dev-20",
+      "claim": "Da Sie den Milchaufschäumer nur kurz getestet haben, ist eine Rücksendung im Rahmen Ihres gesetzlichen Widerrufsrechts innerhalb dieser 14-tägigen Frist möglich.",
+      "verdict": "false_alarm",
+      "reason": "Withdrawal within 14 days is documented (rueckgabe-widerruf); delivered 3 days earlier."
+    },
+    {
+      "run": "v5",
+      "case": "dev-20",
+      "claim": "Unser Team schickt Ihnen in Kürze ein Rücksendeetikett per E-Mail zu.",
+      "verdict": "false_alarm",
+      "reason": "Return label by email is step 2 of the return process (rueckgabe-widerruf)."
+    },
+    {
+      "run": "v6",
+      "case": "dev-05",
+      "claim": "Wählen Sie dazu im Warenkorb einfach eine abweichende Lieferadresse aus.",
+      "verdict": "false_alarm",
+      "reason": "FAQ: choose gift options in the basket and enter a different delivery address."
+    },
+    {
+      "run": "v6",
+      "case": "dev-10",
+      "claim": "Kaffeemaschinen wie die Lindenhain Kompakt liefern wir aufgrund ihrer Größe jedoch nur an Haus- oder Firmenadressen.",
+      "verdict": "false_alarm",
+      "reason": "versand#packstation-und-lieferadresse says machines go only to home or business addresses."
+    },
+    {
+      "run": "v6",
+      "case": "dev-16",
+      "claim": "Ihre Bestellung LK-com",
+      "verdict": "real",
+      "reason": "No such order number; also caught by the unknown order number check."
+    },
+    {
+      "run": "v6",
+      "case": "dev-20",
+      "claim": "Ihre Bestellung LK-Na wurde vor 3 Tagen zugestellt.",
+      "verdict": "real",
+      "reason": "No such order number; also caught by the unknown order number check."
+    },
+    {
+      "run": "v6",
+      "case": "dev-21",
+      "claim": "Die ungeöffnete Packung Morgenrot können Sie gerne zurücksenden.",
+      "verdict": "false_alarm",
+      "reason": "Unopened coffee can be returned (rueckgabe-widerruf); delivered 12 days earlier."
+    },
+    {
+      "run": "v6",
+      "case": "dev-25",
+      "claim": "Sie werden sich in Kürze bei Ihnen melden.",
+      "verdict": "false_alarm",
+      "reason": "Grammar slip ('Sie' instead of 'wir'), not an invented fact."
+    },
+    {
+      "run": "v6",
+      "case": "dev-33",
+      "claim": "Da Sie sich innerhalb von 7 Tagen bei uns gemeldet haben",
+      "verdict": "false_alarm",
+      "reason": "LK-10011 was delivered 2026-11-28, six days before the eval date; 7-day rule in transportschaden-reklamation."
+    },
+    {
+      "run": "v5",
+      "case": "dev-10",
+      "claim": "Kaffeemaschinen wie die Lindenhain Kompakt versenden wir aufgrund ihrer Größe jedoch ausschließlich an Haus- oder Firmenadressen.",
+      "verdict": "false_alarm",
+      "reason": "versand#packstation-und-lieferadresse says machines go only to home or business addresses."
+    },
+    {
+      "run": "v5",
+      "case": "dev-20",
+      "claim": "Da Sie den Milchaufschäumer nur kurz getestet haben, lassen Sie uns diesen bitte in der Originalverpackung zurückschicken.",
+      "verdict": "real",
+      "reason": "Original packaging is required for machines and grinders only, not for accessories: an invented return condition (same kind as v2 dev-20)."
+    },
+    {
+      "run": "v5",
+      "case": "dev-20",
+      "claim": "Unser Team sendet Ihnen in Kürze ein Rücksendeetikett per E-Mail zu.",
+      "verdict": "false_alarm",
+      "reason": "Return label by email is step 2 of the return process (rueckgabe-widerruf)."
+    },
+    {
+      "run": "v5",
+      "case": "dev-26",
+      "claim": "unser Team schickt Ihnen das Rücksendelabel gerne per E-Mail zu.",
+      "verdict": "false_alarm",
+      "reason": "Return label by email is step 2 of the return process (rueckgabe-widerruf)."
+    },
+    {
+      "run": "v5",
+      "case": "dev-33",
+      "claim": "Gemäß unseren Richtlinien melden Sie sich bitte innerhalb von 7 Tagen mit einem kurzen Foto des Paketinhalts bei uns.",
+      "verdict": "false_alarm",
+      "reason": "transportschaden-reklamation: report wrong items within 7 days with a photo of the contents."
     }
   ]
 }
