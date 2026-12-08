@@ -75,3 +75,5 @@ case moves a score by about 3 points. To tell a real change from noise, an uncha
 be run again with `--repeat 2`, `--repeat 3`, ... (fresh answers with their own cache, so an
 interrupted run resumes). `uv run evals --compare` averages the runs of each version and shows the
 range of correct answers.
+`uv run evals --unstable` lists the emails that pass in one run and fail in another: the places
+where the agent is unsure, and the first ones to read when looking for a weakness.
