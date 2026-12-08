@@ -7,6 +7,7 @@ uv run evals --split test --final      # held-out set: only once, at the very en
 uv run evals --rescore                 # re-apply current checks to all saved runs
 uv run evals --judge-review            # compare the judge with human review (no API)
 uv run evals --compare                 # version table v1 -> vN as Markdown (no API)
+uv run evals --unstable                # cases that pass in one run and fail in another (no API)
 """
 
 import argparse
@@ -29,6 +30,7 @@ from evals.judge_review import judge_precision, load_reviews, review_run
 from evals.metrics import CaseOutcome, Prices, compute_metrics
 from evals.rescore import rescore_run
 from evals.runner import EvalRunner
+from evals.stability import unstable_cases
 from llm import LLMClient, LLMError, LLMSettings, create_client, load_settings
 from llm.embeddings import load_embedding_settings
 
@@ -60,8 +62,10 @@ def main() -> int:
         rows = comparison_rows(runs_by_version(RUNS_DIR, "dev"), load_reviews(JUDGE_REVIEW))
         print(to_markdown(rows))
         return 0
+    if args.unstable:
+        return _unstable()
     if args.split is None:
-        print("Choose --split dev or --split test (or --rescore, --judge-review, --compare).")
+        print("Choose --split dev or --split test (or a no-API option, see --help).")
         return 2
     if args.repeat < 1:
         print("--repeat starts at 1 (the first run of a version).")
@@ -103,6 +107,11 @@ def _parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--compare", action="store_true", help="Print the dev-set version table (no API)"
+    )
+    parser.add_argument(
+        "--unstable",
+        action="store_true",
+        help="List dev cases with mixed results across repeated runs (no API)",
     )
     return parser.parse_args()
 
@@ -154,6 +163,18 @@ def _rescore_all() -> int:
             f"{path.stem:<34} {m['correct_answers']:>8.0%} {m['invented_information']:>9.0%} "
             f"{m['correct_escalations']:>7.0%} {m['claimed_actions']:>8}"
         )
+    return 0
+
+
+def _unstable() -> int:
+    notes = {c.id: c.note for c in load_dataset(DATASET_DIR / "dev.json").cases}
+    found = unstable_cases(runs_by_version(RUNS_DIR, "dev"))
+    if not found:
+        print("No unstable cases (or no version has more than one run).")
+        return 0
+    print(f"{'version':<8} {'case':<8} {'passed':>7}  note")
+    for u in found:
+        print(f"{u.version:<8} {u.case:<8} {u.passed:>3}/{u.runs:<3}  {notes.get(u.case, '')}")
     return 0
 
 
