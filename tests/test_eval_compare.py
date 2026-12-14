@@ -4,7 +4,14 @@ from typing import Any
 
 import pytest
 
-from evals.compare import COLUMNS, comparison_rows, runs_by_version, to_markdown, version_stats
+from evals.compare import (
+    COLUMNS,
+    comparison_rows,
+    load_version_notes,
+    runs_by_version,
+    to_markdown,
+    version_stats,
+)
 from evals.judge_review import FlaggedClaim
 
 
@@ -128,3 +135,12 @@ def test_missed_escalations_per_run_are_rounded_for_the_table() -> None:
     (row,) = comparison_rows([runs], {})
 
     assert row["Missed escalations"] == "0.7"
+
+
+def test_every_saved_version_has_a_note_for_the_dashboard() -> None:
+    root = Path(__file__).resolve().parents[1]
+    notes = load_version_notes(root / "evals" / "versions.json")
+
+    versions = runs_by_version(root / "evals" / "runs", "dev")
+
+    assert {runs[0]["label"] for runs in versions} <= notes.keys()

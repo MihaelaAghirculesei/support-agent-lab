@@ -1,0 +1,9 @@
+# Sober look for the demo app: one accent color, no Streamlit menu clutter.
+[theme]
+primaryColor = "#257de0"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

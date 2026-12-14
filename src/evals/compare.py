@@ -148,3 +148,8 @@ def _pct_with_range(stats: VersionStats) -> str:
 
 def _pct(value: float) -> str:
     return f"{value:.0%}"
+
+
+def load_version_notes(path: Path) -> dict[str, str]:
+    """What changed in each version, e.g. {"v3": "Search by meaning ..."}."""
+    return json.loads(path.read_text(encoding="utf-8"))["versions"]

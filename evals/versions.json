@@ -1,0 +1,11 @@
+{
+  "_about": "One line per agent version: what changed compared with the version before. Shown on the results page of the app.",
+  "versions": {
+    "v1": "Baseline: first prompt, keyword search (BM25)",
+    "v2": "Clear rules for when to hand a case to a person",
+    "v3": "Search by meaning (embeddings) instead of keywords",
+    "v4": "Agent proposes actions for a person to approve",
+    "v5": "Refund limit of 150 € enforced in code",
+    "v6": "Clearer rules for warranty, dates and open outcomes"
+  }
+}
