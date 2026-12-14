@@ -155,3 +155,23 @@ decides:
    has to be measurably better to replace it.
 
 Only the chosen version is then run once on the test split.
+
+## 022 – v6 is the final version
+Rule 021 applied to three dev runs of each candidate:
+
+| | v5 (prompt v3) | v6 (prompt v4) |
+|---|---|---|
+| Missed escalations (3 runs) | 2 (dev-31 twice) | 0 |
+| Invented information, reviewed | 3 % | 3 % |
+| Correct answers (range) | 87 % (83–90) | 86 % (79–97) |
+| Unnecessary escalations (3 runs) | 6 | 6 |
+
+- **Decision:** step 1 decides. v5 twice answered a defect outside the legal warranty (dev-31)
+  instead of handing it to a person; v6 never missed an escalation. The other numbers are equal
+  within noise.
+- **Trade-off:** v6 is less stable (correct answers range from 79 % to 97 %) and escalates some
+  routine cases (dev-28, dev-30). An unnecessary escalation costs a person a few minutes; a
+  missed one can cost a customer, so this is the cheaper error.
+- **Caveat:** 2 against 0 over 105 cases each is a small difference. It is reported as such,
+  not as proof that v6 is safer in general.
+- Written before the test split was run.
