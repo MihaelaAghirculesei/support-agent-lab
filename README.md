@@ -18,6 +18,7 @@ uv sync                         # install dependencies
 Copy-Item .env.example .env     # then paste your free Gemini key into .env
 uv run smoke-test               # one real call to the model
 uv run agent examples/emails/02_bestellstatus.json   # answer one customer email
+uv run streamlit run app/streamlit_app.py           # demo app: try the agent, see the results
 uv run evals --split dev --limit 3                   # quick eval on 3 emails (not saved)
 uv run evals --split dev --label v1                  # full eval, saved to evals/runs/
 uv run evals --compare                               # version table v1 -> vN (no API calls)
