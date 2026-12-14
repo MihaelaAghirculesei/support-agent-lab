@@ -140,7 +140,7 @@ def _run(args: argparse.Namespace) -> int:
     print(f"Running {len(cases)} {args.split} cases with {llm_settings.model}...\n")
     outcomes = runner.run(cases, _print_case)
 
-    prices = _prices()
+    prices = Prices.from_env()
     metrics = compute_metrics(outcomes, prices)
     _print_summary(metrics)
     if len(cases) == len(dataset.cases):
@@ -239,13 +239,6 @@ def _retriever_description(agent: AgentSettings) -> str:
         return agent.retriever
     embedding = load_embedding_settings()
     return f"embeddings:{embedding.model}:{embedding.dimensions}"
-
-
-def _prices() -> Prices:
-    return Prices(
-        input_per_mtok=float(os.getenv("LLM_PRICE_INPUT_USD_PER_MTOK", "0")),
-        output_per_mtok=float(os.getenv("LLM_PRICE_OUTPUT_USD_PER_MTOK", "0")),
-    )
 
 
 def _print_case(outcome: CaseOutcome, from_cache: bool) -> None:

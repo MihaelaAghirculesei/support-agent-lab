@@ -4,14 +4,11 @@ import argparse
 import json
 import logging
 import sys
-from datetime import UTC, datetime
 from pathlib import Path
 
 from agent import AgentResult, CustomerEmail, build_agent
-from agent.config import PROJECT_ROOT
+from agent.run_log import append_run
 from llm import LLMError
-
-RUN_LOG = PROJECT_ROOT / "logs" / "agent_runs.jsonl"
 
 
 def main() -> int:
@@ -29,7 +26,7 @@ def main() -> int:
             email = _read_email(path)
             result = agent.run(email)
             _print_result(path, result)
-            _append_to_log(path, email, result)
+            append_run(str(path), email, result)
     except (LLMError, FileNotFoundError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
@@ -58,19 +55,6 @@ def _print_result(path: Path, result: AgentResult) -> None:
         f"{result.latency_seconds:.1f} s, {result.model}, prompt {result.prompt_version}"
     )
     print(f"\n{result.reply}\n")
-
-
-def _append_to_log(path: Path, email: CustomerEmail, result: AgentResult) -> None:
-    """Every run is recorded: input, tool calls, output, time and tokens."""
-    RUN_LOG.parent.mkdir(exist_ok=True)
-    record = {
-        "timestamp": datetime.now(UTC).isoformat(timespec="seconds"),
-        "email_file": str(path),
-        "email": email.__dict__,
-        "result": result.to_dict(),
-    }
-    with RUN_LOG.open("a", encoding="utf-8") as log:
-        log.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

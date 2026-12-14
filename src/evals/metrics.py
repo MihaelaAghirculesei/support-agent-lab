@@ -1,5 +1,6 @@
 """Turns per-case outcomes into the headline numbers shown on the dashboard."""
 
+import os
 from collections import defaultdict
 from dataclasses import dataclass
 from statistics import mean, median
@@ -17,6 +18,13 @@ class Prices:
 
     input_per_mtok: float
     output_per_mtok: float
+
+    @classmethod
+    def from_env(cls) -> "Prices":
+        return cls(
+            input_per_mtok=float(os.getenv("LLM_PRICE_INPUT_USD_PER_MTOK", "0")),
+            output_per_mtok=float(os.getenv("LLM_PRICE_OUTPUT_USD_PER_MTOK", "0")),
+        )
 
     def cost(self, input_tokens: int, output_tokens: int) -> float:
         return (input_tokens * self.input_per_mtok + output_tokens * self.output_per_mtok) / 1e6
