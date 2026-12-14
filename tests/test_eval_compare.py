@@ -4,12 +4,17 @@ from typing import Any
 
 import pytest
 
-from evals.compare import COLUMNS, comparison_rows, runs_by_version, to_markdown
+from evals.compare import COLUMNS, comparison_rows, runs_by_version, to_markdown, version_stats
 from evals.judge_review import FlaggedClaim
 
 
 def _run(
-    label: str, timestamp: str, split: str = "dev", correct: float = 0.5, prompt: str = "v2"
+    label: str,
+    timestamp: str,
+    split: str = "dev",
+    correct: float = 0.5,
+    prompt: str = "v2",
+    missed: int = 0,
 ) -> dict[str, Any]:
     return {
         "label": label,
@@ -28,7 +33,8 @@ def _run(
             "correct_answers": correct,
             "invented_information": 0.5,
             "correct_escalations": 1.0,
-            "missed_escalations": 0,
+            "missed_escalations": missed,
+            "unnecessary_escalations": 1,
             "median_latency_seconds": 4.44,
             "avg_cost_usd": 0.00202,
         },
@@ -103,3 +109,22 @@ def test_markdown_table_has_a_header_and_one_line_per_version() -> None:
     assert lines[0] == "| " + " | ".join(COLUMNS) + " |"
     assert len(lines) == 4
     assert lines[2].startswith("| v1 |")
+
+
+def test_version_stats_are_numbers_for_the_dashboard() -> None:
+    runs = [_run("v5", "t1", correct=0.8, missed=1), _run("v5", "t2", correct=0.9)]
+
+    stats = version_stats(runs, {})
+
+    assert stats.correct_answers == pytest.approx(0.85)
+    assert (stats.correct_answers_min, stats.correct_answers_max) == (0.8, 0.9)
+    assert stats.missed_escalations == 0.5
+    assert stats.unnecessary_escalations == 1
+
+
+def test_missed_escalations_per_run_are_rounded_for_the_table() -> None:
+    runs = [_run("v5", "t1", missed=1), _run("v5", "t2", missed=1), _run("v5", "t3")]
+
+    (row,) = comparison_rows([runs], {})
+
+    assert row["Missed escalations"] == "0.7"

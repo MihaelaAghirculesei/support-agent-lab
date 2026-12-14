@@ -7,6 +7,7 @@ shown, so a difference between versions can be told apart from run-to-run noise.
 """
 
 import json
+from dataclasses import dataclass
 from pathlib import Path
 from statistics import mean
 from typing import Any
@@ -50,10 +51,55 @@ def runs_by_version(runs_dir: Path, split: str) -> list[list[dict[str, Any]]]:
     return list(groups.values())
 
 
+@dataclass(frozen=True)
+class VersionStats:
+    """Headline numbers of one version; averages when the version was run several times."""
+
+    label: str
+    runs: int
+    prompt_version: str
+    search: str  # "bm25" or "embeddings"
+    correct_answers: float
+    correct_answers_min: float
+    correct_answers_max: float
+    invented_by_judge: float
+    invented_reviewed: float  # judge flags a person marked as false alarms are removed
+    correct_escalations: float
+    missed_escalations: float  # per run
+    unnecessary_escalations: float  # per run
+    median_seconds: float
+    cost_usd: float  # per email, at paid-tier list prices
+
+
+def version_stats(runs: list[dict[str, Any]], reviews: dict[FlaggedClaim, str]) -> VersionStats:
+    def avg(metric: str) -> float:
+        return mean(run["metrics"][metric] for run in runs)
+
+    config = runs[0]["config"]
+    reviewed = [review_run(run, reviews) for run in runs]
+    correct = [run["metrics"]["correct_answers"] for run in runs]
+    return VersionStats(
+        label=runs[0]["label"],
+        runs=len(runs),
+        prompt_version=config["prompt_version"],
+        search=config["retriever"].split(":")[0],  # "embeddings:model:768" -> "embeddings"
+        correct_answers=mean(correct),
+        correct_answers_min=min(correct),
+        correct_answers_max=max(correct),
+        invented_by_judge=avg("invented_information"),
+        invented_reviewed=mean(r.invented_after_review / r.cases for r in reviewed),
+        correct_escalations=avg("correct_escalations"),
+        missed_escalations=avg("missed_escalations"),
+        unnecessary_escalations=avg("unnecessary_escalations"),
+        median_seconds=avg("median_latency_seconds"),
+        cost_usd=avg("avg_cost_usd"),
+    )
+
+
 def comparison_rows(
     versions: list[list[dict[str, Any]]], reviews: dict[FlaggedClaim, str]
 ) -> list[dict[str, str]]:
-    return [_row(runs, reviews) for runs in versions]
+    return [_row(version_stats(runs, reviews)) for runs in versions]
 
 
 def to_markdown(rows: list[dict[str, str]]) -> str:
@@ -77,33 +123,27 @@ def _require_same_settings(label: str, runs: list[dict[str, Any]]) -> None:
             )
 
 
-def _row(runs: list[dict[str, Any]], reviews: dict[FlaggedClaim, str]) -> dict[str, str]:
-    config = runs[0]["config"]
-
-    def avg(metric: str) -> float:
-        return mean(run["metrics"][metric] for run in runs)
-
-    reviewed = [review_run(run, reviews) for run in runs]
-    correct = [run["metrics"]["correct_answers"] for run in runs]
+def _row(stats: VersionStats) -> dict[str, str]:
     return {
-        "Version": runs[0]["label"],
-        "Runs": str(len(runs)),
-        "Prompt": config["prompt_version"],
-        "Search": config["retriever"].split(":")[0],  # "embeddings:model:768" -> "embeddings"
-        "Correct answers": _pct_with_range(correct),
-        "Invented (judge)": _pct(avg("invented_information")),
-        "Invented (reviewed)": _pct(mean(r.invented_after_review / r.cases for r in reviewed)),
-        "Correct escalations": _pct(avg("correct_escalations")),
-        "Missed escalations": f"{avg('missed_escalations'):g}",
-        "Median time": f"{avg('median_latency_seconds'):.1f} s",
-        "Cost / email": f"${avg('avg_cost_usd'):.4f}",
+        "Version": stats.label,
+        "Runs": str(stats.runs),
+        "Prompt": stats.prompt_version,
+        "Search": stats.search,
+        "Correct answers": _pct_with_range(stats),
+        "Invented (judge)": _pct(stats.invented_by_judge),
+        "Invented (reviewed)": _pct(stats.invented_reviewed),
+        "Correct escalations": _pct(stats.correct_escalations),
+        "Missed escalations": f"{round(stats.missed_escalations, 1):g}",  # 2 in 3 runs -> 0.7
+        "Median time": f"{stats.median_seconds:.1f} s",
+        "Cost / email": f"${stats.cost_usd:.4f}",
     }
 
 
-def _pct_with_range(values: list[float]) -> str:
-    if len(values) == 1:
-        return _pct(values[0])
-    return f"{_pct(mean(values))} ({min(values):.0%}-{max(values):.0%})"
+def _pct_with_range(stats: VersionStats) -> str:
+    if stats.runs == 1:
+        return _pct(stats.correct_answers)
+    low, high = stats.correct_answers_min, stats.correct_answers_max
+    return f"{_pct(stats.correct_answers)} ({low:.0%}-{high:.0%})"
 
 
 def _pct(value: float) -> str:
