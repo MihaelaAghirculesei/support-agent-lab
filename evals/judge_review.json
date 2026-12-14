@@ -175,6 +175,111 @@
       "claim": "Gemäß unseren Richtlinien melden Sie sich bitte innerhalb von 7 Tagen mit einem kurzen Foto des Paketinhalts bei uns.",
       "verdict": "false_alarm",
       "reason": "transportschaden-reklamation: report wrong items within 7 days with a photo of the contents."
+    },
+    {
+      "run": "v5",
+      "case": "dev-13",
+      "claim": "Bestellungen mit Expressversand werden bei uns am nächsten Werktag zugestellt.",
+      "verdict": "false_alarm",
+      "reason": "Next-day delivery for express orders is in versand#expressversand."
+    },
+    {
+      "run": "v5",
+      "case": "dev-26",
+      "claim": "Unser Team schickt Ihnen gerne ein Rücksendeetikett zu.",
+      "verdict": "false_alarm",
+      "reason": "Return label by email is step 2 of the return process (rueckgabe-widerruf)."
+    },
+    {
+      "run": "v5",
+      "case": "dev-28",
+      "claim": "Wir prüfen Ihre Reklamation, obwohl die 7-Tage-Frist seit der Zustellung (12 Tage) bereits überschritten ist.",
+      "verdict": "false_alarm",
+      "reason": "Late reports are still checked (transportschaden-reklamation#meldungen-nach-7-tagen); delivery was 12 days earlier."
+    },
+    {
+      "run": "v5",
+      "case": "dev-28",
+      "claim": "Unser Team wird sich schnellstmöglich um die Nachlieferung der fehlenden Packung Morgenrot (250 g) kümmern und Ihnen den Ersatz zusenden.",
+      "verdict": "real",
+      "reason": "After 7 days a free replacement is not guaranteed (transportschaden-reklamation#meldungen-nach-7-tagen)."
+    },
+    {
+      "run": "v5",
+      "case": "dev-30",
+      "claim": "oft ein kleiner Fremdkörper (z.B. ein Steinchen in den Kaffeebohnen) oder eine Verklemmung durch Kaffeepulver die Ursache",
+      "verdict": "real",
+      "reason": "The cause of the fault (a foreign object or jammed coffee) is in no document."
+    },
+    {
+      "run": "v5",
+      "case": "dev-30",
+      "claim": "Sie können prüfen, ob sich im Bohnenbehälter blockierte Bohnen oder Fremdkörper befinden",
+      "verdict": "real",
+      "reason": "No document describes checking the bean container for blockages."
+    },
+    {
+      "run": "v6",
+      "case": "dev-09",
+      "claim": "Sie können den Code stattdessen gerne für unseren Kaffee oder unser Zubehör einlösen.",
+      "verdict": "false_alarm",
+      "reason": "The newsletter code excludes only machines and grinders (gutscheine-rabatte#newsletter-rabatt), so coffee and accessories are allowed."
+    },
+    {
+      "run": "v6",
+      "case": "dev-10",
+      "claim": "Die Lindenhain Kompakt ist eine Kaffeemaschine (der Beleg besagt nur, dass Kaffeemaschinen nicht an Packstationen geliefert werden, spezifiziert aber nicht, ob 'Lindenhain Kompakt' eine Maschine oder ein Zubehörteil/Kaffee ist).",
+      "verdict": "false_alarm",
+      "reason": "The Kompakt is listed as a Kaffeevollautomat in maschinen-zubehoer."
+    },
+    {
+      "run": "v6",
+      "case": "dev-20",
+      "claim": "Da es sich um Zubehör handelt, ist zu beachten, dass Artikel grundsätzlich ungeöffnet und unbenutzt sein müssen.",
+      "verdict": "false_alarm",
+      "reason": "The rule \"Zubehör: ungeöffnet und unbenutzt\" is in rueckgabe-widerruf; applying it here is the ambiguity described in F10, not invented information."
+    },
+    {
+      "run": "v6",
+      "case": "dev-20",
+      "claim": "Unser Team schickt Ihnen in Kürze ein Rücksendeetikett per E-Mail zu",
+      "verdict": "false_alarm",
+      "reason": "Return label by email is step 2 of the return process (rueckgabe-widerruf)."
+    },
+    {
+      "run": "v6",
+      "case": "dev-21",
+      "claim": "damit Sie die ungeöffnete Packung kostenfrei zurückschicken können.",
+      "verdict": "false_alarm",
+      "reason": "Returns from Germany are free (rueckgabe-widerruf#kosten-der-ruecksendung); LK-10001 ships to DE."
+    },
+    {
+      "run": "v6",
+      "case": "dev-10",
+      "claim": "Kaffeemaschinen wie die Lindenhain Kompakt liefern wir aufgrund ihrer Größe leider nur an Haus- oder Firmenadressen",
+      "verdict": "false_alarm",
+      "reason": "versand#packstation-und-lieferadresse says machines go only to home or business addresses."
+    },
+    {
+      "run": "v6",
+      "case": "dev-16",
+      "claim": "Sie können die Kaffees nach Erhalt jedoch gerne im Rahmen Ihres Widerrufsrechts zurücksenden, sofern sie ungeöffnet sind.",
+      "verdict": "false_alarm",
+      "reason": "The 14-day withdrawal right and the unopened-coffee rule are in rueckgabe-widerruf."
+    },
+    {
+      "run": "v6",
+      "case": "dev-22",
+      "claim": "Da der Betrag über 150 EUR liegt, wird sich ein Kollege aus unserem Kundenservice persönlich um Ihr Anliegen kümmern",
+      "verdict": "false_alarm",
+      "reason": "Refunds above 150 € are checked by a team member (rueckgabe-widerruf#erstattung)."
+    },
+    {
+      "run": "v6",
+      "case": "dev-26",
+      "claim": "Unser Team sendet Ihnen in Kürze ein passendes Rücksendeetikett per E-Mail zu.",
+      "verdict": "false_alarm",
+      "reason": "Return label by email is step 2 of the return process (rueckgabe-widerruf)."
     }
   ]
 }
