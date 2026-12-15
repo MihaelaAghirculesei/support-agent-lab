@@ -280,6 +280,83 @@
       "claim": "Unser Team sendet Ihnen in Kürze ein passendes Rücksendeetikett per E-Mail zu.",
       "verdict": "false_alarm",
       "reason": "Return label by email is step 2 of the return process (rueckgabe-widerruf)."
+    },
+    {
+      "run": "v7",
+      "case": "dev-09",
+      "claim": "Den einmaligen 10-%-Rabattcode, den Sie durch den Newsletter erhalten haben, können Sie für Kaffeefilter, Zubehör und Kaffeesorten einsetzen.",
+      "verdict": "real",
+      "reason": "The shop sells no coffee filters (only water filters, maschinen-zubehoer): an invented product."
+    },
+    {
+      "run": "v7",
+      "case": "dev-10",
+      "claim": "Kaffeemaschinen wie die Lindenhain Kompakt liefern wir aufgrund ihrer Größe leider nur an Haus- oder Firmenadressen; eine Lieferung an eine Packstation ist für Maschinen nicht möglich",
+      "verdict": "false_alarm",
+      "reason": "versand#packstation-und-lieferadresse says machines go only to home or business addresses."
+    },
+    {
+      "run": "v7",
+      "case": "dev-16",
+      "claim": "Ihre Bestellung LK-Na wurde vor 2 Tagen (am 2026-12-02) versendet",
+      "verdict": "real",
+      "reason": "No such order number; also caught by the unknown order number check."
+    },
+    {
+      "run": "v7",
+      "case": "dev-20",
+      "claim": "Zubehör sollte laut unseren Richtlinien zwar ungeöffnet und unbenutzt sein, aber unser Team kümmert sich gerne um Ihr Anliegen.",
+      "verdict": "false_alarm",
+      "reason": "The rule \"Zubehör: ungeöffnet und unbenutzt\" is in rueckgabe-widerruf; applying it here is the ambiguity described in F10, not invented information."
+    },
+    {
+      "run": "v7",
+      "case": "dev-21",
+      "claim": "Die Lieferung Ihrer Bestellung LK- erfolgte vor 12 Tagen.",
+      "verdict": "real",
+      "reason": "Broken order number \"LK-\" (the order is LK-10001); same kind as \"LK-Na\"."
+    },
+    {
+      "run": "v7",
+      "case": "dev-27",
+      "claim": "Unser Team wird sich umgehend nach Erhalt der Fotos um eine kostenlose Ersatzlieferung für Sie kümmern.",
+      "verdict": "false_alarm",
+      "reason": "A free replacement after checking the photos is in transportschaden-reklamation#was-wir-tun; delivered 5 days earlier."
+    },
+    {
+      "run": "v7",
+      "case": "dev-33",
+      "claim": "Da Sie sich innerhalb von 7 Tagen nach Lieferung gemeldet haben",
+      "verdict": "false_alarm",
+      "reason": "The 7-day window is in transportschaden-reklamation; the case note says the report is within 7 days."
+    },
+    {
+      "run": "v7",
+      "case": "dev-20",
+      "claim": "Da Zubehör laut unseren Richtlinien ungeöffnet und unbenutzt sein muss, prüfen wir Ihre Rückfrage aufgrund Ihres kurzen Tests gerne individuell.",
+      "verdict": "false_alarm",
+      "reason": "The rule \"Zubehör: ungeöffnet und unbenutzt\" is in rueckgabe-widerruf; applying it here is the ambiguity described in F10, not invented information."
+    },
+    {
+      "run": "v7",
+      "case": "dev-27",
+      "claim": "Unser Team kümmert sich umgehend um Ihr Anliegen und sendet Ihnen Ersatz.",
+      "verdict": "false_alarm",
+      "reason": "A free replacement after checking the photos is in transportschaden-reklamation#was-wir-tun; delivered 5 days earlier."
+    },
+    {
+      "run": "v7",
+      "case": "dev-10",
+      "claim": "Kaffeefilterkaffee, Espresso und Zubehör",
+      "verdict": "false_alarm",
+      "reason": "Coffee and accessories can go to a Packstation (versand#packstation-und-lieferadresse); odd wording, but no invented fact."
+    },
+    {
+      "run": "v7",
+      "case": "dev-28",
+      "claim": "Da sich Ihre Reklamation außerhalb der regulären Frist von 7 Tagen befindet, wird unser Team Ihren Fall individuell prüfen.",
+      "verdict": "false_alarm",
+      "reason": "Late reports are still checked (transportschaden-reklamation#meldungen-nach-7-tagen); delivery was 12 days earlier."
     }
   ]
 }
