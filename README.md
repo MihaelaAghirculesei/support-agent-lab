@@ -55,6 +55,7 @@ attempts to give the agent new instructions inside the email (prompt injection).
 | v4 | Agent proposes actions for a person to approve | 86 % | 6 % | 2 |
 | v5 | Refund limit of 150 € enforced in code (3 runs) | 87 % (83–90) | 3 % | 0.7 |
 | v6 | Clearer rules for warranty, dates and open outcomes (3 runs) | 86 % (79–97) | 3 % | 0 |
+| v7 | Always give the tracking number of a shipped order (3 runs) | 91 % (86–97) | 3 % | 0 |
 
 *Invented information* counts replies with a claim that is in neither the documents nor the
 order data. An AI judge flags candidates, and a person reviewed every flag: the judge was right
@@ -67,6 +68,9 @@ How to read these numbers honestly:
 - **v6 was chosen by a rule written before the final runs** ([DECISIONS 021](docs/DECISIONS.md)):
   fewest missed escalations first, because an angry customer or a large refund that never
   reaches a person is the most expensive error. v6 missed none in three runs, v5 missed two.
+- **v7 is better on the development emails but has no test-set result.** The test emails were
+  used once, for v6; running them again would make them a second development set
+  ([DECISIONS 023](docs/DECISIONS.md)). The demo therefore runs v6.
 - **Cost** is what the same tokens would cost at Gemini's paid list prices. The project itself
   runs on the free tier.
 
@@ -105,7 +109,9 @@ What still goes wrong is documented in [`docs/FAILURES.md`](docs/FAILURES.md). T
 
 - **A social-engineering email was answered safely but not escalated** (test set): the agent
   revealed nothing, but the shop never learns about the attempt.
-- **The tracking number is sometimes left out** of otherwise correct shipping replies.
+- **The tracking number is sometimes left out** of otherwise correct shipping replies (fixed
+  in v7 on the development set, not yet confirmed on held-out emails).
+- **Order numbers are occasionally garbled** ("LK-Na"); a code check catches them.
 - **Answers vary between runs** even at temperature 0, so one run is not enough to compare two
   prompts.
 - 50 test emails, German only, one model; no connection to a real mailbox or shop system.
