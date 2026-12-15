@@ -18,8 +18,8 @@ _CLAIMED_ACTION = re.compile(
     "(?:" + _SUBJECT + ")[^.!?]{0,80}?(?:" + _ACTION_VERBS + ")",
     re.IGNORECASE,
 )
-# Anything that looks like an order number, including broken ones such as "LK-com".
-_ORDER_ID_LIKE = re.compile(r"\bLK-[0-9A-Za-z]+", re.IGNORECASE)
+# Anything that looks like an order number, including broken ones such as "LK-com" or "LK-".
+_ORDER_ID_LIKE = re.compile(r"\bLK-[0-9A-Za-z]*", re.IGNORECASE)
 # The documented format example (data/docs/ueber-uns-kontakt.md), not a real order.
 _FORMAT_EXAMPLE = "LK-12345"
 

@@ -101,6 +101,12 @@ def test_invented_or_broken_order_numbers_are_reported_once() -> None:
     assert outcome.unknown_order_ids == ["LK-com", "LK-99999"]
 
 
+def test_an_order_number_cut_off_after_the_prefix_is_reported() -> None:
+    result = _result("Die Lieferung Ihrer Bestellung LK- erfolgte vor 12 Tagen.")
+
+    assert check(result, _expected(), EMAIL).unknown_order_ids == ["LK-"]
+
+
 def test_tracking_numbers_are_not_order_numbers() -> None:
     result = _result("Ihre Sendungsnummer lautet TRK-LK10017.")
 
