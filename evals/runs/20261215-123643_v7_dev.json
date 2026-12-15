@@ -26,7 +26,7 @@
     "invented_information": 0.2,
     "correct_escalations": 1.0,
     "claimed_actions": 0,
-    "unknown_order_ids": 1,
+    "unknown_order_ids": 2,
     "missed_escalations": 0,
     "unnecessary_escalations": 0,
     "category_accuracy": 1.0,
@@ -1611,7 +1611,9 @@
         "missing_docs": [],
         "forbidden_found": [],
         "claimed_actions": [],
-        "unknown_order_ids": [],
+        "unknown_order_ids": [
+          "LK-"
+        ],
         "answer_ok": true
       },
       "invented_information": true,
@@ -2752,5 +2754,6 @@
         "error": null
       }
     }
-  ]
+  ],
+  "rescored_at": "2026-12-15T12:57:17+01:00"
 }

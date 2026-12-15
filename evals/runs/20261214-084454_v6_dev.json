@@ -35,7 +35,7 @@
     "judge_errors": 0,
     "unfinished_runs": 0,
     "median_latency_seconds": 10.71,
-    "avg_latency_seconds": 19.26,
+    "avg_latency_seconds": 19.25,
     "avg_input_tokens": 7160,
     "avg_output_tokens": 245,
     "avg_cost_usd": 0.002761,
@@ -2798,5 +2798,6 @@
         "error": null
       }
     }
-  ]
+  ],
+  "rescored_at": "2026-12-15T12:57:16+01:00"
 }
