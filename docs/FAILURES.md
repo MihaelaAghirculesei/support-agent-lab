@@ -195,6 +195,22 @@ For shipped orders the agent gives the delivery estimate but not the tracking nu
 versions, and test-05 fails the same way, so it is a pattern, not noise.
 **Possible fix:** prompt rule "always include the tracking number for shipped orders".
 
+## v7: tracking number rule (dev set, three runs)
+
+**F13 fixed on dev.** With prompt v5 the tracking number is in every shipped-order reply:
+dev-13 passes 3 of 3 runs (v6: 1 of 3). Correct answers 91 % (86–97) against 86 % for v6.
+Not confirmed on the test set (DECISIONS 023).
+
+### F14 – Broken order numbers in replies (v5, v6, v7)
+Across versions the model sometimes cuts or garbles an order number it was given:
+"LK-Wir", "LK-com", "LK-Na", and in v7 "Bestellung LK- erfolgte". The code check caught all but
+the last one, because it expected at least one character after "LK-". The check now also
+reports a bare "LK-" followed by a word; a first version also flagged "beginnend mit LK-)",
+which describes the format correctly, and was narrowed after rescoring showed it (two false
+alarms in dev-18).
+**Possible fix:** let code insert the order number into the reply instead of the model
+retyping it, the same idea as copying dates from `get_order`.
+
 ## Observed during development (manual runs before the evals)
 
 | # | What happened | Cause | Status |

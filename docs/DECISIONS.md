@@ -175,3 +175,16 @@ Rule 021 applied to three dev runs of each candidate:
 - **Caveat:** 2 against 0 over 105 cases each is a small difference. It is reported as such,
   not as proof that v6 is safer in general.
 - Written before the test split was run.
+
+## 023 – v7 improves on dev; the test set is not run again
+- **Change:** prompt v5 adds one rule: always give the tracking number that `get_order`
+  returns (FAILURES F13). Nothing else changed.
+- **Result, rule 021 over three dev runs each:** missed escalations 0 vs 0, invented
+  information after review 3 % vs 3 %, correct answers **91 % (86–97) vs 86 % (79–97)**.
+  The gap is above the 3-point noise threshold, so v7 is better on the dev set. dev-13 now
+  passes 3 of 3 runs instead of 1 of 3.
+- **Why no second test run:** the 15 test emails were used once to report v6. Running them
+  again to confirm v7 would turn the test set into a second dev set. The reported test result
+  stays v6; v7 is reported as a dev-set improvement. Confirming it needs new held-out emails.
+- **Demo default stays v6**, the version with a test-set result, so the app and the results
+  page describe the same agent.
