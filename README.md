@@ -169,3 +169,7 @@ Antworten, 0 % erfundene Informationen, 93 % korrekte Weitergaben an einen Mensc
 
 Technik: Python 3.12, Google Gemini (kostenloser Tarif), eigene Agentenschleife ohne Framework,
 Embedding-Suche, pytest, Streamlit.
+
+## License
+
+[MIT](LICENSE). The shop, its documents, orders and customers are fictional.
