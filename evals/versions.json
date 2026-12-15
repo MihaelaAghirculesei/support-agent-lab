@@ -6,6 +6,7 @@
     "v3": "Search by meaning (embeddings) instead of keywords",
     "v4": "Agent proposes actions for a person to approve",
     "v5": "Refund limit of 150 € enforced in code",
-    "v6": "Clearer rules for warranty, dates and open outcomes"
+    "v6": "Clearer rules for warranty, dates and open outcomes",
+    "v7": "Always give the tracking number of a shipped order"
   }
 }
