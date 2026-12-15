@@ -19,10 +19,13 @@ PROMPTS_DIR = Path(__file__).resolve().parents[1] / "prompts" / "agent"
 TIMEOUT_SECONDS = 30
 
 
-def _fake_agent() -> SupportAgent:
+def _fake_agent(*turns: list[ToolCall]) -> SupportAgent:
     client = ScriptedClient(
-        [ToolCall("get_order", {"order_id": "LK-10002"})],
-        [submit("order", sources=[CHUNK.source_id, "versand#versandkosten"])],
+        *turns
+        or (
+            [ToolCall("get_order", {"order_id": "LK-10002"})],
+            [submit("order", sources=[CHUNK.source_id, "versand#versandkosten"])],
+        )
     )
     return SupportAgent(
         client,
@@ -63,3 +66,25 @@ def test_try_page_fills_an_example_and_shows_the_reply(monkeypatch: pytest.Monke
     assert app.success[0].value.startswith("**Answered by the agent.**")
     assert app.metric[0].value == "Order"
     assert len(logged) == 1
+
+
+def test_a_hand_over_is_not_repeated_as_a_proposed_action(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    escalate = ToolCall("escalate_to_human", {"reason": "Kunde ist sehr verärgert"})
+    reply = submit("complaint").arguments | {
+        "proposed_action": "other",
+        "action_details": "Fall an Kolleg übergeben",
+    }
+    monkeypatch.setattr(
+        agent, "build_agent", lambda: _fake_agent([escalate], [ToolCall("submit_reply", reply)])
+    )
+    monkeypatch.setattr(agent.run_log, "append_run", lambda *_args: None)
+    app = AppTest.from_file(str(VIEWS / "try_agent.py"), default_timeout=TIMEOUT_SECONDS).run()
+
+    app.text_area(key="body").set_value("UNMÖGLICH!!! Maschine kaputt")  # sent with the form
+    app.button[0].click().run()
+
+    assert not app.exception
+    assert app.warning[0].value.startswith("**Handed to a person.**")
+    assert not [box for box in app.info if "Proposed" in box.value]

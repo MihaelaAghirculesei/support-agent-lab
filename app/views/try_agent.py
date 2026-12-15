@@ -139,7 +139,7 @@ def _show_result(result: AgentResult) -> None:
         f"${Prices.from_env().cost(result.input_tokens, result.output_tokens):.4f}",
         help="At paid list prices. On the free tier used here it costs nothing.",
     )
-    if result.proposed_action is not ProposedAction.NONE:
+    if _has_own_action(result):
         _show_proposed_action(result)
 
     st.subheader("Reply")
@@ -150,6 +150,13 @@ def _show_result(result: AgentResult) -> None:
     _show_sources(result)
     with st.expander("How the agent worked"):
         _show_steps(result)
+
+
+def _has_own_action(result: AgentResult) -> bool:
+    """An escalated case with action "other" only repeats the hand-over: not shown twice."""
+    if result.proposed_action is ProposedAction.NONE:
+        return False
+    return not (result.escalated and result.proposed_action is ProposedAction.OTHER)
 
 
 def _show_proposed_action(result: AgentResult) -> None:
