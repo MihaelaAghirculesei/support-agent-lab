@@ -1,0 +1,19 @@
+# Monthly update proposals as pull requests; CI checks each one before anything is merged.
+# Minor and patch updates are grouped into one pull request per ecosystem to keep noise low.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      python-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
