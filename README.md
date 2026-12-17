@@ -126,7 +126,7 @@ Python 3.12 automatically) and a free Gemini API key from
 uv sync                                     # install dependencies (exact versions from uv.lock)
 Copy-Item .env.example .env                 # then paste your Gemini key into .env
 uv run streamlit run app/streamlit_app.py   # demo app: try the agent, see the results
-uv run pytest                               # 141 tests with a simulated model: free, offline
+uv run pytest                               # all tests, with a simulated model: free, offline
 ```
 
 More commands:
