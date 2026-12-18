@@ -67,8 +67,9 @@ only about one time in three, so the reviewed number is the one reported.
 
 How to read these numbers honestly:
 
-- **The datasets are small.** One email of 35 moves a score by about 3 points. The same version
-  run three times scored between 79 % and 97 %, so single-run differences below that are noise.
+- **The datasets are small.** One email of 35 moves a score by about 3 points. The final version v6,
+  run three times on the same emails, scored between 79 % and 97 %, so single-run differences
+  below that are noise.
 - **v6 was chosen by a rule written before the final runs** ([DECISIONS 021](docs/DECISIONS.md)):
   fewest missed escalations first, because an angry customer or a large refund that never
   reaches a person is the most expensive error. v6 missed none in three runs, v5 missed two.
