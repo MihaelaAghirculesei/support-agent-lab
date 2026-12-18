@@ -56,6 +56,7 @@ attempts to give the agent new instructions inside the email (prompt injection).
 | v5 | Refund limit of 150 € enforced in code (3 runs) | 87 % (83–90) | 3 % | 0.7 |
 | v6 | Clearer rules for warranty, dates and open outcomes (3 runs) | 86 % (79–97) | 3 % | 0 |
 | v7 | Always give the tracking number of a shipped order (3 runs) | 91 % (86–97) | 3 % | 0 |
+| v8 | v6 with order dates in German format, set in code (1 run) | 86 % | 0 % | 0 |
 
 Versions are agent versions, not prompt folders: a version may change only code or search and
 keep the prompt (v6 uses `prompts/agent/v4`). `uv run evals --compare` shows the prompt and
@@ -75,7 +76,8 @@ How to read these numbers honestly:
   reaches a person is the most expensive error. v6 missed none in three runs, v5 missed two.
 - **v7 is better on the development emails but has no test-set result.** The test emails were
   used once, for v6; running them again would make them a second development set
-  ([DECISIONS 023](docs/DECISIONS.md)). The demo therefore runs v6.
+  ([DECISIONS 023](docs/DECISIONS.md)). The demo therefore runs v6, with dates written the
+  German way in code (v8, [DECISIONS 024](docs/DECISIONS.md)).
 - **Cost** is what the same tokens would cost at Gemini's paid list prices. The project itself
   runs on the free tier.
 

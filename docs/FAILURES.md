@@ -211,6 +211,15 @@ alarms in dev-18).
 **Possible fix:** let code insert the order number into the reply instead of the model
 retyping it, the same idea as copying dates from `get_order`.
 
+## v8: dates in German format (dev set, one run)
+
+### F15 – ISO dates in German replies (v1–v7)
+When a reply named a date, it was written as in the order data: "am 2026-12-02". Correct, but
+a German customer expects 02.12.2026. Rare (one reply per run), because the prompt prefers
+"vor N Tagen".
+**Fixed in code** (DECISIONS 024): `get_order` gives German dates; no ISO date left in the v8
+run.
+
 ## Observed during development (manual runs before the evals)
 
 | # | What happened | Cause | Status |

@@ -188,3 +188,17 @@ Rule 021 applied to three dev runs of each candidate:
   stays v6; v7 is reported as a dev-set improvement. Confirming it needs new held-out emails.
 - **Demo default stays v6**, the version with a test-set result, so the app and the results
   page describe the same agent.
+
+## 024 – Dates are formatted in code (v8)
+- **Change:** `get_order` gives order dates as German dates (02.12.2026) instead of ISO dates
+  (2026-12-02). `days_since` is unchanged. Prompt and search are those of v6.
+- **Why:** replies copied the ISO date, which reads oddly in a German email. The prompt tells
+  the model to copy dates unchanged, so the format is fixed where the date comes from, in code,
+  like the day counts (FAILURES F15).
+- **Result, one dev run:** correct answers 86 % (v6: 79–97), missed escalations 0, invented
+  information after review 0 %. ISO dates in replies: 0 (one in the last v6 and v7 runs). One
+  run is enough to show nothing broke; it is not a claim of improvement.
+- **Demo:** the change is in shared code, so the app runs v6's prompt and search with German
+  dates (v8). The test-set result stays v6: the change affects how a date is written, not what
+  the agent decides.
+
