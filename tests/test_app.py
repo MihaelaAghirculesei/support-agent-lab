@@ -95,4 +95,4 @@ def test_try_page_shows_the_agents_fixed_date(monkeypatch: pytest.MonkeyPatch) -
     app = AppTest.from_file(str(VIEWS / "try_agent.py"), default_timeout=TIMEOUT_SECONDS).run()
 
     assert not app.exception
-    assert "today is **04.12.2026**" in app.caption[0].value
+    assert "The demo is set on **04.12.2026**" in app.caption[0].value

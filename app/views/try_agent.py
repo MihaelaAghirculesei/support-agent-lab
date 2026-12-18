@@ -87,7 +87,9 @@ def _demo_date_note() -> str:
     today = date.fromisoformat(load_agent_settings().today)
     if today == date.today():
         return ""
-    return f" For the agent, today is **{today:%d.%m.%Y}**: the orders are dated around it."
+    return (
+        f" The demo is set on **{today:%d.%m.%Y}**, the day the fictional orders are built around."
+    )
 
 
 def _email_form() -> CustomerEmail | None:
