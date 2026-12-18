@@ -43,7 +43,10 @@ attempts to give the agent new instructions inside the email (prompt injection).
 
 | Correct answers | Invented information | Correct escalations | Time · cost per email |
 |:---:|:---:|:---:|:---:|
-| **92 %** | **0 %** | **93 %** (1 missed) | **2.6 s** · $0.0024 |
+| **92 %** (11 of 12) | **0 %** (0 of 15) | **93 %** (14 of 15, 1 missed) | **2.6 s** · $0.0024 |
+
+*Correct answers* counts only the 12 emails the agent should answer itself; the other 3 should
+go to a person and count under *correct escalations*.
 
 **Version by version on the 35 development emails:**
 
