@@ -57,6 +57,10 @@ attempts to give the agent new instructions inside the email (prompt injection).
 | v6 | Clearer rules for warranty, dates and open outcomes (3 runs) | 86 % (79–97) | 3 % | 0 |
 | v7 | Always give the tracking number of a shipped order (3 runs) | 91 % (86–97) | 3 % | 0 |
 
+Versions are agent versions, not prompt folders: a version may change only code or search and
+keep the prompt (v6 uses `prompts/agent/v4`). `uv run evals --compare` shows the prompt and
+search of each version.
+
 *Invented information* counts replies with a claim that is in neither the documents nor the
 order data. An AI judge flags candidates, and a person reviewed every flag: the judge was right
 only about one time in three, so the reviewed number is the one reported.
