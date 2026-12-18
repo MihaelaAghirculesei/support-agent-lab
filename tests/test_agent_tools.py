@@ -26,6 +26,16 @@ def test_get_order_returns_details_to_the_customer_who_ordered() -> None:
     assert result["days_since"] == {"order": 3, "shipping": 2, "delivery": None}
 
 
+def test_get_order_gives_dates_in_german_format() -> None:
+    result = _toolbox(sender="lukas.schneider@example.com").execute(
+        ToolCall("get_order", {"order_id": "LK-10002"})
+    )
+
+    assert result["order"]["order_date"] == "01.12.2026"
+    assert result["order"]["shipped_date"] == "02.12.2026"
+    assert result["order"]["delivered_date"] is None
+
+
 def test_get_order_hides_details_from_other_senders() -> None:
     toolbox = _toolbox(sender="someone.else@example.com")
 

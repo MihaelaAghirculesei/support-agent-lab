@@ -174,7 +174,7 @@ class Toolbox:
         return {
             "found": True,
             "verified": True,
-            "order": order,
+            "order": _with_german_dates(order),
             "days_since": self._days_since(order),
         }
 
@@ -226,3 +226,16 @@ class Toolbox:
                 "promises no outcome, amount or payout."
             ),
         }
+
+
+_DATE_FIELDS = ("order_date", "shipped_date", "delivered_date")
+
+
+def _with_german_dates(order: dict[str, Any]) -> dict[str, Any]:
+    """Dates as a German reply writes them (02.12.2026): the model copies dates as given."""
+    return {
+        key: date.fromisoformat(value).strftime("%d.%m.%Y")
+        if key in _DATE_FIELDS and value
+        else value
+        for key, value in order.items()
+    }
