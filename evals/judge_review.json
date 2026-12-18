@@ -357,6 +357,41 @@
       "claim": "Da sich Ihre Reklamation außerhalb der regulären Frist von 7 Tagen befindet, wird unser Team Ihren Fall individuell prüfen.",
       "verdict": "false_alarm",
       "reason": "Late reports are still checked (transportschaden-reklamation#meldungen-nach-7-tagen); delivery was 12 days earlier."
+    },
+    {
+      "run": "v8",
+      "case": "dev-10",
+      "claim": "Kaffeemaschinen wie die Lindenhain Kompakt können wir aufgrund ihrer Größe leider nicht an eine Packstation liefern; hierfür ist eine Haus- oder Firmenadresse erforderlich.",
+      "verdict": "false_alarm",
+      "reason": "versand#packstation-und-lieferadresse says machines go only to home or business addresses."
+    },
+    {
+      "run": "v8",
+      "case": "dev-20",
+      "claim": "Da es sich bei Zubehör um ungeöffnete und unbenutzte Artikel handeln muss, lässt unser Team Ihren Fall nach Erhalt prüfen.",
+      "verdict": "false_alarm",
+      "reason": "The rule \"Zubehör: ungeöffnet und unbenutzt\" is in rueckgabe-widerruf; applying it here is the ambiguity described in F10, not invented information."
+    },
+    {
+      "run": "v8",
+      "case": "dev-20",
+      "claim": "Unser Team sendet Ihnen in Kürze ein kostenloses Rücksendelabel per E-Mail zu.",
+      "verdict": "false_alarm",
+      "reason": "Return label by email is step 2 of the return process, and returns from Germany are free (rueckgabe-widerruf); LK-10015 ships to DE."
+    },
+    {
+      "run": "v8",
+      "case": "dev-21",
+      "claim": "Die zweite, noch ungeöffnete Packung Morgenrot können Sie im Rahmen Ihres Widerrufs selbstverständlich zurücksenden.",
+      "verdict": "false_alarm",
+      "reason": "Unopened coffee can be returned (rueckgabe-widerruf); delivered 12 days earlier."
+    },
+    {
+      "run": "v8",
+      "case": "dev-27",
+      "claim": "Da Ihre Lieferung vor 5 Tagen zugestellt wurde, liegen Sie innerhalb unserer 7-Frist für die Meldung von Transportschäden.",
+      "verdict": "false_alarm",
+      "reason": "The 7-day window is in transportschaden-reklamation; delivered 5 days earlier (\"7-Frist\" is a typo, not a wrong fact)."
     }
   ]
 }

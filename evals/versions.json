@@ -7,6 +7,7 @@
     "v4": "Agent proposes actions for a person to approve",
     "v5": "Refund limit of 150 € enforced in code",
     "v6": "Clearer rules for warranty, dates and open outcomes",
-    "v7": "Always give the tracking number of a shipped order"
+    "v7": "Always give the tracking number of a shipped order",
+    "v8": "v6 with order dates in German format (02.12.2026), set in code"
   }
 }
