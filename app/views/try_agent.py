@@ -2,6 +2,7 @@
 
 import json
 import re
+from datetime import date
 
 import streamlit as st
 
@@ -67,6 +68,7 @@ def main() -> None:
     st.caption(
         "*Lindenhain Kaffee* is a **fictional** German online coffee shop. Write a customer "
         "email in German, or start from an example, and see how the agent handles it."
+        + _demo_date_note()
     )
     form_column, result_column = st.columns([2, 3], gap="large")
     with form_column:
@@ -78,6 +80,14 @@ def main() -> None:
             _show_result(AgentResult.from_dict(st.session_state["result"]))
         else:
             st.info("The reply, the documents the agent used and its decision appear here.")
+
+
+def _demo_date_note() -> str:
+    """Replies say "vor 2 Tagen": the reader needs the agent's date to check them."""
+    today = date.fromisoformat(load_agent_settings().today)
+    if today == date.today():
+        return ""
+    return f" For the agent, today is **{today:%d.%m.%Y}**: the orders are dated around it."
 
 
 def _email_form() -> CustomerEmail | None:

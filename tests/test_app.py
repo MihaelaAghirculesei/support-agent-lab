@@ -88,3 +88,11 @@ def test_a_hand_over_is_not_repeated_as_a_proposed_action(
     assert not app.exception
     assert app.warning[0].value.startswith("**Handed to a person.**")
     assert not [box for box in app.info if "Proposed" in box.value]
+
+
+def test_try_page_shows_the_agents_fixed_date(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("AGENT_TODAY", "2026-12-04")
+    app = AppTest.from_file(str(VIEWS / "try_agent.py"), default_timeout=TIMEOUT_SECONDS).run()
+
+    assert not app.exception
+    assert "today is **04.12.2026**" in app.caption[0].value
